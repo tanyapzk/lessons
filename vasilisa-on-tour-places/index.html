@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On Tour: Where?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#F4EFE6; --card:#FFFDF9; --ink:#1B1A22; --muted:#625F6B; --line:#E2DACB;
+  --in:#2D55E8; --on:#E0512A; --at:#0E8F63; --gold:#F2B705;
+  --ok:#0E8F63; --no:#C2352B;
+  --f-head:"Anton",Impact,"Arial Narrow",sans-serif;
+  --f-body:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"Space Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:19px;line-height:1.5;padding:0 16px 80px;--c:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{margin:0;font-weight:400}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--in);outline-offset:3px;border-radius:8px}
+.cin{--c:var(--in)} .con{--c:var(--on)} .cat{--c:var(--at)} .cink{--c:var(--ink)}
+.w-in{color:var(--in)} .w-on{color:var(--on)} .w-at{color:var(--at)}
+b.p{font-weight:800}
+
+/* ---------- section ---------- */
+section.page{margin-top:34px;background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:30px 36px 34px;box-shadow:8px 8px 0 var(--c)}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--c);color:#fff;padding:3px 10px;border-radius:6px}
+.page h2{font-family:var(--f-head);font-size:clamp(36px,5vw,56px);line-height:1;text-transform:uppercase;letter-spacing:.01em;margin-top:12px}
+.page .sub{color:var(--muted);margin-top:8px;max-width:780px}
+
+/* ---------- hero (gig poster) ---------- */
+.hero{margin-top:26px;background:var(--ink);color:var(--bg);border-radius:22px;padding:40px 42px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:34px;align-items:center;position:relative;overflow:hidden}
+.hero .k{font-family:var(--f-mono);font-size:14px;letter-spacing:.24em;color:var(--gold)}
+.hero h1{font-family:var(--f-head);font-size:clamp(84px,14vw,170px);line-height:.86;text-transform:uppercase;margin-top:10px}
+.hero h1 span{display:block;color:var(--gold)}
+.hero p{margin-top:16px;font-size:20px;color:color-mix(in srgb,var(--bg) 82%,var(--ink));max-width:430px}
+.dates{border:2px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:16px;padding:8px 22px}
+.dates div{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-top:1px dashed color-mix(in srgb,var(--bg) 30%,transparent)}
+.dates div:first-child{border-top:0}
+.dates b{font-family:var(--f-head);font-weight:400;font-size:44px;line-height:1;text-transform:uppercase;width:72px}
+.dates span{font-family:var(--f-mono);font-size:22px;letter-spacing:.04em}
+.dates .i b{color:#8FA6FF} .dates .o b{color:#FF8B66} .dates .a b{color:#4FD3A0}
+
+/* ---------- buttons ---------- */
+.btn{border:2px solid var(--ink);background:var(--c);color:#fff;border-radius:999px;padding:9px 20px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn svg{width:18px;height:18px}
+.ctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.score{font-family:var(--f-mono);font-weight:700}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--c)}
+
+/* ---------- deck ---------- */
+.deck{margin-top:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.deck .count{font-family:var(--f-head);font-size:110px;line-height:1;color:color-mix(in srgb,var(--c) 35%,white);min-width:110px;text-align:center}
+.deck .q{font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.2;min-height:2.6em;display:flex;align-items:center}
+.deck .ans{margin-top:10px;font-size:22px;font-weight:600;color:var(--muted);min-height:1.6em;visibility:hidden}
+.deck .ans.show{visibility:visible}
+.deck .ans b{font-family:var(--f-head);font-weight:400;font-size:34px;letter-spacing:.02em;text-transform:uppercase;margin-right:8px;vertical-align:-3px}
+.blank{display:inline-block;min-width:88px;border-bottom:4px solid var(--c);margin-right:10px;text-align:center}
+
+/* ---------- sort ---------- */
+.pool{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;min-height:52px;padding:12px;border:2px dashed var(--line);border-radius:14px}
+.chip{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:7px 16px;font-weight:700;font-size:18px;transition:transform .15s}
+.chip.sel{background:var(--ink);color:#fff;transform:translateY(-2px)}
+.chip.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,white);color:var(--ok)}
+.chip.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,white);color:var(--no)}
+.buckets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.bucket{border:2px solid var(--c);border-radius:16px;min-height:200px;padding:12px;background:color-mix(in srgb,var(--c) 6%,white);text-align:left;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.bucket .bh{font-family:var(--f-head);font-size:40px;line-height:1;color:var(--c);text-transform:uppercase;width:100%}
+.bucket .bh small{font-family:var(--f-mono);font-size:13px;color:var(--muted);text-transform:none;margin-left:8px;letter-spacing:.04em}
+.bucket .chips{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---------- triangle ---------- */
+.tri{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:center;margin-top:16px}
+.tri svg{width:100%;height:auto;display:block}
+.tri .side{display:flex;flex-direction:column;gap:22px}
+.tri .side div{border-left:5px solid var(--c);padding:4px 0 4px 14px}
+.tri .side b{font-family:var(--f-head);font-weight:400;font-size:28px;color:var(--c);text-transform:uppercase;display:block;line-height:1}
+.tri .side span{font-size:17px;color:var(--muted)}
+.zoom{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;font-size:22px;font-weight:700;justify-content:center}
+.zoom span{padding:6px 14px;border-radius:999px;border:2px solid currentColor}
+.zoom i{font-style:normal;color:var(--muted)}
+.think{margin-top:16px;background:color-mix(in srgb,var(--gold) 22%,white);border-radius:14px;padding:12px 18px;font-weight:600;display:flex;gap:12px;align-items:flex-start}
+.think svg{width:24px;height:24px;flex:none;margin-top:2px}
+
+/* ---------- rule cards ---------- */
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.rule{border:2px solid var(--c);border-radius:16px;overflow:hidden;background:#fff}
+.rule .rh{background:var(--c);color:#fff;padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+.rule .rh b{font-family:var(--f-head);font-weight:400;font-size:40px;line-height:1;text-transform:uppercase}
+.rule .rh span{font-family:var(--f-mono);font-size:13px;letter-spacing:.06em}
+.rule ul{list-style:none;margin:0;padding:8px 16px 14px}
+.rule li{padding:7px 0;border-top:1px solid var(--line);font-size:17px;line-height:1.35}
+.rule li:first-child{border-top:0}
+.rule li small{display:block;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rule li b{color:var(--c)}
+
+/* ---------- traps ---------- */
+.traps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.trap{border:2px solid var(--line);border-radius:16px;padding:14px 18px;background:#fff}
+.trap h3{font-weight:800;font-size:15px;font-family:var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.trap p{margin-top:6px;font-size:20px;line-height:1.45}
+.trap .vs{font-family:var(--f-mono);font-size:14px;color:var(--muted);margin:0 6px}
+.trap.wide{grid-column:1/-1}
+.x{color:var(--no);text-decoration:line-through;font-weight:600}
+
+/* ---------- multiple choice ---------- */
+.mc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 34px;margin-top:20px}
+.mc .q{padding:9px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.mc .q .opts{margin-top:0;flex-wrap:nowrap}
+.mc .q p{font-size:19px;font-weight:600}
+.mc .q p .yr{font-family:var(--f-mono);font-size:12px;color:#fff;background:var(--c);border-radius:4px;padding:1px 6px;margin-right:6px;letter-spacing:.04em;vertical-align:2px}
+.mc .score{grid-column:1/-1;margin-top:6px}
+.opts{display:flex;gap:8px;margin-top:5px;flex-wrap:wrap}
+.op{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:5px 16px;font-weight:800;font-size:17px;min-width:58px}
+.op.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.op.no{background:color-mix(in srgb,var(--no) 12%,white);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.q .gap{display:inline-block;min-width:44px;border-bottom:3px solid var(--ink);text-align:center;font-weight:800}
+.q.done .gap{border-color:var(--ok);color:var(--ok)}
+
+/* ---------- poster ---------- */
+.tour{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;margin-top:20px;align-items:start}
+.poster{background:var(--ink);color:var(--bg);border-radius:16px;padding:22px 22px 18px;position:relative;overflow:hidden}
+.poster::before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--on);opacity:.9}
+.poster .bn{position:relative;font-family:var(--f-head);font-size:46px;line-height:.95;text-transform:uppercase}
+.poster .bn span{color:var(--gold)}
+.poster .yr{position:relative;font-family:var(--f-mono);letter-spacing:.2em;font-size:13px;color:color-mix(in srgb,var(--bg) 70%,var(--ink));margin-top:4px}
+.poster ul{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.poster li{display:grid;grid-template-columns:118px 1fr auto;gap:10px;padding:10px 0;border-top:1px dashed color-mix(in srgb,var(--bg) 30%,transparent);font-family:var(--f-mono);font-size:16px;align-items:baseline}
+.poster li b{color:var(--gold)}
+.poster li em{font-style:normal;font-family:var(--f-body);font-weight:700;font-size:18px}
+.ask{display:flex;flex-direction:column;gap:10px}
+.ask .aq{border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:#fff}
+.ask .aq p{font-weight:700;font-size:19px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.ask .aq .a{margin-top:6px;color:var(--muted);display:none;font-size:18px}
+.ask .aq.open .a{display:block}
+.ask .aq button{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;flex:none}
+.your{margin-top:4px;background:color-mix(in srgb,var(--gold) 22%,white);border-radius:14px;padding:12px 14px;font-weight:600}
+
+/* ---------- right or wrong ---------- */
+.rw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px;margin-top:20px}
+.rw .it{border-top:1px solid var(--line);padding:8px 0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.rw .it .opts{margin-top:0}
+.rw .it .fix{grid-column:1/-1;margin-top:0!important}
+.rw .it p{font-size:20px;font-weight:600}
+.rw .it .fix{margin-top:4px;font-size:17px;color:var(--ok);font-weight:700;visibility:hidden}
+.rw .it.done .fix{visibility:visible}
+.rw .score{grid-column:1/-1}
+
+/* ---------- talk ---------- */
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.qcard{border:2px solid var(--ink);border-radius:16px;padding:14px 18px 14px 62px;position:relative;font-size:20px;line-height:1.4;background:#fff}
+.qcard::before{content:attr(data-n);position:absolute;left:14px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;font-family:var(--f-head);font-size:20px;display:grid;place-items:center}
+.qcard b{color:var(--c)}
+
+
+/* ---------- part 2 additions ---------- */
+.tri2{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)}
+.colh{font-family:var(--f-mono);font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.split{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:28px;margin-top:20px;align-items:start}
+.split .rule{margin:0}
+.split .mc{grid-template-columns:1fr;margin-top:0}
+.split .rule li{font-size:18px}
+.note{margin-top:12px;border-left:5px solid var(--gold);background:color-mix(in srgb,var(--gold) 16%,white);border-radius:0 12px 12px 0;padding:8px 14px;font-size:17px;font-weight:600}
+.pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.pair{border:2px solid var(--ink);border-radius:16px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.pair .ph{display:grid;grid-template-columns:1fr 1fr}
+.pair .ph div{padding:10px 12px;font-weight:800;font-size:19px;line-height:1.2}
+.pair .ph div:first-child{border-right:2px solid var(--ink)}
+.pair .ph small{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:2px}
+.pair .pb{border-top:2px solid var(--ink);display:grid;grid-template-columns:1fr 1fr;flex:1}
+.pair .pb p{padding:9px 12px;font-size:15.5px;line-height:1.38;color:var(--ink)}
+.pair .pb p:first-child{border-right:1px dashed var(--line)}
+.pair .pb em{font-style:normal;color:var(--muted)}
+.mc .q .opts.wide .op{min-width:0;font-size:16px;padding:5px 12px}
+.mc.one{grid-template-columns:1fr}
+.mc.one .q{grid-template-columns:minmax(0,1fr) auto}
+.poster li.v{grid-template-columns:104px 1fr auto}
+.poster li .ad{display:block;font-family:var(--f-mono);font-size:13px;font-weight:400;color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
+.order{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-weight:700;font-size:17px}
+.order span{border-radius:999px;padding:4px 12px;color:#fff}
+.order i{font-style:normal;color:var(--muted)}
+.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.plan .slot{min-height:130px}
+.slot{border:2px dashed var(--c);border-radius:16px;padding:16px;background:color-mix(in srgb,var(--c) 5%,white)}
+.slot b{font-family:var(--f-head);font-weight:400;font-size:34px;color:var(--c);line-height:1;display:block;text-transform:uppercase}
+.slot p{margin-top:8px;color:var(--muted);font-size:16px}
+.slot .ex{margin-top:8px;font-weight:700;color:var(--ink);font-size:17px}
+.model{margin-top:18px;border:2px solid var(--ink);border-radius:16px;padding:14px 18px;font-size:21px;font-weight:600;background:#fff}
+.model b{font-weight:800}
+.end{margin-top:34px;text-align:center;font-family:var(--f-mono);letter-spacing:.2em;font-size:14px;color:var(--muted)}
+@media (max-width:880px){
+  body{font-size:17px}
+  section.page{padding:24px 18px 26px;box-shadow:5px 5px 0 var(--c)}
+  .hero{grid-template-columns:1fr;padding:30px 22px}
+  .buckets,.rules,.split,.pairs,.plan{grid-template-columns:1fr}
+  .tri{grid-template-columns:1fr}
+  .tri svg{max-width:360px;margin:0 auto}
+  .traps,.mc,.rw,.qs,.tour{grid-template-columns:1fr}
+  .deck{grid-template-columns:1fr;gap:4px}
+  .deck .count{font-size:60px;text-align:left}
+  .poster li,.poster li.v{grid-template-columns:90px 1fr auto;font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div>
+    <div class="k">PART 2 · THE PLACE TOUR</div>
+    <h1>On <span>Tour</span></h1>
+    <p>We know <b>when</b> the show is. Now: <b>where</b> is the show? A city, a street, an address.</p>
+  </div>
+  <div class="dates">
+    <div class="i"><b>in</b><span>the US · Chicago · Wicker Park</span></div>
+    <div class="o"><b>on</b><span>Elm Street · the corner · the bus</span></div>
+    <div class="a"><b>at</b><span>25 Elm Street · the Blue Room</span></div>
+  </div>
+</header>
+
+<!-- ================= 4 GUESS: SORT PLACES ================= -->
+<section class="page cat" id="sort">
+  <span class="tag">Guess first</span>
+  <h2>Where does it go?</h2>
+  <p class="sub">Now it’s about places. In, on or at? Click a word, then click a box. Just guess, then check.</p>
+  <div class="pool" id="pool"></div>
+  <div class="buckets" id="buckets"></div>
+  <div class="ctl"><button class="btn" id="sck">Check</button><button class="btn ghost" id="srs">Reset</button><span class="score" id="ssc"></span></div>
+</section>
+
+<!-- ================= 5 TRIANGLE: TIME + PLACE ================= -->
+<section class="page cin" id="tri">
+  <span class="tag">The rule</span>
+  <h2>Same triangle, now for places</h2>
+  <p class="sub">Big and general: in. Smaller, a line or a surface: on. One exact point: at. It works for time and for places.</p>
+  <div class="tri tri2">
+    <div class="side">
+      <div class="colh">Time · last lesson</div>
+      <div class="cin"><b>in</b><span>years, seasons, months, parts of the day</span></div>
+      <div class="con"><b>on</b><span>days, dates, one-day holidays</span></div>
+      <div class="cat"><b>at</b><span>clock times, meal times, holiday seasons</span></div>
+    </div>
+    <svg viewBox="0 0 400 330" aria-label="Upside-down triangle: in at the top, on in the middle, at at the bottom">
+      <polygon points="10,10 390,10 280,113 120,113" fill="#2D55E8"/>
+      <polygon points="120,113 280,113 241,220 159,220" fill="#E0512A"/>
+      <polygon points="159,220 241,220 200,320" fill="#0E8F63"/>
+      <text x="200" y="62" text-anchor="middle" fill="#fff" font-family="Anton,Impact,sans-serif" font-size="46">IN</text>
+      <text x="200" y="92" text-anchor="middle" fill="#fff" font-family="Space Mono,monospace" font-size="14">BIG · GENERAL</text>
+      <text x="200" y="167" text-anchor="middle" fill="#fff" font-family="Anton,Impact,sans-serif" font-size="36">ON</text>
+      <text x="200" y="196" text-anchor="middle" fill="#fff" font-family="Space Mono,monospace" font-size="12">MORE SPECIFIC</text>
+      <text x="200" y="262" text-anchor="middle" fill="#fff" font-family="Anton,Impact,sans-serif" font-size="26">AT</text>
+      <text x="200" y="283" text-anchor="middle" fill="#fff" font-family="Space Mono,monospace" font-size="9">EXACT POINT</text>
+    </svg>
+    <div class="side">
+      <div class="colh">Place · today</div>
+      <div class="cin"><b>in</b><span>countries, states, cities, neighborhoods</span></div>
+      <div class="con"><b>on</b><span>streets, corners, the bus and the train, floors of a building</span></div>
+      <div class="cat"><b>at</b><span>addresses, places like home, work, the store, the library, buildings</span></div>
+    </div>
+  </div>
+  <div class="zoom"><span class="w-in">in the US</span><i>›</i><span class="w-in">in Chicago</span><i>›</i><span class="w-in">in Wicker Park</span><i>›</i><span class="w-on">on Elm Street</span><i>›</i><span class="w-at">at 25 Elm Street</span></div>
+  <div class="think"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg><div>Look at your guesses in “Where does it go?”. Which ones were right?</div></div>
+</section>
+
+<!-- ================= 6 IN ================= -->
+<section class="page cin" id="in">
+  <span class="tag">Step 1 · in</span>
+  <h2>In: big areas and inside</h2>
+  <p class="sub">Read the examples aloud. Then do the sentences on the right.</p>
+  <div class="split">
+    <div class="rule cin"><div class="rh"><b>in</b><span>BIG · INSIDE</span></div><ul>
+      <li><small>countries · states</small>The band is famous <b>in</b> the US and <b>in</b> Canada. My cousin lives <b>in</b> Texas.</li>
+      <li><small>cities</small>Our first show is <b>in</b> Chicago.</li>
+      <li><small>neighborhoods</small>The venue is <b>in</b> Wicker Park.</li>
+      <li><small>inside a room or space</small>We practice <b>in</b> the garage. Your guitar is <b>in</b> the case.</li>
+      <li><small>small cars</small>I left my phone <b>in</b> the car.</li>
+    </ul></div>
+    <div class="mc one" id="mci"></div>
+  </div>
+</section>
+
+<!-- ================= 7 ON ================= -->
+<section class="page con" id="on">
+  <span class="tag">Step 2 · on</span>
+  <h2>On: streets, corners, floors</h2>
+  <p class="sub">Now on. Careful: some sentences on the right still need in!</p>
+  <div class="split">
+    <div class="rule con"><div class="rh"><b>on</b><span>A LINE · A SURFACE</span></div><ul>
+      <li><small>streets · avenues</small>The venue is <b>on</b> Sunset Boulevard.</li>
+      <li><small>corners</small>There’s a coffee shop <b>on</b> the corner.</li>
+      <li><small>buses, trains, planes</small>We slept <b>on</b> the bus all night.</li>
+      <li><small>floors of a building</small>The dressing room is <b>on</b> the second floor.</li>
+      <li><small>stage · surfaces</small>The drummer is <b>on</b> stage. The setlist is <b>on</b> the floor.</li>
+    </ul>
+    <p class="note" style="margin:0 12px 12px">In the US, the <b>first floor</b> is the floor at street level.</p></div>
+    <div class="mc one" id="mco"></div>
+  </div>
+</section>
+
+<!-- ================= 8 AT ================= -->
+<section class="page cat" id="at">
+  <span class="tag">Step 3 · at</span>
+  <h2>At: one exact point</h2>
+  <p class="sub">The smallest one. On the right, you need all three words!</p>
+  <div class="split">
+    <div class="rule cat"><div class="rh"><b>at</b><span>EXACT POINT</span></div><ul>
+      <li><small>address with a number</small>The show is <b>at</b> 25 Elm Street.</li>
+      <li><small>home · work · school</small>I’m <b>at</b> home tonight. Mom is <b>at</b> work.</li>
+      <li><small>the store, the library, the gym</small>Meet me <b>at</b> the library after school.</li>
+      <li><small>a building · a venue</small>They’re playing <b>at</b> the Blue Room.</li>
+      <li><small>events</small>We met <b>at</b> a concert. I saw her <b>at</b> a party.</li>
+    </ul>
+    <p class="note" style="margin:0 12px 12px"><b>at home</b>, no “the”. <b>on</b> Elm Street, but <b>at</b> 25 Elm Street.</p></div>
+    <div class="mc one" id="mca"></div>
+  </div>
+</section>
+
+<!-- ================= 9 TWO WAYS ================= -->
+<section class="page cink" id="pairs">
+  <span class="tag">Two ways to say it</span>
+  <h2>Both are right. What’s the difference?</h2>
+  <p class="sub">Read each pair. Can you make your own example for both sides?</p>
+  <div class="pairs">
+    <div class="pair"><div class="ph"><div class="w-in"><small>small car</small>in the car</div><div class="w-on"><small>big transport</small>on the bus</div></div>
+      <div class="pb"><p>You just sit, you can’t stand up: <b>in</b> a car, a taxi, a truck.</p><p>You can stand and walk around: <b>on</b> a bus, a train, a plane. Also <b>on</b> a bike.</p></div></div>
+    <div class="pair"><div class="ph"><div class="w-at"><small>the place</small>at the store</div><div class="w-in"><small>inside</small>in the store</div></div>
+      <div class="pb"><p>Where you are, what you’re doing: “I’m <b>at</b> the store, buying snacks.”</p><p>Inside the walls: “It’s raining. Let’s wait <b>in</b> the store.”</p></div></div>
+    <div class="pair"><div class="ph"><div class="w-at"><small>the building</small>at school</div><div class="w-in"><small>a student</small>in school</div></div>
+      <div class="pb"><p>At the school building now: “I’m <b>at</b> school until 3.”</p><p>In American English, you are a student: “My sister is still <b>in</b> school.”</p></div></div>
+    <div class="pair"><div class="ph"><div class="w-on"><small>outside</small>on the corner</div><div class="w-in"><small>in a room</small>in the corner</div></div>
+      <div class="pb"><p>Where two streets meet: “There’s a pizza place <b>on</b> the corner.” <em>(at the corner is OK too)</em></p><p>Inside a room: “My amp is <b>in</b> the corner of my bedroom.”</p></div></div>
+    <div class="pair"><div class="ph"><div class="w-on"><small>a street name</small>on Elm Street</div><div class="w-in"><small>the road</small>in the street</div></div>
+      <div class="pb"><p>Where something is: “The venue is <b>on</b> Elm Street.”</p><p>On the road, where cars drive: “Don’t play <b>in</b> the street!”</p></div></div>
+    <div class="pair"><div class="ph"><div class="w-at"><small>the place</small>at home</div><div class="w-in"><small>inside</small>in the house</div></div>
+      <div class="pb"><p>Not out, not at school: “I’m <b>at</b> home.” Also <b>at</b> my house.</p><p>Inside, not in the yard: “The dog is <b>in</b> the house.”</p></div></div>
+  </div>
+</section>
+
+<!-- ================= 10 WHICH ONE ================= -->
+<section class="page cat" id="which">
+  <span class="tag">Your choice</span>
+  <h2>Which one fits?</h2>
+  <p class="sub">Both phrases are correct English, but only one fits the situation. Why?</p>
+  <div class="mc" id="mcw"></div>
+</section>
+
+<!-- ================= 11 TOUR: WHERE AND WHEN ================= -->
+<section class="page con" id="tour">
+  <span class="tag">Tour dates</span>
+  <h2>Where and when is the show?</h2>
+  <p class="sub">Answer with every detail: place first, then time. Places go from small to big.</p>
+  <div class="tour">
+    <div class="poster">
+      <div class="bn">The Late<br><span>Bloomers</span></div>
+      <div class="yr">US TOUR · DECEMBER 2026</div>
+      <ul>
+        <li class="v"><b>SAT · DEC 5</b><em>The Blue Room<span class="ad">25 Elm St · Chicago</span></em><span>8 PM</span></li>
+        <li class="v"><b>FRI · DEC 11</b><em>Echo Hall<span class="ad">410 Sunset Blvd · Los Angeles</span></em><span>7:30 PM</span></li>
+        <li class="v"><b>SUN · DEC 13</b><em>The Cellar<span class="ad">88 Broadway · Nashville</span></em><span>NOON</span></li>
+        <li class="v"><b>DEC 31</b><em>Central Park<span class="ad">New York</span></em><span>MIDNIGHT</span></li>
+      </ul>
+    </div>
+    <div class="ask" id="ask"></div>
+  </div>
+  <div class="order"><span style="background:var(--at)">at the Blue Room</span><span style="background:var(--on)">on Elm Street</span><span style="background:var(--in)">in Chicago</span><i>+</i><span style="background:var(--on)">on Saturday</span><span style="background:var(--at)">at 8 p.m.</span></div>
+</section>
+
+<!-- ================= 12 RIGHT OR WRONG: MIX ================= -->
+<section class="page cin" id="rw">
+  <span class="tag">Fix it · Time + place</span>
+  <h2>Right or wrong?</h2>
+  <p class="sub">Now everything together. If it’s wrong, say the correct sentence.</p>
+  <div class="rw" id="rwl"></div>
+</section>
+
+<!-- ================= 13 TALK ================= -->
+<section class="page con" id="talk">
+  <span class="tag">About you</span>
+  <h2>Your places</h2>
+  <p class="sub">Answer with in, on or at. Then ask me the same question.</p>
+  <div class="qs">
+    <div class="qcard" data-n="1">Where were you <b>on</b> Thanksgiving? Were you <b>at</b> home or <b>at</b> someone’s house?</div>
+    <div class="qcard" data-n="2">Where does your band practice: <b>at</b> school, <b>at</b> someone’s house, <b>in</b> a garage?</div>
+    <div class="qcard" data-n="3">How do you get to school: <b>in</b> a car, <b>on</b> the bus, <b>on</b> foot?</div>
+    <div class="qcard" data-n="4">Where do you do your homework: <b>in</b> your room, <b>at</b> the library, <b>at</b> a café?</div>
+    <div class="qcard" data-n="5">Which floor is your favorite classroom <b>on</b>? What’s <b>on</b> the walls?</div>
+    <div class="qcard" data-n="6">Where did you see your first concert? Who was <b>on</b> stage?</div>
+  </div>
+</section>
+
+<!-- ================= 14 DREAM TOUR ================= -->
+<section class="page cat" id="dream">
+  <span class="tag">Final</span>
+  <h2>Plan your dream tour</h2>
+  <p class="sub">Your band is going on tour! Choose three shows. For each show, say where and when, with “going to”.</p>
+  <div class="plan">
+    <div class="slot cin"><b>in</b><p>Which city? Which country?</p><p class="ex">in Los Angeles</p></div>
+    <div class="slot cat"><b>at</b><p>Which venue?</p><p class="ex">at the Hollywood Bowl</p></div>
+    <div class="slot con"><b>on</b><p>Which day or date?</p><p class="ex">on July 4th</p></div>
+    <div class="slot cat"><b>at</b><p>What time?</p><p class="ex">at 9 p.m.</p></div>
+  </div>
+  <div class="model">We’re <b>going to play</b> <b class="w-at">at</b> the Hollywood Bowl <b class="w-in">in</b> Los Angeles <b class="w-on">on</b> July 4th <b class="w-at">at</b> 9 p.m.</div>
+  <div class="think"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg><div>Then I ask you: Where are you going to sleep? How are you going to travel, on a bus or on a plane? Who is going to be on stage with you?</div></div>
+</section>
+
+<p class="end">THE PLACE TOUR · THAT’S A WRAP</p>
+</div>
+
+<script>
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var CLS={'in':'w-in','on':'w-on','at':'w-at'};
+
+/* ---------- sort ---------- */
+(function(){
+ var W=[["the US","in"],["Elm Street","on"],["25 Elm Street","at"],["Chicago","in"],["the bus","on"],["home","at"],["Brooklyn","in"],["the corner","on"],["the library","at"],["the car","in"],["the second floor","on"],["school","at"],["a concert","at"]];
+ var B=[["in","cin","big"],["on","con","line · surface"],["at","cat","exact point"]];
+ var pool=$('#pool'),bk=$('#buckets'),sel=null;
+ function build(){
+  pool.innerHTML=W.map(function(w,i){return '<button class="chip" data-i="'+i+'">'+w[0]+'</button>'}).join('');
+  bk.innerHTML=B.map(function(b){return '<div class="bucket '+b[1]+'" data-b="'+b[0]+'"><div class="bh">'+b[0]+'<small>'+b[2]+'</small></div><div class="chips"></div></div>'}).join('');
+  sel=null;$('#ssc').textContent='';
+ }
+ build();
+ document.getElementById('sort').addEventListener('click',function(e){
+  var c=e.target.closest('.chip'),b=e.target.closest('.bucket');
+  if(c){$$('#sort .chip').forEach(function(x){x.classList.remove('sel')});
+   if(sel===c){sel=null;return}sel=c;c.classList.add('sel');c.classList.remove('ok','no');return}
+  if(b&&sel){$('.chips',b).appendChild(sel);sel.classList.remove('sel','ok','no');sel=null;$('#ssc').textContent=''}
+  else if(e.target.closest('.pool')&&sel){pool.appendChild(sel);sel.classList.remove('sel');sel=null}
+ });
+ $('#sck').onclick=function(){var ok=0,n=0;$$('.bucket').forEach(function(b){$$('.chip',b).forEach(function(c){n++;var r=W[+c.dataset.i][1]==b.dataset.b;c.classList.toggle('ok',r);c.classList.toggle('no',!r);if(r)ok++})});
+  $('#ssc').textContent=ok+' / '+W.length+(n<W.length?' · '+(W.length-n)+' left':'')};
+ $('#srs').onclick=build;
+})();
+
+/* ---------- multiple choice: items [sentence, answer, label?, ownOptions?] ---------- */
+function mc(el,items,opts){var sc=0;
+ el.innerHTML=items.map(function(it,n){var o=it[3]||opts;return '<div class="q"><p>'+(n+1)+'. '+(it[2]?'<span class="yr">'+it[2]+'</span>':'')+it[0].replace('___','<span class="gap">&nbsp;</span>')+'</p><div class="opts'+(it[3]?' wide':'')+'">'+o.map(function(x){return '<button class="op">'+x+'</button>'}).join('')+'</div></div>'}).join('')+'<p class="score"></p>';
+ var s=$('.score',el);
+ el.addEventListener('click',function(e){var b=e.target.closest('.op');if(!b)return;var q=b.closest('.q'),i=$$('.q',el).indexOf(q);
+  if(q.classList.contains('done'))return;
+  if(b.textContent==items[i][1]){b.classList.add('ok');q.classList.add('done');$('.gap',q).textContent=items[i][1]=='—'?'':items[i][1];if(!q.dataset.w)sc++;s.textContent='Score: '+sc+' / '+items.length}
+  else{b.classList.add('no');q.dataset.w=1}});
+}
+var IOA=["in","on","at"];
+mc($('#mci'),[
+ ["My grandparents live ___ Florida.","in"],
+ ["The Late Bloomers are on tour ___ the US.","in"],
+ ["Our next show is ___ Nashville.","in"],
+ ["The best record store is ___ Brooklyn.","in"],
+ ["We keep the drums ___ the garage.","in"],
+ ["Wait, my guitar pick is ___ the car!","in"]
+],IOA);
+mc($('#mco'),[
+ ["The club is ___ Sunset Boulevard.","on"],
+ ["Our dressing room is ___ the third floor.","on"],
+ ["The band slept ___ the bus all night.","on"],
+ ["Our drummer is already ___ stage!","on"],
+ ["There’s a taco place ___ the corner.","on"],
+ ["The club is ___ Los Angeles.","in"]
+],IOA);
+mc($('#mca'),[
+ ["The show is ___ 410 Sunset Boulevard.","at"],
+ ["I can’t come out. I’m ___ home with my little brother.","at"],
+ ["Let’s meet ___ the library at four.","at"],
+ ["The venue is ___ Broadway.","on"],
+ ["I met my best friend ___ a concert.","at"],
+ ["Our van is ___ the parking lot.","in"]
+],IOA);
+mc($('#mcw'),[
+ ["Mom: “Where are you?” Me: “I’m ___, buying snacks.”","at the store",0,["at the store","in the store"]],
+ ["It’s raining really hard. Let’s wait ___ until it stops.","in the store",0,["at the store","in the store"]],
+ ["Sorry, I can’t call you now. I’m ___ until 3.","at school",0,["at school","in school"]],
+ ["My sister is 20. She doesn’t work, she’s still ___.","in school",0,["at school","in school"]],
+ ["Kids, come inside! Don’t play ___!","in the street",0,["in the street","on Elm Street"]],
+ ["There’s a great pizza place ___ of 5th and Main.","on the corner",0,["on the corner","in the corner"]],
+ ["My old amp is ___ of my bedroom.","in the corner",0,["on the corner","in the corner"]],
+ ["We were so tired that we slept ___ all the way to Denver.","on the bus",0,["in the car","on the bus"]]
+]);
+
+/* ---------- tour questions ---------- */
+(function(){var Q=[
+ ["Where is the Chicago show?","It’s at the Blue Room, at 25 Elm Street, in Chicago."],
+ ["Which street is Echo Hall on?","It’s on Sunset Boulevard, in Los Angeles."],
+ ["When and where is the Nashville show?","It’s at the Cellar on Broadway, in Nashville, on Sunday, December 13, at noon."],
+ ["Where is the New Year’s Eve show?","It’s in Central Park, in New York, on New Year’s Eve, at midnight. (in the park: a big area)"]
+];
+ $('#ask').innerHTML=Q.map(function(q,i){return '<div class="aq"><p><span>'+(i+1)+'. '+q[0]+'</span><button>Answer</button></p><div class="a">'+q[1]+'</div></div>'}).join('')+'<div class="your">Your turn: ask me about one show. I answer, you check!</div>';
+ $('#ask').addEventListener('click',function(e){var b=e.target.closest('button');if(b)b.closest('.aq').classList.toggle('open')});
+})();
+
+/* ---------- right or wrong ---------- */
+function rw(el,R){var sc=0;
+ el.innerHTML=R.map(function(r,i){return '<div class="it"><p>'+(i+1)+'. '+r[0]+'</p><div class="opts"><button class="op" data-v="1">Right</button><button class="op" data-v="0">Wrong</button></div><p class="fix">'+r[2]+'</p></div>'}).join('')+'<p class="score"></p>';
+ el.addEventListener('click',function(e){var b=e.target.closest('.op');if(!b)return;var it=b.closest('.it'),i=$$('.it',el).indexOf(it);if(it.classList.contains('done'))return;
+  if(+b.dataset.v==R[i][1]){b.classList.add('ok');it.classList.add('done');if(!it.dataset.w)sc++;$('.score',el).textContent='Score: '+sc+' / '+R.length}
+  else{b.classList.add('no');it.dataset.w=1}});
+}
+rw($('#rwl'),[
+ ["I live on Chicago.",0,"I live in Chicago."],
+ ["The concert is at the Blue Room on Saturday.",1,"Right!"],
+ ["I’m in home right now.",0,"I’m at home right now."],
+ ["We’re playing on 88 Broadway.",0,"We’re playing at 88 Broadway."],
+ ["She lives on Maple Street.",1,"Right!"],
+ ["I left my headphones on the bus.",1,"Right!"],
+ ["The show starts on 8 p.m. in Friday.",0,"The show starts at 8 p.m. on Friday."],
+ ["My locker is in the second floor.",0,"My locker is on the second floor."],
+ ["We met at a party last summer.",1,"Right! No word before last summer."],
+ ["Get on the car, we’re late!",0,"Get in the car, we’re late!"]
+]);
+</script>
+</body>
+</html>
