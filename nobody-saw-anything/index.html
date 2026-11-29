@@ -93,7 +93,10 @@ h2 span{color:var(--red)}
 .sys td{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:.35em .7em;font-weight:600}
 .sys td small{display:block;font-weight:400;color:var(--mut);font-size:.72em}
 .sys tr.every td{background:var(--tapesoft)}
-.rules{display:grid;gap:12px;grid-template-columns:1fr 1.25fr}
+.rules{display:grid;gap:12px;grid-template-columns:1fr 1.15fr .9fr}
+.rbox.also{border-color:var(--blue)}
+.rbox.also h4{color:var(--blue)}
+.rbox{font-size:.92em}
 @media (max-width:900px){.rules{grid-template-columns:1fr}}
 .rbox{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:.7em 1em}
 .rbox h4{margin:0 0 .4em;font:400 1.3em var(--display);text-transform:uppercase}
@@ -194,11 +197,13 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
         <li><b>any- = it doesn't matter who / what / where</b> (positive!): <i>Anyone</i> can do it. Sit <i>anywhere</i>. I'll eat <i>anything</i>.</li>
         <li><b>some- in questions</b> when we offer, ask for something, or expect “yes”: Would you like <i>something</i> to drink? Can <i>someone</i> help me?</li>
         <li><b>At the start of a sentence, use no-:</b> <i>Nobody</i> came. Not <s>Anybody didn't come</s>.</li>
-        <li><b>Later we say “they”:</b> Someone left <i>their</i> phone.</li>
-        <li><b>+ else:</b> someone else, anything else, nowhere else.</li>
+      </ul></div>
+      <div class="rbox also"><h4>Also good to know</h4><ul>
+        <li><b>After someone / everyone we say “they”:</b> Someone left <i>their</i> phone. Everyone said <i>they</i> were tired.</li>
+        <li><b>+ else = other / more:</b> <i>someone else</i> (a different person), <i>anything else</i> (one more thing), <i>nowhere else</i> (no other place).</li>
       </ul></div>
     </div>
-    <div class="look"><span><b>Lookalikes:</b></span><span><b>sometimes</b> = from time to time</span><span><b>sometime</b> = at some time in the future</span><span><b>anytime</b> = whenever you want</span><span><b>anyway</b> = it doesn't matter, so…</span><span><b>somehow</b> = in a way I don't know</span></div>
+    
     <div class="think"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 19h5M10.5 22h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><p>Look back at the warm-up. Which rule did each wrong sentence break?</p></div>
   </div>
 </section>
@@ -331,7 +336,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
   <span class="tab"><b>05</b> All files together</span>
   <div class="folder">
     <h2>Mixed test · <span>part 1</span></h2>
-    <div class="task"><span class="t">TASK</span><p>People, things, places and lookalikes, all mixed. Choose fast!</p></div>
+    <div class="task"><span class="t">TASK</span><p>People, things and places, all mixed. Choose fast!</p></div>
     <div class="grid" style="--min:260px" id="q-m1"></div>
   </div>
 </section>
@@ -540,10 +545,10 @@ quiz('q-m1',[
   {q:"___ took my seat while I was in the restroom!",o:["Somebody","Anybody","Nobody"]},
   {q:"I've been almost ___ in Europe, but never to Asia.",o:["everywhere","anywhere","nowhere"]},
   {q:"She didn't say ___ about her new job.",o:["anything","nothing","anywhere"]},
-  {q:"You can call me ___, day or night.",o:["anytime","sometime","sometimes"]},
+  {q:"I left my umbrella ___, but I can't remember where.",o:["somewhere","anywhere","nowhere"]},
   {q:"___ in my family speaks English, so I'm always the translator.",o:["Nobody","Anybody","Somebody"]},
-  {q:"We ___ watch films on Fridays, but not every week.",o:["sometimes","sometime","anytime"]},
-  {q:"Let's meet for coffee ___ next week.",o:["sometime","sometimes","somewhere"]}
+  {q:"It's a secret. Promise you won't tell ___.",o:["anyone","no one","someone"]},
+  {q:"My bag is so full. There's no room for ___ else.",o:["anything","nothing","something"]}
 ]);
 quiz('q-m2',[
   {q:"I don't know ___ about cars.",o:["anything","nothing","something"]},
