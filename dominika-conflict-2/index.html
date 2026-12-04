@@ -169,6 +169,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .seg.miss{background:var(--tint)}
 .fix{color:var(--oli);font-weight:600;font-size:.86em}
 
+/* phrase bank for role-play */
+.pb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4em}
+.pb > div{background:var(--tau-soft);border-radius:14px;padding:.35em .6em;display:grid;gap:.25em;align-content:start}
+.pb .k{font-size:.58em;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--oli)}
+.pb p{font-size:.76em;line-height:1.26}
 /* checklist chips for role-play */
 .check{display:flex;flex-wrap:wrap;gap:.4em}
 .ck{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:.12em .8em;font-size:.75em;font-weight:600;display:inline-flex;gap:.35em;align-items:center}
@@ -182,6 +187,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (max-width:860px){
   .g3,.g4,.tools,.tech,.posture{grid-template-columns:repeat(2,minmax(0,1fr))}
   .frames{grid-template-columns:1fr}
+  .pb{grid-template-columns:repeat(2,minmax(0,1fr))}
   .spot{grid-template-columns:1fr}
 }
 @media (max-width:540px){
@@ -431,6 +437,14 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="c"><b>Case 1 · Pyjamas</b>The seam came apart after the first wash. No receipt. The customer wants a cash refund.</div>
     <div class="c"><b>Case 2 · Cracked vase</b>A vase cracked after a week. The customer is loud, and the queue is growing.</div>
   </div>
+  <p class="tag">Phrases you can use</p>
+  <div class="pb">
+    <div><span class="k">1 · Listen</span><p>“Could you tell me what happened?”</p><p>“Let’s step to the side, so I can help you properly.”</p></div>
+    <div><span class="k">2 · Empathise</span><p>“I’m sorry about that. I can see why you’re upset.”</p><p>“I understand, that’s really annoying.”</p></div>
+    <div><span class="k">3 · Ask</span><p>“When did you buy it?”</p><p>“How did you pay? By card?”</p></div>
+    <div><span class="k">4 · Answer</span><p>“It looks like a manufacturing defect, so we can exchange it.”</p><p>“I’m afraid I can’t give a cash refund without a receipt, but what I can do is…”</p><p>“We can exchange it, or I can give you a store credit. Which works better for you?”</p></div>
+    <div><span class="k">5 · Close</span><p>“Thank you for your patience.”</p><p>“Is there anything else I can help you with?”</p></div>
+  </div>
   <p class="tag">What did you use?</p>
   <div class="check" data-check></div>
 </section>
@@ -440,9 +454,17 @@ button{font:inherit;color:inherit;cursor:pointer}
   <span class="tag">Role-play · team · you are the manager</span>
   <h2>Play the scene</h2>
   <div class="grid g3">
-    <div class="c"><b>Case 3 · Weekend off</b>An assistant asks for Saturday and Sunday off. The rota is done, and you need staff.</div>
+    <div class="c"><b>Case 3 · Weekend off</b>An assistant asks for Saturday and Sunday off. The schedule is done, and you need staff.</div>
     <div class="c"><b>Case 4 · Re-tagging</b>The night team re-tagged the prices badly. They were very tired. You need to give feedback.</div>
     <div class="c"><b>Case 5 · Offended</b>You gave feedback to an assistant in front of the team. She was offended, and now she doesn’t talk to you.</div>
+  </div>
+  <p class="tag">Phrases you can use</p>
+  <div class="pb">
+    <div><span class="k">1 · Listen</span><p>“Have you got a minute? I’d like to talk.”</p><p>“Tell me more. What’s going on?”</p></div>
+    <div><span class="k">2 · Empathise</span><p>“I know night shifts are exhausting.”</p><p>“I’m sorry I said it in front of the team. That wasn’t fair.”</p></div>
+    <div><span class="k">3 · Ask</span><p>“Which day is more important for you?”</p><p>“What would make this easier for you?”</p></div>
+    <div><span class="k">4 · Answer</span><p>“The schedule is already done, but what I can do is…”</p><p>“Thank you for staying late. One small thing: some prices were wrong. Could we check them together?”</p><p>“Next time, I’ll talk to you in private.”</p></div>
+    <div><span class="k">5 · Close</span><p>“Thank you for telling me.”</p><p>“Let’s see how it goes next week.”</p></div>
   </div>
   <p class="tag">What did you use?</p>
   <div class="check" data-check></div>
@@ -531,7 +553,7 @@ taskList($('#policyC'),[
 taskList($('#policyT'),[
  ["“Why do we have to change the whole table again? We did it last week!”","“I know, it’s a lot of work. Here’s why: head office moved the new collection to the front because it sells better there. Let’s do it together before we open.”"],
  ["“Why can’t I keep my phone in my pocket?”","“I know this isn’t easy. Here’s why: customers feel ignored when we look at our phones. Let’s keep phones in the stockroom; you can check yours on your break.”"],
- ["“Why me again on the 26th?”","“I hear you, and I’m sorry. Let’s look at the rota together. If you work on the 26th, you can choose your day off next week.”"]]);
+ ["“Why me again on the 26th?”","“I hear you, and I’m sorry. Let’s look at the schedule together. If you work on the 26th, you can choose your day off next week.”"]]);
 
 /* ladder */
 const LD=[
@@ -559,7 +581,7 @@ LD.forEach(([s,steps])=>{
 /* open questions */
 taskList($('#openQ'),[
  ["“Is it broken?”","“What exactly happened?”"],
- ["“Are you unhappy with the rota?”","“What isn’t working for you in the rota?”"],
+ ["“Are you unhappy with the schedule?”","“What isn’t working for you in the schedule?”"],
  ["“Did you keep the receipt?”","“How did you pay for it?”"],
  ["“Was your shift OK?”","“How was your shift? What was the hardest part?”"]],"Show an open question");
 
@@ -569,7 +591,7 @@ const T=[
  ["Explain your limits","Say clearly what you can’t decide, and then what you CAN do.","They ask for something outside your authority.","“This is outside my authority, but what I can do is…”","“I can’t change the head office deadline, but I can give you extra help on Friday.”"],
  ["Offer two options","Give two clear choices. The person feels in control again.","You can’t give exactly what they want.","“We can exchange it, or I can give you a store credit. Which works better for you?”","“You can take Sunday off this week or next week. Which do you prefer?”"],
  ["Ask for their advice","Ask what would help. People calm down when you ask their opinion.","You don’t know what the person really wants.","“What would be the best solution for you?”","“How would you organise the delivery to make it easier?”"],
- ["Turn a limit into a benefit","Show how the rule also helps them.","They complain about a rule.","“We don’t take back used candles. That’s why every candle you buy here is new.”","“The new rota is strict, but it means everyone gets two full weekends a month.”"],
+ ["Turn a limit into a benefit","Show how the rule also helps them.","They complain about a rule.","“We don’t take back used candles. That’s why every candle you buy here is new.”","“The new schedule is strict, but it means everyone gets two full weekends a month.”"],
  ["Move it to the past","Agree it was a problem, and show it is already fixed.","They complain about something that happened before.","“You’re right, that was a problem last month. We’ve changed our delivery procedure since then.”","“Yes, the last inventory was chaotic. This time we have a clear plan.”"]];
 T.forEach(([n,what,when,cus,team],k)=>{
   const b=document.createElement('button');b.type='button';b.className='tq';
@@ -584,7 +606,7 @@ const ML=[
  ["A customer is angry about a late delivery last month.",5],
  ["“Why can’t I return a used candle? That’s a stupid rule!”",4],
  ["A customer says: “I don’t know what I want. Just do something!”",3],
- ["An assistant can’t work on Saturday, and the rota is done.",2],
+ ["An assistant can’t work on Saturday, and the schedule is done.",2],
  ["Head office wants the window changed by tomorrow. Your team says it’s too much.",1],
  ["Two assistants argue about who restocks the shelves. Both want it fixed.",0]];
 const mL=$('#mL'),mR=$('#mR'),svg=$('#lines');let selL=null,selR=null;const done=[];
