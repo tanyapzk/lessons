@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Speech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#F4EFE6; --card:#FFFDF9; --ink:#1B1A22; --muted:#625F6B; --line:#E2DACB;
+  --in:#2D55E8; --on:#E0512A; --at:#0E8F63; --gold:#F2B705;
+  --ok:#0E8F63; --no:#C2352B;
+  --f-head:"Anton",Impact,"Arial Narrow",sans-serif;
+  --f-body:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"Space Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:19px;line-height:1.5;padding:0 16px 80px;--c:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{margin:0;font-weight:400}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--in);outline-offset:3px;border-radius:8px}
+.cin{--c:var(--in)} .con{--c:var(--on)} .cat{--c:var(--at)} .cink{--c:var(--ink)}
+.w-in{color:var(--in)} .w-on{color:var(--on)} .w-at{color:var(--at)}
+b.p{font-weight:800}
+
+/* ---------- section ---------- */
+section.page{margin-top:34px;background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:30px 36px 34px;box-shadow:8px 8px 0 var(--c)}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--c);color:#fff;padding:3px 10px;border-radius:6px}
+.page h2{font-family:var(--f-head);font-size:clamp(36px,5vw,56px);line-height:1;text-transform:uppercase;letter-spacing:.01em;margin-top:12px}
+.page .sub{color:var(--muted);margin-top:8px;max-width:780px}
+
+/* ---------- hero (gig poster) ---------- */
+.hero{margin-top:26px;background:var(--ink);color:var(--bg);border-radius:22px;padding:40px 42px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:34px;align-items:center;position:relative;overflow:hidden}
+.hero .k{font-family:var(--f-mono);font-size:14px;letter-spacing:.24em;color:var(--gold)}
+.hero h1{font-family:var(--f-head);font-size:clamp(84px,14vw,170px);line-height:.86;text-transform:uppercase;margin-top:10px}
+.hero h1 span{display:block;color:var(--gold)}
+.hero p{margin-top:16px;font-size:20px;color:color-mix(in srgb,var(--bg) 82%,var(--ink));max-width:430px}
+.dates{border:2px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:16px;padding:8px 22px}
+.dates div{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-top:1px dashed color-mix(in srgb,var(--bg) 30%,transparent)}
+.dates div:first-child{border-top:0}
+.dates b{font-family:var(--f-head);font-weight:400;font-size:44px;line-height:1;text-transform:uppercase;width:72px}
+.dates span{font-family:var(--f-mono);font-size:22px;letter-spacing:.04em}
+.dates .i b{color:#8FA6FF} .dates .o b{color:#FF8B66} .dates .a b{color:#4FD3A0}
+
+/* ---------- buttons ---------- */
+.btn{border:2px solid var(--ink);background:var(--c);color:#fff;border-radius:999px;padding:9px 20px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn svg{width:18px;height:18px}
+.ctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.score{font-family:var(--f-mono);font-weight:700}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--c)}
+
+/* ---------- deck ---------- */
+.deck{margin-top:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.deck .count{font-family:var(--f-head);font-size:110px;line-height:1;color:color-mix(in srgb,var(--c) 35%,white);min-width:110px;text-align:center}
+.deck .q{font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.2;min-height:2.6em;display:flex;align-items:center}
+.deck .ans{margin-top:10px;font-size:22px;font-weight:600;color:var(--muted);min-height:1.6em;visibility:hidden}
+.deck .ans.show{visibility:visible}
+.deck .ans b{font-family:var(--f-head);font-weight:400;font-size:34px;letter-spacing:.02em;text-transform:uppercase;margin-right:8px;vertical-align:-3px}
+.blank{display:inline-block;min-width:88px;border-bottom:4px solid var(--c);margin-right:10px;text-align:center}
+
+/* ---------- sort ---------- */
+.pool{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;min-height:52px;padding:12px;border:2px dashed var(--line);border-radius:14px}
+.chip{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:7px 16px;font-weight:700;font-size:18px;transition:transform .15s}
+.chip.sel{background:var(--ink);color:#fff;transform:translateY(-2px)}
+.chip.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,white);color:var(--ok)}
+.chip.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,white);color:var(--no)}
+.buckets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.bucket{border:2px solid var(--c);border-radius:16px;min-height:200px;padding:12px;background:color-mix(in srgb,var(--c) 6%,white);text-align:left;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.bucket .bh{font-family:var(--f-head);font-size:40px;line-height:1;color:var(--c);text-transform:uppercase;width:100%}
+.bucket .bh small{font-family:var(--f-mono);font-size:13px;color:var(--muted);text-transform:none;margin-left:8px;letter-spacing:.04em}
+.bucket .chips{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---------- triangle ---------- */
+.tri{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:center;margin-top:16px}
+.tri svg{width:100%;height:auto;display:block}
+.tri .side{display:flex;flex-direction:column;gap:22px}
+.tri .side div{border-left:5px solid var(--c);padding:4px 0 4px 14px}
+.tri .side b{font-family:var(--f-head);font-weight:400;font-size:28px;color:var(--c);text-transform:uppercase;display:block;line-height:1}
+.tri .side span{font-size:17px;color:var(--muted)}
+.zoom{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;font-size:22px;font-weight:700;justify-content:center}
+.zoom span{padding:6px 14px;border-radius:999px;border:2px solid currentColor}
+.zoom i{font-style:normal;color:var(--muted)}
+.think{margin-top:16px;background:color-mix(in srgb,var(--gold) 22%,white);border-radius:14px;padding:12px 18px;font-weight:600;display:flex;gap:12px;align-items:flex-start}
+.think svg{width:24px;height:24px;flex:none;margin-top:2px}
+
+/* ---------- rule cards ---------- */
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.rule{border:2px solid var(--c);border-radius:16px;overflow:hidden;background:#fff}
+.rule .rh{background:var(--c);color:#fff;padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+.rule .rh b{font-family:var(--f-head);font-weight:400;font-size:40px;line-height:1;text-transform:uppercase}
+.rule .rh span{font-family:var(--f-mono);font-size:13px;letter-spacing:.06em}
+.rule ul{list-style:none;margin:0;padding:8px 16px 14px}
+.rule li{padding:7px 0;border-top:1px solid var(--line);font-size:17px;line-height:1.35}
+.rule li:first-child{border-top:0}
+.rule li small{display:block;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rule li b{color:var(--c)}
+
+/* ---------- traps ---------- */
+.traps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.trap{border:2px solid var(--line);border-radius:16px;padding:14px 18px;background:#fff}
+.trap h3{font-weight:800;font-size:15px;font-family:var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.trap p{margin-top:6px;font-size:20px;line-height:1.45}
+.trap .vs{font-family:var(--f-mono);font-size:14px;color:var(--muted);margin:0 6px}
+.trap.wide{grid-column:1/-1}
+.x{color:var(--no);text-decoration:line-through;font-weight:600}
+
+/* ---------- multiple choice ---------- */
+.mc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 34px;margin-top:20px}
+.mc .q{padding:9px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.mc .q .opts{margin-top:0;flex-wrap:nowrap}
+.mc .q p{font-size:19px;font-weight:600}
+.mc .q p .yr{font-family:var(--f-mono);font-size:12px;color:#fff;background:var(--c);border-radius:4px;padding:1px 6px;margin-right:6px;letter-spacing:.04em;vertical-align:2px}
+.mc .score{grid-column:1/-1;margin-top:6px}
+.opts{display:flex;gap:8px;margin-top:5px;flex-wrap:wrap}
+.op{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:5px 16px;font-weight:800;font-size:17px;min-width:58px}
+.op.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.op.no{background:color-mix(in srgb,var(--no) 12%,white);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.q .gap{display:inline-block;min-width:44px;border-bottom:3px solid var(--ink);text-align:center;font-weight:800}
+.q.done .gap{border-color:var(--ok);color:var(--ok)}
+
+/* ---------- poster ---------- */
+.tour{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;margin-top:20px;align-items:start}
+.poster{background:var(--ink);color:var(--bg);border-radius:16px;padding:22px 22px 18px;position:relative;overflow:hidden}
+.poster::before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--on);opacity:.9}
+.poster .bn{position:relative;font-family:var(--f-head);font-size:46px;line-height:.95;text-transform:uppercase}
+.poster .bn span{color:var(--gold)}
+.poster .yr{position:relative;font-family:var(--f-mono);letter-spacing:.2em;font-size:13px;color:color-mix(in srgb,var(--bg) 70%,var(--ink));margin-top:4px}
+.poster ul{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.poster li{display:grid;grid-template-columns:118px 1fr auto;gap:10px;padding:10px 0;border-top:1px dashed color-mix(in srgb,var(--bg) 30%,transparent);font-family:var(--f-mono);font-size:16px;align-items:baseline}
+.poster li b{color:var(--gold)}
+.poster li em{font-style:normal;font-family:var(--f-body);font-weight:700;font-size:18px}
+.ask{display:flex;flex-direction:column;gap:10px}
+.ask .aq{border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:#fff}
+.ask .aq p{font-weight:700;font-size:19px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.ask .aq .a{margin-top:6px;color:var(--muted);display:none;font-size:18px}
+.ask .aq.open .a{display:block}
+.ask .aq button{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;flex:none}
+.your{margin-top:4px;background:color-mix(in srgb,var(--gold) 22%,white);border-radius:14px;padding:12px 14px;font-weight:600}
+
+/* ---------- right or wrong ---------- */
+.rw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px;margin-top:20px}
+.rw .it{border-top:1px solid var(--line);padding:8px 0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.rw .it .opts{margin-top:0}
+.rw .it .fix{grid-column:1/-1;margin-top:0!important}
+.rw .it p{font-size:20px;font-weight:600}
+.rw .it .fix{margin-top:4px;font-size:17px;color:var(--ok);font-weight:700;visibility:hidden}
+.rw .it.done .fix{visibility:visible}
+.rw .score{grid-column:1/-1}
+
+/* ---------- talk ---------- */
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.qcard{border:2px solid var(--ink);border-radius:16px;padding:14px 18px 14px 62px;position:relative;font-size:20px;line-height:1.4;background:#fff}
+.qcard::before{content:attr(data-n);position:absolute;left:14px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;font-family:var(--f-head);font-size:20px;display:grid;place-items:center}
+.qcard b{color:var(--c)}
+
+/* ---------- final game ---------- */
+.game{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.slot{border:2px dashed var(--c);border-radius:16px;padding:18px;min-height:150px;background:color-mix(in srgb,var(--c) 5%,white)}
+.slot b{font-family:var(--f-head);font-weight:400;font-size:38px;color:var(--c);line-height:1;display:block;text-transform:uppercase}
+.slot p{margin-top:8px;color:var(--muted);font-size:17px}
+.slot .ex{margin-top:10px;font-weight:600;color:var(--ink);font-size:18px}
+
+.end{margin-top:34px;text-align:center;font-family:var(--f-mono);letter-spacing:.2em;font-size:14px;color:var(--muted)}
+
+@media (max-width:880px){
+  body{font-size:17px}
+  section.page{padding:24px 18px 26px;box-shadow:5px 5px 0 var(--c)}
+  .hero{grid-template-columns:1fr;padding:30px 22px}
+  .buckets,.rules,.game{grid-template-columns:1fr}
+  .tri{grid-template-columns:1fr}
+  .tri svg{max-width:360px;margin:0 auto}
+  .traps,.mc,.rw,.qs,.tour{grid-template-columns:1fr}
+  .deck{grid-template-columns:1fr;gap:4px}
+  .deck .count{font-size:60px;text-align:left}
+  .poster li{grid-template-columns:96px 1fr auto;font-size:14px}
+}
+
+/* ---------- speech lesson ---------- */
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
+.steps span{border:2px solid var(--ink);border-radius:999px;padding:5px 14px;font-weight:700;font-size:16px;background:#fff}
+.steps span.last{background:var(--ink);color:var(--bg)}
+.steps i{font-style:normal;color:var(--muted);font-weight:700}
+.jrows{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.jr{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);border:2px solid var(--ink);border-radius:16px;background:#fff;overflow:hidden}
+.jr .jn{background:var(--c);color:#fff;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.jr .jn b{font-family:var(--f-head);font-weight:400;font-size:40px;line-height:1}
+.jr .jn span{font-weight:700;font-size:15px;line-height:1.25}
+.jr .jn small{margin-top:auto;font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.1em;background:#fff;color:var(--c);border-radius:5px;padding:2px 6px;align-self:flex-start}
+.jr .cell{padding:10px 14px;font-size:15.5px;line-height:1.42;border-left:1px solid var(--line)}
+.jr .cell em{font-style:normal;display:block;font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.jr .cell .gq{display:block;margin-top:6px;background:color-mix(in srgb,var(--gold) 22%,white);border-radius:8px;padding:5px 8px;font-weight:600}
+.jr .cell.miss{background:color-mix(in srgb,var(--on) 7%,white)}
+.jr .cell.miss b{color:var(--ink)}
+.jr details{margin-top:6px}
+.jr summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--c);list-style:none}
+.jr summary::-webkit-details-marker{display:none}
+.jr summary::before{content:"+ ";font-family:var(--f-mono)}
+.jr details[open] summary::before{content:"– "}
+.jr .full{font-size:14.5px;line-height:1.55;margin-top:6px}
+.jr .full p+p{margin-top:8px}
+.jr mark{background:color-mix(in srgb,var(--gold) 35%,white);padding:0 2px;border-radius:3px}
+.now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.nw{border:2px solid var(--c);border-radius:16px;background:#fff;padding:14px 16px}
+.nw h3{font-family:var(--f-head);font-weight:400;font-size:28px;text-transform:uppercase;color:var(--c);line-height:1}
+.nw ul{margin:8px 0 0;padding-left:20px}
+.nw li{font-size:17px;line-height:1.4;padding:3px 0}
+.todo{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.td{display:grid;grid-template-columns:110px 200px minmax(0,1fr);gap:16px;align-items:center;border:2px solid var(--ink);border-radius:14px;background:#fff;padding:10px 16px}
+.td .d{font-family:var(--f-mono);font-weight:700;font-size:15px;color:var(--c)}
+.td .w{font-weight:800;font-size:18px;line-height:1.25}
+.td .tx{font-size:16.5px;line-height:1.4}
+.td.big{background:var(--ink);color:var(--bg)}
+.td.big .d{color:var(--gold)}
+
+.cgold{--c:#B98900}
+.hero .dates b{width:auto;min-width:92px}
+.jgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:20px}
+.tl{border:2px solid var(--ink);border-radius:14px;padding:12px 12px 14px;background:#fff;position:relative}
+.tl.done{background:color-mix(in srgb,var(--at) 10%,white);border-color:var(--at)}
+.tl.big{background:var(--ink);color:var(--bg)}
+.tl small{display:block;font-family:var(--f-mono);font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.tl.big small{color:var(--gold)}
+.tl b{display:block;font-size:17px;line-height:1.25;margin-top:4px}
+.tl span{display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.35}
+.tl.big span{color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
+.rules5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.r5{border-left:5px solid var(--c);background:#fff;border-radius:0 12px 12px 0;padding:10px 14px}
+.r5 b{display:block;font-size:18px}
+.r5 span{font-size:15px;color:var(--muted);line-height:1.4}
+.facts{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.facts div{background:color-mix(in srgb,var(--gold) 22%,white);border-radius:12px;padding:8px 14px;font-weight:700}
+.facts div b{font-family:var(--f-head);font-weight:400;font-size:26px;margin-right:6px}
+
+.jgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.jc{border:2px solid var(--ink);border-radius:16px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.jc .jh{background:var(--c);color:#fff;padding:9px 14px;display:flex;align-items:baseline;gap:10px}
+.jc .jh b{font-family:var(--f-head);font-weight:400;font-size:26px;line-height:1}
+.jc .jh span{font-family:var(--f-mono);font-size:13px;letter-spacing:.04em}
+.jc .jb{padding:10px 14px 12px;display:flex;flex-direction:column;gap:7px;flex:1}
+.jc .row{font-size:16px;line-height:1.4}
+.jc .row em{font-style:normal;font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block}
+.jc .row.gold{background:color-mix(in srgb,var(--gold) 20%,white);border-radius:10px;padding:6px 10px}
+.jc .row.miss{background:color-mix(in srgb,var(--on) 9%,white);border-radius:10px;padding:6px 10px}
+.jc .stars{font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--c);margin-left:auto}
+.jc details{margin-top:auto;border-top:1px dashed var(--line);padding-top:7px}
+.jc summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--c);list-style:none}
+.jc summary::-webkit-details-marker{display:none}
+.jc summary::before{content:"+ ";font-family:var(--f-mono)}
+.jc details[open] summary::before{content:"– "}
+.jc .full{font-size:15px;line-height:1.55;margin-top:6px;color:var(--ink)}
+.jc .full p+p{margin-top:8px}
+.jc mark{background:color-mix(in srgb,var(--gold) 35%,white);padding:0 2px;border-radius:3px}
+
+.tell{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.tq{border:2px solid var(--line);border-radius:14px;background:#fff;padding:12px 14px}
+.tq h3{font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);font-weight:700}
+.tq ul{margin:6px 0 0;padding-left:20px}
+.tq li{font-size:17px;line-height:1.4;padding:3px 0}
+
+.swap{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.sw{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+.sw:first-child{border-top:0}
+.sw .a{font-size:18px;font-weight:600}
+.sw .a small{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;font-weight:700}
+.sw .b{font-size:18px;font-weight:600;color:var(--at);visibility:hidden}
+.sw .b small{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;font-weight:700}
+.sw.open .b{visibility:visible}
+.sw button{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px}
+.sw.open button{background:var(--c);color:#fff}
+
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.clc{border:2px solid var(--ink);border-radius:14px;background:#fff;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.clc .q{font-size:18px;font-weight:700;line-height:1.35}
+.clc .q::before{content:"“";color:var(--no);font-family:var(--f-head);font-size:28px;line-height:0;margin-right:2px;vertical-align:-6px}
+.clc .why{font-size:15.5px;color:var(--muted);display:none;line-height:1.45}
+.clc .why b{color:var(--ink)}
+.clc.open{border-color:var(--no);background:color-mix(in srgb,var(--no) 5%,white)}
+.clc.open .why{display:block}
+.clc .tap{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.clc.open .tap{display:none}
+
+.themes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.th{border:2px solid var(--ink);background:#fff;border-radius:16px;padding:10px 16px;text-align:left;min-width:150px}
+.th b{display:block;font-family:var(--f-head);font-weight:400;font-size:30px;line-height:1;text-transform:uppercase}
+.th span{font-size:14px;color:var(--muted)}
+.th.rec{box-shadow:5px 5px 0 var(--gold)}
+.th.rec::after{content:"IDEA";display:inline-block;margin-top:4px;font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.12em;background:var(--gold);padding:1px 6px;border-radius:4px}
+.th.sel{background:var(--c);color:#fff;border-color:var(--c)}
+.th.sel span{color:#fff}
+.frame{margin-top:18px;border:2px dashed var(--c);border-radius:16px;padding:14px 18px;font-size:21px;font-weight:600;line-height:1.6;background:color-mix(in srgb,var(--c) 5%,white)}
+.frame .gp{display:inline-block;min-width:140px;border-bottom:3px solid var(--c);text-align:center;color:var(--c);font-weight:800}
+
+.map{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.mp{display:grid;grid-template-columns:46px 120px minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:start;border:2px solid var(--ink);border-radius:14px;background:#fff;padding:10px 14px}
+.mp .n{width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;font-family:var(--f-head);font-size:22px;display:grid;place-items:center}
+.mp .t{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--muted);line-height:1.35}
+.mp .t b{display:block;font-family:var(--f-body);font-size:17px;color:var(--ink)}
+.mp .w{font-size:16px;line-height:1.4}
+.mp .w small{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;font-weight:700}
+.mp .s{font-size:16px;line-height:1.4;font-style:italic;color:var(--c);font-weight:600}
+.mp .s small{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;font-weight:700;font-style:normal}
+
+.timer{margin-top:20px;border:2px solid var(--ink);border-radius:16px;background:#fff;padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.timer .clock{font-family:var(--f-head);font-size:72px;line-height:1;color:var(--c);min-width:150px;text-align:center}
+.timer .bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}
+.timer .bar i{display:block;height:100%;width:0;background:var(--c)}
+.keys{display:flex;flex-wrap:wrap;gap:8px}
+.keys span{border:2px solid var(--c);color:var(--c);border-radius:999px;padding:3px 12px;font-weight:700;font-size:16px;background:#fff}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.tip{background:color-mix(in srgb,var(--c) 7%,white);border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.4}
+.tip b{display:block;font-size:17px}
+
+.bank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.bk{border:2px solid var(--c);border-radius:16px;overflow:hidden;background:#fff}
+.bk h3{background:var(--c);color:#fff;padding:8px 14px;font-family:var(--f-head);font-weight:400;font-size:26px;text-transform:uppercase}
+.bk ul{list-style:none;margin:0;padding:6px 14px 12px}
+.bk li{padding:6px 0;border-top:1px solid var(--line);font-size:16.5px;line-height:1.35}
+.bk li:first-child{border-top:0}
+
+@media (max-width:880px){
+  .jr,.td{grid-template-columns:1fr}
+  .jr .cell{border-left:0;border-top:1px solid var(--line)}
+  .now{grid-template-columns:1fr}
+  .jgrid.three{grid-template-columns:1fr}
+  .timeline,.rules5,.jgrid,.tell,.cl,.bank,.tips{grid-template-columns:1fr}
+  .sw{grid-template-columns:1fr}
+  .mp{grid-template-columns:40px minmax(0,1fr)}
+  .mp .w,.mp .s{grid-column:2}
+  .timer{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div>
+    <div class="k">GRADUATION SPEECH · WORKSHOP</div>
+    <h1>Your <span>Speech</span></h1>
+    <p>You already wrote the pieces. Today we find the gold, say it out loud and build your speech.</p>
+  </div>
+  <div class="dates">
+    <div class="i"><b>2–3</b><span>minutes on stage</span></div>
+    <div class="o"><b>~300</b><span>words to say</span></div>
+    <div class="a"><b>Dec</b><span>14 or 15 · the big day</span></div>
+  </div>
+</header>
+
+<!-- ================= 1 WARM-UP ================= -->
+<section class="page cink" id="warm">
+  <span class="tag">Soundcheck</span>
+  <h2>How do you feel?</h2>
+  <p class="sub">Just talk. No perfect English needed.</p>
+  <div class="qs">
+    <div class="qcard" data-n="1">How do you feel about the speech right now? Excited, nervous, a bit lost?</div>
+    <div class="qcard" data-n="2">Which journal was the easiest to write? Which one was the hardest? Why?</div>
+    <div class="qcard" data-n="3">Who will listen to your speech? What do you want them to feel at the end?</div>
+    <div class="qcard" data-n="4">Imagine it’s December 15 and you just finished. What did you say? Try one sentence.</div>
+  </div>
+</section>
+
+<!-- ================= 2 THE TASK ================= -->
+<section class="page cin" id="task">
+  <span class="tag">The task</span>
+  <h2>What your teacher wants</h2>
+  <p class="sub">A 2–3 minute speech (about 300 words) that honestly reflects on YOUR high school years. Not a typical graduation speech: real moments from your life.</p>
+  <div class="rules5">
+    <div class="r5 cin"><b>Personal and specific</b><span>About you, not about “students” in general.</span></div>
+    <div class="r5 con"><b>Real moments</b><span>A scene: where you were, who was there, what you felt.</span></div>
+    <div class="r5 cat"><b>Vivid details</b><span>Things we can see and hear. Show, don’t tell.</span></div>
+    <div class="r5 cgold"><b>No clichés, no advice</b><span>No “high school taught me…”, no “never give up!”.</span></div>
+    <div class="r5 cin"><b>A real insight</b><span>What do you know now that you didn’t know before?</span></div>
+    <div class="r5 con"><b>What you take with you</b><span>What goes with you after high school.</span></div>
+  </div>
+  <div class="steps"><span>Journals</span><i>›</i><span>Draft 1</span><i>›</i><span>Feedback from classmates</span><i>›</i><span>Draft 2</span><i>›</i><span>Rehearsal</span><i>›</i><span class="last">Speech · Dec 14 or 15</span></div>
+  <div class="facts"><div><b>20%</b>of your final grade</div><div><b>500</b>points for the journals</div><div><b>500</b>points for the speech</div></div>
+</section>
+
+<!-- ================= 3 JOURNALS ================= -->
+<section class="page con" id="journals">
+  <span class="tag">What you have</span>
+  <h2>A moment and a mistake</h2>
+  <p class="sub">For each journal: what the task asked, what you wrote, and what’s missing. Open the full text if you need it.</p>
+  <div class="jrows" id="jgrid"></div>
+</section>
+
+<section class="page cgold" id="journals2">
+  <span class="tag">What you have · 2</span>
+  <h2>The revision and a person</h2>
+  <p class="sub">16 is almost your speech. 17 is a good idea that needs one real scene.</p>
+  <div class="jrows" id="jgrid2"></div>
+</section>
+
+<section class="page cin" id="journals3">
+  <span class="tag">What you have · 3</span>
+  <h2>What you’re taking with you</h2>
+  <p class="sub">The last journal. The idea is good, the words are too general.</p>
+  <div class="jrows" id="jgrid3"></div>
+</section>
+
+<!-- ================= WHERE YOU ARE ================= -->
+<section class="page cat" id="now">
+  <span class="tag">Where you are now</span>
+  <h2>Strong base, a few gaps</h2>
+  <p class="sub">The good news: you already have the heart of your speech.</p>
+  <div class="now">
+    <div class="nw cat"><h3>Keep</h3><ul>
+      <li>The piano scene (14, 16)</li>
+      <li>The old belief: “if it’s hard, I’m behind everyone”</li>
+      <li>“A mistake doesn’t make the music fall apart”</li>
+      <li>The friend you avoided at first (17)</li>
+    </ul></div>
+    <div class="nw con"><h3>Fix</h3><ul>
+      <li>15 and 18: general words and clichés</li>
+      <li>17: no real scene yet</li>
+      <li>No real school example of “I’m behind”</li>
+    </ul></div>
+    <div class="nw cin"><h3>Make it yours</h3><ul>
+      <li>Long, difficult sentences are hard to say</li>
+      <li>A speech is spoken: short sentences, your words</li>
+      <li>Tell it first, write it after</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ================= STILL TO DO ================= -->
+<section class="page cink" id="todo">
+  <span class="tag">Still to do</span>
+  <h2>The next steps</h2>
+  <p class="sub">Five steps to the big day.</p>
+  <div class="todo">
+    <div class="td con"><span class="d">Dec 7</span><span class="w">Journal 19 · What no one sees</span><span class="tx">Something most people don’t know: quiet struggles, effort behind the scenes, something you carried alone.</span></div>
+    <div class="td cgold"><span class="d">Dec 8</span><span class="w">Journal 20 · Mining for gold</span><span class="tx">Put the best parts on one page. Name your topic in ONE word. Say your message in one sentence. Then write a page about it.</span></div>
+    <div class="td cin"><span class="d">Dec 9</span><span class="w">Journal 21 · First draft</span><span class="tx">The whole speech, from start to end.</span></div>
+    <div class="td cat"><span class="d">Dec 10</span><span class="w">Journal 22 · Second draft</span><span class="tx">Rewrite it as if you are talking to a dear friend.</span></div>
+    <div class="td big"><span class="d">Dec 14 · 15</span><span class="w">The speech</span><span class="tx">2–3 minutes in front of the class.</span></div>
+  </div>
+</section>
+
+<!-- ================= 10 JOURNAL 19 ================= -->
+<section class="page con" id="j19">
+  <span class="tag">Next: Journal 19</span>
+  <h2>What no one sees</h2>
+  <p class="sub">Due Dec 7. Something about your high school that most people don’t know. Let’s find it together.</p>
+  <div class="qs">
+    <div class="qcard" data-n="1">What did you do <b>alone</b>, that nobody saw? Practice, homework late at night, worries?</div>
+    <div class="qcard" data-n="2">Was there something <b>harder for you</b> than for others? Why?</div>
+    <div class="qcard" data-n="3">In Journal 18 you wrote: “In my early years, I really struggled with my studies.” <b>What did that look like?</b></div>
+    <div class="qcard" data-n="4">What did people <b>think</b> about you, and what was <b>really</b> going on?</div>
+    <div class="qcard" data-n="5">How many hours did the piano piece take? Did anyone know?</div>
+    <div class="qcard" data-n="6">If this piece is strong, can it go into <b>part 2</b> of your speech?</div>
+  </div>
+</section>
+
+<!-- ================= 4 TELL ME ================= -->
+<section class="page cat" id="tellme">
+  <span class="tag">Say it</span>
+  <h2>Tell me the story</h2>
+  <p class="sub">Don’t read. Close the notebook and just tell me. Your answers are the details your speech needs.</p>
+  <div class="tell">
+    <div class="tq cat"><h3>The piano moment</h3><ul>
+      <li>When was it? How old were you? Home or school?</li>
+      <li>What was the piece? Why was it so hard?</li>
+      <li>What could you hear and see in the room?</li>
+      <li>What did you think the first time you stumbled?</li>
+      <li>What was the moment when it started to work?</li>
+    </ul></div>
+    <div class="tq con"><h3>The friend</h3><ul>
+      <li>What was the misunderstanding at the beginning?</li>
+      <li>Where did you really talk for the first time?</li>
+      <li>What exactly did she tell you about your habits?</li>
+      <li>Tell me one of her stories.</li>
+      <li>What would you say to her now?</li>
+    </ul></div>
+    <div class="tq cin"><h3>The old belief</h3><ul>
+      <li>“If it’s hard, I’m behind everyone.” When did you feel this most?</li>
+      <li>Give me one real example: a test, a class, a day.</li>
+      <li>What did you do to look like you had everything figured out?</li>
+    </ul></div>
+    <div class="tq cgold"><h3>Today</h3><ul>
+      <li>What is hard for you now, and how do you deal with it?</li>
+      <li>When did you last make a mistake and keep going?</li>
+      <li>What are you taking with you after school?</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ================= 5 SHOW DON'T TELL ================= -->
+<section class="page cin" id="show">
+  <span class="tag">Show, don’t tell</span>
+  <h2>Make us see it</h2>
+  <p class="sub">On the left: telling (from your journals). First you try a showing version, then open mine.</p>
+  <div class="swap" id="swap"></div>
+</section>
+
+<!-- ================= 6 CLICHES ================= -->
+<section class="page con" id="cliche">
+  <span class="tag">Cliché alarm</span>
+  <h2>Sounds nice, says nothing</h2>
+  <p class="sub">These lines from your journals could be in anyone’s speech. Tap to see why, and what could be better.</p>
+  <div class="cl" id="cl"></div>
+</section>
+
+<!-- ================= 7 YOUR VOICE ================= -->
+<section class="page cat" id="voice">
+  <span class="tag">Your voice</span>
+  <h2>Say it like you talk</h2>
+  <p class="sub">A speech is for ears, not for eyes. Long written sentences are hard to say. Try your own simple version first.</p>
+  <div class="swap" id="voiceSwap"></div>
+</section>
+
+<!-- ================= 8 THEME ================= -->
+<section class="page cgold" id="theme">
+  <span class="tag">Journal 20 · Mining for gold</span>
+  <h2>One word, one message</h2>
+  <p class="sub">What is your speech really about? Choose one word. Then finish the sentence below.</p>
+  <div class="themes" id="themes">
+    <button class="th rec" data-w="Patience"><b>Patience</b><span>piano, mistakes, being kind to myself</span></button>
+    <button class="th" data-w="Mistakes"><b>Mistakes</b><span>a mistake is not the end of the song</span></button>
+    <button class="th" data-w="Growth"><b>Growth</b><span>from “I’m behind” to “I’m learning”</span></button>
+    <button class="th" data-w="People"><b>People</b><span>the friend, the hallway, different paths</span></button>
+    <button class="th" data-w="Courage"><b>Courage</b><span>playing even when I stumble</span></button>
+  </div>
+  <div class="frame">My speech is about <span class="gp" id="tw">______</span>.<br>I want to say that ______________________________ .<br><span style="color:var(--muted);font-size:17px">Example: I want to say that feeling uncomfortable doesn’t mean you’re failing. It means you’re learning.</span></div>
+</section>
+
+<!-- ================= 9 SPEECH MAP ================= -->
+<section class="page cin" id="map">
+  <span class="tag">Speech map</span>
+  <h2>Build it in five parts</h2>
+  <p class="sub">About 300 words. Most of it is already in your journals.</p>
+  <div class="map">
+    <div class="mp cin"><span class="n">1</span><div class="t"><b>The scene</b>30 sec</div><div class="w"><small>From</small>Journal 14 / 16: the piano, the new piece, stiff fingers</div><div class="s"><small>Start like this</small>“One afternoon, I sat at the piano with a new piece. I couldn’t play a single bar without a mistake.”</div></div>
+    <div class="mp con"><span class="n">2</span><div class="t"><b>What I believed</b>30 sec</div><div class="w"><small>From</small>Journal 15 / 16: “hard means I’m behind”, pretending, hiding mistakes</div><div class="s"><small>Start like this</small>“For a long time, I thought that if something was hard, it meant I was behind everyone else.”</div></div>
+    <div class="mp cat"><span class="n">3</span><div class="t"><b>The turning point</b>30 sec</div><div class="w"><small>From</small>Journal 16: a mistake doesn’t make the music fall apart; small parts</div><div class="s"><small>Start like this</small>“But that day I noticed something. When I made a mistake, the music didn’t stop. I just kept playing.”</div></div>
+    <div class="mp cgold"><span class="n">4</span><div class="t"><b>A person</b>30 sec</div><div class="w"><small>From</small>Journal 17: the older friend. Add ONE real conversation.</div><div class="s"><small>Start like this</small>“I didn’t learn this alone. In ninth grade, there was a girl I was a little afraid of…”</div></div>
+    <div class="mp cin"><span class="n">5</span><div class="t"><b>What I’m taking</b>30 sec</div><div class="w"><small>From</small>Journal 16 / 18: patience, adapting, discomfort means learning</div><div class="s"><small>End like this</small>“After graduation, everything is a new piece of music I can’t read yet. And that’s OK. I’ll play it one bar at a time.”</div></div>
+  </div>
+</section>
+
+<!-- ================= 11 SAY IT OUT LOUD ================= -->
+<section class="page cat" id="loud">
+  <span class="tag">Practice</span>
+  <h2>Say it out loud</h2>
+  <p class="sub">Round 1: tell the piano story in 60 seconds, only with these key words. Round 2: try parts 1–3 of your speech in 2 minutes.</p>
+  <div class="timer">
+    <div><div class="clock" id="clk">1:00</div></div>
+    <div>
+      <div class="keys"><span>afternoon</span><span>new piece</span><span>stiff fingers</span><span>the same few bars</span><span>stumbled</span><span>kept playing</span><span>small parts</span><span>patience</span></div>
+      <div class="bar"><i id="tbar"></i></div>
+      <div class="ctl"><button class="btn" id="t60">60 seconds</button><button class="btn ghost" id="t120">2 minutes</button><button class="btn ghost" id="tstop">Stop</button></div>
+    </div>
+  </div>
+  <div class="tips">
+    <div class="tip"><b>Slow down</b>Say it slower than you think. Nervous people speak fast.</div>
+    <div class="tip"><b>Pause</b>Stop for one second after an important sentence. Let it land.</div>
+    <div class="tip"><b>Key words, not a script</b>On stage, use a card with key words, like the ones above.</div>
+  </div>
+</section>
+
+<!-- ================= 12 PHRASES ================= -->
+<section class="page cink" id="bank">
+  <span class="tag">Phrase bank</span>
+  <h2>Words for your speech</h2>
+  <p class="sub">Simple phrases that sound natural when you speak.</p>
+  <div class="bank">
+    <div class="bk cin"><h3>Start</h3><ul>
+      <li>One afternoon, I…</li>
+      <li>Picture this: …</li>
+      <li>I want to tell you about one small moment.</li>
+      <li>Four years ago, I was sure that…</li>
+    </ul></div>
+    <div class="bk con"><h3>Connect</h3><ul>
+      <li>At first, … But then…</li>
+      <li>That’s when I realized…</li>
+      <li>Looking back, I see that…</li>
+      <li>I didn’t learn this alone.</li>
+    </ul></div>
+    <div class="bk cat"><h3>Finish</h3><ul>
+      <li>So here’s what I’m taking with me: …</li>
+      <li>Now I know that…</li>
+      <li>And that’s OK.</li>
+      <li>Thank you.</li>
+    </ul></div>
+  </div>
+</section>
+
+<p class="end">YOUR SPEECH · ONE BAR AT A TIME</p>
+</div>
+
+<script>
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+
+/* ---------- journals ---------- */
+var J=[
+ {n:"14",task:"One real moment that changed you. ONE scene, no summary. Where you were, who was there, what you thought and felt, sensory details, and how it changed you.",st:"SUBMITTED",t:"A moment that changed me",c:"cat",s:"strong",
+  idea:"Sight-reading a hard new piece at the piano. Small parts, many repeats. Discomfort doesn’t stop you from learning.",
+  gold:"“My hands felt stiff… I kept wondering if I would stumble the moment my eyes moved further ahead.”",
+  miss:"Where were you, how old, what piece? What did you hear? One feeling in your body.",
+  full:["I sat at the piano in the afternoon, facing the open score. It was a new piece, filled with accidentals and rhythms that I still had to read slowly, beat by beat. Each time I placed my fingers on the keys, <mark>my hands felt somewhat stiff, and I kept wondering if I would stumble the moment my eyes moved further ahead.</mark>","Getting through even a short passage required many repetitions. <mark>I would play the same few bars over and over</mark>, following the notation, checking the key signature, moving steadily without pausing at every slip-up. It was always nerve-wracking, as I didn’t want to lose my place halfway through, but focusing on one small section at a time helped me play it a little more smoothly with each attempt.","Through regular practice, the process of sight-reading has changed how I approach tasks that make me feel anxious. In the past, the tension I felt before a task would make me question whether I was even ready to take it on. Having navigated this anxiety many times while continuing to practice, I’ve come to realize that <mark>discomfort doesn’t have to stand in the way of mastering a skill.</mark>"]},
+ {n:"15",task:"Something you believed, assumed or did wrong in high school. What did you think then? What do you think now? What changed?",st:"WRITTEN",t:"What I got wrong",c:"con",s:"general",
+  idea:"I took exams, hard situations and the wrong people too hard. Now I’m calmer and kinder to myself.",
+  gold:"“I now approach many things with a greater sense of calm.”",
+  miss:"It’s a summary. The task asks: what did you think THEN, what do you think NOW? One real example.",
+  full:["During my high school years, I went through many different experiences, and I now realize that I have truly changed and grown stronger. In the past, I often found myself struggling with my own inner self.","What was the issue with that? There were moments when I took setbacks, such as challenging exams, difficult situations, or encounters with people who weren’t the right fit for me, far too hard. But life has shown me that even such times offer lessons: they help you better understand yourself, your personal boundaries, what truly matters and where you genuinely want to be.","These challenges taught me to take responsibility, explore various solutions, find the positive even in tough moments and, instead of giving up, keep trying again and again. <mark>I now approach many things with a greater sense of calm.</mark>","Most importantly, my relationship with myself has shifted. I’ve begun to spend more time reflecting on my own life and have become more attentive and caring toward myself."]},
+ {n:"16",task:"Rewrite 15 as a story for a dear friend: more concrete, show don’t tell, specific and emotional details, your voice.",st:"WRITTEN",t:"Revision of 15",c:"cin",s:"strongest",
+  idea:"The old belief: “hard = I’m behind everyone”. The piano showed me a mistake doesn’t ruin the music. Now: patience, not pressure.",
+  gold:"“Making a mistake in the middle doesn’t cause the music to fall apart.” · “Discomfort doesn’t mean failure; it’s a sign that I’m learning something new.”",
+  miss:"This is almost your speech! Make the sentences shorter and easier to say. Add one real school example.",
+  full:["Hello everyone. I’d like to share how I’m re-evaluating my high school years. For a long time, I held a quiet belief: <mark>if something felt difficult or awkward, it meant I was falling behind everyone else.</mark> I forced myself to act as though I had everything figured out, held back whenever I felt unsure, and took challenging moments like stressful exams or friendships that weren’t quite the right fit far more painfully than I needed to.","A real turning point came from something simple yet eye-opening: one day, I sat down at the piano with a new piece of music. My fingers felt stiff on the keys, the accidentals and complex rhythms seemed to jump off the page, and my eyes kept racing ahead of my hands. I played the same few bars over and over, resisting the urge to freeze up every time I stumbled. Gradually, I realized that <mark>making a mistake in the middle doesn’t cause the music to fall apart</mark>; if you just break it down into small, manageable parts, the rough edges smooth out.","That moment at the piano changed how I view everything else in high school that used to trip me up. Instead of hiding my mistakes or being overly harsh with myself, I’ve started taking the initiative, trying new approaches, and moving forward, even when my first attempts sound a bit disjointed. Today, I can hear my own voice much more clearly: <mark>discomfort doesn’t mean failure; more often than not, it’s a sign that I’m learning something new.</mark> I’m finally learning to treat myself with patience rather than putting myself under pressure."]},
+ {n:"17",task:"One person who had a real impact on you. Not just praise: show ONE specific interaction. A teacher who challenged you, a friend who called you out, someone you misunderstood at first.",st:"WRITTEN",t:"A person who mattered",c:"cgold",s:"good start",
+  idea:"An older girl in 9th–10th grade. At first I avoided her, then she helped me with habits and grades. Now I’m in her shoes.",
+  gold:"“Now that I’m in her shoes… the stories she told me back then take on a completely different meaning.”",
+  miss:"The task says: show ONE interaction. What did she say, where, and what did you do after?",
+  full:["A friend I knew during my ninth and tenth grade years had a profound influence on me. At first, her confidence and independence were intimidating. She was an upperclassman and, due to some misunderstandings, I even avoided her at times.","Once we actually talked, I realized how kind and reliable she truly was. She helped me navigate high school and improve my grades by pointing out specific habits I needed to change. As we grew closer, she shared stories about her life, family and work, motivating me to grow.","<mark>Now that I’m in her shoes, nearing the end of high school myself, I realize just how much she actually did for me. The stories she told me back then take on a completely different meaning now.</mark> Although distance has caused us to lose touch, her resilience still shapes how I handle challenges today."]},
+ {n:"18",task:"No advice, no clichés. What do you actually know now that you didn’t know before? Based on a real experience.",st:"WRITTEN",t:"What I’m taking with me",c:"cin",s:"general",
+  idea:"People around me showed me many ways to build a life. At first it was messy; now I can juggle tasks and adapt fast.",
+  gold:"“I’d either try to take on everything at once or let things drift.” · “I’m capable of adapting quickly.”",
+  miss:"Too general. Who exactly? One person from the hallway? One week when you juggled everything?",
+  full:["Over the years in high school, I realized that the people around me had the greatest impact on me, from those I’d just exchange a few words with in the hallway or during a break to my friends and teachers. Everyone was on their own path: some were deeply passionate about a specific interest, while others balanced school with a job or extracurricular pursuits. Watching them, I saw for the first time just how many different ways there are to build a life.","I wanted to explore this further; seeing how others lived helped me figure out what resonated with me personally and how my own perspective on things was taking shape. At first, it was a bit messy: <mark>I’d either try to take on everything at once or let things drift</mark>, and things certainly didn’t always go smoothly. Gradually, I learned to juggle different tasks and discovered something about myself I hadn’t known before: <mark>I’m capable of adapting quickly to changing circumstances</mark>, though I didn’t notice the shift right away.","In my early years, I really struggled with my studies, but now I approach my responsibilities with much more focus and accountability, and for that I largely have the people who were by my side during this period to thank."]}
+];
+function jcard(j){return '<div class="jr '+j.c+'"><div class="jn"><b>'+j.n+'</b><span>'+j.t+'</span><small>'+j.st+'</small></div>'+
+ '<div class="cell"><em>The task asked</em>'+j.task+'</div>'+
+ '<div class="cell"><em>You wrote</em>'+j.idea+'<span class="gq">'+j.gold+'</span><details><summary>Full text</summary><div class="full">'+j.full.map(function(p){return '<p>'+p+'</p>'}).join('')+'</div></details></div>'+
+ '<div class="cell miss"><em>What’s missing</em>'+j.miss+'</div></div>'}
+$('#jgrid').innerHTML=J.slice(0,2).map(jcard).join('');
+$('#jgrid2').innerHTML=J.slice(2,4).map(jcard).join('');
+$('#jgrid3').innerHTML=J.slice(4).map(jcard).join('');
+
+/* ---------- swaps ---------- */
+function swaps(el,items,la,lb){
+ el.innerHTML=items.map(function(it){return '<div class="sw"><div class="a"><small>'+la+'</small>'+it[0]+'</div><button type="button">Show</button><div class="b"><small>'+lb+'</small>'+it[1]+'</div></div>'}).join('');
+ el.addEventListener('click',function(e){var b=e.target.closest('button');if(b)b.closest('.sw').classList.toggle('open')});
+}
+swaps($('#swap'),[
+ ["“I took challenging exams far too hard.”","“The night before my chemistry test, I couldn’t eat. I read the same page five times.”"],
+ ["“She helped me improve my grades.”","“She looked at my planner and said: ‘You do everything the night before. Start on Monday.’”"],
+ ["“I was nervous at the piano.”","“My fingers were cold. I could hear the clock in the room.”"],
+ ["“The people around me had a big impact on me.”","“A boy in my math class worked every night at a pizza place, and he still came to school with his homework done.”"],
+ ["“I became calmer.”","“Last week I got a bad grade. Before, I would cry. This time I just asked the teacher what to fix.”"]
+],"Telling","Showing (example)");
+swaps($('#voiceSwap'),[
+ ["“Having navigated this anxiety many times while continuing to practice, I’ve come to realize…”","“I felt this fear many times. But I kept practicing. And I learned…”"],
+ ["“A real turning point came from something simple yet eye-opening.”","“Everything changed because of one small thing.”"],
+ ["“Although distance has caused us to lose touch, her resilience still shapes how I handle challenges.”","“We don’t talk anymore. But when things get hard, I still think: what would she do?”"],
+ ["“I held a quiet belief: if something felt difficult, it meant I was falling behind everyone else.”","“I had a secret idea: if it’s hard for me, I’m behind everyone.”"],
+ ["“If you break it down into small, manageable parts, the rough edges smooth out.”","“Play it in small parts, and slowly it gets better.”"]
+],"Written","Spoken (example)");
+
+/* ---------- cliches ---------- */
+(function(){var C=[
+ ["I have truly changed and grown stronger.","Everyone says this. <b>Better:</b> show one thing you do differently now, a real example."],
+ ["Life has shown me that even such times offer lessons.","Sounds like a poster. <b>Better:</b> what exactly did you learn, and from what moment?"],
+ ["Find the positive even in tough moments and keep trying again and again.","This is advice, and the teacher said: no advice. <b>Better:</b> tell about one time you kept trying."],
+ ["Everyone was on their own path.","Too general. <b>Better:</b> describe one person and their path in one sentence."],
+ ["The people around me had the greatest impact on me.","Which people? <b>Better:</b> name one moment with one person."],
+ ["High school taught me…","The teacher wrote this as an example of what NOT to do. <b>Better:</b> “At the piano, I learned…”"]
+];
+ var el=$('#cl');el.innerHTML=C.map(function(c){return '<button type="button" class="clc"><span class="q">'+c[0]+'</span><span class="tap">tap: why?</span><span class="why">'+c[1]+'</span></button>'}).join('');
+ el.addEventListener('click',function(e){var b=e.target.closest('.clc');if(b)b.classList.toggle('open')});
+})();
+
+/* ---------- theme ---------- */
+$('#themes').addEventListener('click',function(e){var b=e.target.closest('.th');if(!b)return;$$('.th').forEach(function(x){x.classList.toggle('sel',x===b)});$('#tw').textContent=b.dataset.w.toLowerCase()});
+
+/* ---------- timer ---------- */
+(function(){var t=null,end=0,total=0,clk=$('#clk'),bar=$('#tbar');
+ function fmt(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+ function tick(){var left=(end-Date.now())/1000;clk.textContent=fmt(left);bar.style.width=Math.min(100,(1-left/total)*100)+'%';if(left<=0){clearInterval(t);t=null;clk.textContent='Time!'}}
+ function go(s){clearInterval(t);total=s;end=Date.now()+s*1000;tick();t=setInterval(tick,200)}
+ $('#t60').onclick=function(){go(60)};$('#t120').onclick=function(){go(120)};
+ $('#tstop').onclick=function(){clearInterval(t);t=null;bar.style.width='0';clk.textContent='1:00'};
+})();
+</script>
+</body>
+</html>
