@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mind the Gap</title>
+<meta property="og:title" content="Mind the Gap">
+<meta property="og:description" content="Tricky words, articles and polite questions: a trip to London.">
+<meta property="og:image" content="https://tanyapzk.github.io/vocabulary-app/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&family=Kalam:wght@400;700&display=swap">
+<style>
+/* London transit map: each task is a stop on a coloured line. Red = tricky words, blue = articles, green = polite questions, yellow = final stop. Shared on screen: big type, one task per screen. */
+:root{
+  --bg:#F4F3EE;--card:#FFFFFF;--ink:#14193B;--mut:#5D6278;--line-grey:#D5D6DC;
+  --red:#DC241F;--redsoft:#FBE3E2;--blue:#0019A8;--bluesoft:#E2E6F7;--green:#00843D;--greensoft:#DDF0E5;--yellow:#FFD300;--yellowsoft:#FFF6C7;
+  --ok:#00843D;--oksoft:#DDF0E5;--bad:#DC241F;--badsoft:#FBE3E2;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--hand:"Kalam","Comic Sans MS",cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(18px,1.32vw,24px)/1.45 var(--body)}
+main{max-width:1500px;margin:auto;padding:0 clamp(16px,3vw,48px) 12vh}
+p{margin:0}
+button{font:inherit;color:inherit}
+b{font-weight:800}
+s{color:var(--bad);text-decoration-thickness:2px}
+.hl{background:linear-gradient(transparent 55%,var(--yellow) 55%);font-weight:700;padding:0 .1em}
+
+/* hero */
+.hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;gap:.6em}
+.hero .kick{display:inline-flex;align-self:flex-start;align-items:center;gap:.5em;background:var(--blue);color:#fff;font-weight:800;letter-spacing:.14em;font-size:.8em;padding:.35em .9em;border-radius:4px}
+.hero h1{font:900 clamp(4.2rem,12vw,11rem)/.88 var(--body);letter-spacing:-.035em;margin:0}
+.hero h1 span{color:var(--red)}
+.hero .sub{max-width:36em;color:var(--mut);font-size:1.1em}
+.map{width:min(100%,1100px);height:auto;margin-top:.6em}
+.map text{font:800 15px var(--body);fill:var(--ink)}
+
+/* stop card */
+.sec{padding-top:6vh}
+.stop{--line:var(--red);--soft:var(--redsoft);position:relative;background:var(--card);border-radius:14px;border-left:12px solid var(--line);padding:1em clamp(16px,2vw,30px) 1.2em;box-shadow:0 1px 0 var(--line-grey),0 16px 30px -22px rgba(20,25,59,.5)}
+.stop.b{--line:var(--blue);--soft:var(--bluesoft)}
+.stop.g{--line:var(--green);--soft:var(--greensoft)}
+.stop.y{--line:var(--yellow);--soft:var(--yellowsoft)}
+.stop::before{content:"";position:absolute;left:-24px;top:1.05em;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid var(--ink)}
+.badge{display:inline-flex;gap:.5em;align-items:center;background:var(--line);color:#fff;font-weight:800;letter-spacing:.12em;font-size:.68em;padding:.25em .75em;border-radius:999px;margin-bottom:.45em;text-transform:uppercase}
+.stop.y .badge{color:var(--ink)}
+h2{font:900 clamp(2.1rem,4vw,3.4rem)/1.02 var(--body);letter-spacing:-.02em;margin:0 0 .3em}
+h2 span{color:var(--line)}
+.stop.y h2 span{color:#B38F00}
+.task{display:flex;gap:.7em;align-items:flex-start;margin-bottom:.8em;max-width:62em}
+.task .t{font-weight:800;font-size:.64em;letter-spacing:.14em;background:var(--ink);color:#fff;border-radius:4px;padding:.28em .6em;flex:none;margin-top:.35em}
+
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--min,280px)),1fr))}
+.card{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:.55em .85em;display:flex;flex-direction:column;gap:.4em}
+.n{display:inline-grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;background:var(--line);color:#fff;font-weight:800;font-size:.7em;margin-right:.45em;vertical-align:.15em}
+.stop.y .n{color:var(--ink)}
+.gap{display:inline-block;min-width:4em;border-bottom:3px solid var(--line);text-align:center;font-weight:800;color:var(--line);padding:0 .2em}
+.stop.y .gap{color:#8A6E00}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{background:var(--bg);border:2px solid var(--line-grey);border-radius:999px;padding:.12em .85em;cursor:pointer;font-weight:700;font-size:.92em}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.right{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--badsoft);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.why{font-size:.82em;color:var(--ok);font-weight:700}
+
+.rv{align-self:flex-start;background:transparent;border:2px solid var(--ink);border-radius:999px;padding:.08em .85em;cursor:pointer;font-weight:800;font-size:.8em}
+.rv:hover{background:var(--yellow)}
+.ans{border-left:4px solid var(--ok);padding:.05em .7em;color:var(--ok);font-weight:700;font-size:.92em}
+.bad{display:flex;gap:.45em;align-items:flex-start}
+.bad svg{flex:none;margin-top:.25em;color:var(--bad)}
+.start{font:700 1em/1.1 var(--hand);color:var(--line)}
+
+.sp{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:.55em .9em;font-weight:500}
+.sp small{display:block;font-weight:800;font-size:.64em;letter-spacing:.14em;color:var(--line);margin-bottom:.15em}
+.stop.y .sp small{color:#8A6E00}
+
+/* rules */
+.rules{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--rmin,320px)),1fr))}
+.rb{background:var(--soft);border-radius:10px;padding:.6em .9em}
+.rb h4{margin:0 0 .3em;font:900 1.15em var(--body)}
+.rb ul{margin:0;padding-left:1.1em}
+.rb li{margin:.2em 0}
+.rb i{font-style:normal;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:.1em .6em;font-size:.88em}
+.chip b{color:var(--line)}
+
+.think{display:flex;gap:.7em;align-items:flex-start;margin-top:.9em;background:var(--yellowsoft);border:2px dashed #E3BC00;padding:.5em .9em;border-radius:10px;max-width:60em}
+.think svg{flex:none;margin-top:.1em}
+.think p{font-weight:700}
+
+/* compare pairs */
+.pairs{display:grid;gap:10px}
+.pr{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.pr > p{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:.45em .8em;font-weight:600}
+.pr > p.ind{background:var(--soft)}
+.pr .arr{font-weight:900;color:var(--line);font-size:1.4em}
+@media (max-width:800px){.pr{grid-template-columns:1fr}.pr .arr{display:none}}
+
+/* postcard / message with gaps */
+.postcard{display:grid;grid-template-columns:1fr 290px;gap:18px;align-items:start}
+@media (max-width:1000px){.postcard{grid-template-columns:1fr}}
+.pc{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:1em 110px 1em 1.3em;font:400 1.1em/1.8 var(--hand);position:relative}
+.pc .stamp{position:absolute;right:16px;top:14px;width:70px;height:84px;border:3px dashed var(--red);border-radius:6px;display:grid;place-items:center;font:900 .55em var(--body);color:var(--red);letter-spacing:.1em;text-align:center}
+.pc .g{font-family:var(--body);font-weight:800;font-size:.85em;color:var(--line);border-bottom:2px solid var(--line);padding:0 .25em;white-space:nowrap}
+.pc .fix{display:none}.pc.fixed .orig{display:none}.pc.fixed .fix{display:inline}
+.bank{background:var(--soft);border-radius:10px;padding:.6em .8em}
+.bank p{font-weight:800;font-size:.7em;letter-spacing:.14em;margin-bottom:.4em}
+
+.chat{max-width:52em;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:.9em 1.2em;font-size:1.02em;line-height:1.65}
+.chat .who{display:block;font-weight:800;font-size:.7em;letter-spacing:.12em;color:var(--mut);margin-bottom:.4em}
+.chat mark{background:transparent;color:inherit}
+.chat.fixed mark{background:var(--oksoft);color:var(--ok);font-weight:800;border-radius:4px;padding:0 .15em}
+.chat .fix{display:none}.chat.fixed .orig{display:none}.chat.fixed .fix{display:inline}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.two h3{margin:0 0 .4em;font:900 1.05em var(--body);letter-spacing:.02em}
+
+.divider{padding-top:12vh;display:flex;flex-direction:column;align-items:flex-start;gap:.3em}
+.divider p{font-weight:800;letter-spacing:.14em;font-size:.8em;color:var(--mut)}
+.divider h2{font-size:clamp(3rem,7vw,6rem)}
+.divider h2 span{color:var(--c)}
+
+.end{padding-top:12vh}
+.end p{font:900 clamp(3rem,8vw,7rem)/.9 var(--body);letter-spacing:-.03em}
+.end span{color:var(--red)}
+
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <span class="kick">NEXT STOP: LONDON</span>
+  <h1>Mind<br>the <span>gap.</span></h1>
+  <p class="sub">Three lines today: the tricky words (anytime, anymore, anyway…), articles (a, an, the or nothing?), and polite questions for your trip to London.</p>
+  <svg class="map" viewBox="0 0 1100 150" aria-hidden="true">
+    <path d="M20 40 H520 Q560 40 560 80 V80 Q560 110 600 110 H1080" fill="none" stroke="#DC241F" stroke-width="12" stroke-linecap="round"/>
+    <path d="M20 110 H420 Q460 110 480 80 L520 40 H1080" fill="none" stroke="#0019A8" stroke-width="12" stroke-linecap="round" opacity=".9"/>
+    <path d="M700 20 V130" stroke="#00843D" stroke-width="12" stroke-linecap="round"/>
+    <g fill="#fff" stroke="#14193B" stroke-width="5"><circle cx="120" cy="40" r="11"/><circle cx="300" cy="40" r="11"/><circle cx="200" cy="110" r="11"/><circle cx="360" cy="110" r="11"/><circle cx="700" cy="40" r="13"/><circle cx="700" cy="110" r="13"/><circle cx="900" cy="40" r="11"/><circle cx="1000" cy="110" r="11"/></g>
+    <text x="96" y="22">anytime</text><text x="270" y="22">anyway</text><text x="168" y="142">a / an</text><text x="342" y="142">the</text><text x="716" y="26">Do you know…?</text><text x="716" y="138">I wonder if…</text><text x="874" y="22">somehow</text><text x="960" y="142">no article</text>
+  </svg>
+</header>
+
+<!-- ============ RED LINE: TRICKY WORDS ============ -->
+<section class="sec" id="r1">
+  <div class="stop">
+    <span class="badge">Tricky line · stop 1</span>
+    <h2>Finish it <span>about you</span></h2>
+    <div class="task"><span class="t">SPEAK</span><p>Finish each sentence about your life. Then say one more sentence about it.</p></div>
+    <div class="grid" style="--min:320px">
+      <div class="sp"><small>SOMETIMES</small>Sometimes I…</div>
+      <div class="sp"><small>SOMEDAY</small>Someday I'd love to…</div>
+      <div class="sp"><small>ANYMORE</small>I don't … anymore.</div>
+      <div class="sp"><small>SOMEHOW</small>Somehow, I always…</div>
+      <div class="sp"><small>EVERYTHING</small>… is everything to me.</div>
+      <div class="sp"><small>NOWHERE NEAR</small>I'm nowhere near…</div>
+      <div class="sp"><small>EVERYDAY</small>My everyday bag has…</div>
+      <div class="sp"><small>ANYTIME</small>You can call me anytime if…</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="r2">
+  <div class="stop">
+    <span class="badge">Tricky line · stop 2</span>
+    <h2>The tricky words <span>on one map</span></h2>
+    <div class="rules" style="--rmin:360px">
+      <div class="rb"><h4>Time</h4><div class="chips">
+        <span class="chip"><b>anytime</b> whenever you want</span><span class="chip"><b>sometime</b> one day, not sure when</span><span class="chip"><b>sometimes</b> not always</span><span class="chip"><b>some time</b> a period of time</span><span class="chip"><b>someday</b> one day, a dream</span></div></div>
+      <div class="rb"><h4>One word or two?</h4><div class="chips">
+        <span class="chip"><b>anymore</b> not now (with not)</span><span class="chip"><b>any more</b> more of something</span><span class="chip"><b>everyday</b> normal + noun</span><span class="chip"><b>every day</b> each day</span><span class="chip"><b>everyone</b> all people</span><span class="chip"><b>every one</b> each single one</span><span class="chip"><b>no one</b> nobody</span><span class="chip"><b>none</b> not one (+ of)</span></div></div>
+      <div class="rb"><h4>For talking</h4><div class="chips">
+        <span class="chip"><b>anyway</b> back to the topic / still, it doesn't matter</span><span class="chip"><b>somehow</b> we don't know how</span><span class="chip"><b>or something / or anything</b> or a similar thing</span><span class="chip"><b>nowhere near</b> not even close</span><span class="chip"><b>everything</b> the most important thing</span></div></div>
+    </div>
+    <div class="think"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6.5" fill="none" stroke="#14193B" stroke-width="2"/><path d="M9.5 19h5M10.5 22h3" stroke="#14193B" stroke-width="2" stroke-linecap="round"/></svg><p>Which of these is still the hardest for you? Make two examples with it right now.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="r3">
+  <div class="stop">
+    <span class="badge">Tricky line · stop 3</span>
+    <h2>Choose <span>the word</span></h2>
+    <div class="task"><span class="t">TASK</span><p>Choose the word that fits.</p></div>
+    <div class="grid" style="--min:290px" id="q-r"></div>
+  </div>
+</section>
+
+<section class="sec" id="r4">
+  <div class="stop">
+    <span class="badge">Tricky line · stop 4</span>
+    <h2>Say it <span>another way</span></h2>
+    <div class="task"><span class="t">TASK</span><p>Say the same thing with the word in blue. Then check.</p></div>
+    <div class="grid" style="--min:320px" id="t-r"></div>
+  </div>
+</section>
+
+<section class="sec" id="r5">
+  <div class="stop">
+    <span class="badge">Tricky line · stop 5</span>
+    <h2>A postcard <span>from London</span></h2>
+    <div class="task"><span class="t">TASK</span><p>Read the postcard. Which word from the box goes in each gap? Use each word once.</p></div>
+    <div class="postcard">
+      <div class="pc" id="pc"><span class="stamp">LONDON<br>1ST<br>CLASS</span>
+        Hi Mila!<br>
+        Greetings from London! The weather is terrible and it rains <span class="g"><span class="orig">1 ______</span><span class="fix">every day</span></span>, but we walk everywhere <span class="g"><span class="orig">2 ______</span><span class="fix">anyway</span></span>. Yesterday we got lost in the Underground, but <span class="g"><span class="orig">3 ______</span><span class="fix">somehow</span></span> we found our hotel. I <span class="g"><span class="orig">4 ______</span><span class="fix">sometimes</span></span> forget that cars drive on the left! At first I missed home, but I don't <span class="g"><span class="orig">5 ______</span><span class="fix">anymore</span></span>. <span class="g"><span class="orig">6 ______</span><span class="fix">Someday</span></span> I want to live here. Let's meet <span class="g"><span class="orig">7 ______</span><span class="fix">sometime</span></span> when I'm back, and call me <span class="g"><span class="orig">8 ______</span><span class="fix">anytime</span></span>!<br>
+        Love, K.
+      </div>
+      <div class="bank"><p>WORD BOX</p><div class="chips"><span class="chip">anytime</span><span class="chip">somehow</span><span class="chip">anymore</span><span class="chip">sometime</span><span class="chip">every day</span><span class="chip">someday</span><span class="chip">anyway</span><span class="chip">sometimes</span></div>
+        <button class="rv" type="button" id="pcBtn" style="margin-top:12px">Show the answers</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="r6">
+  <div class="stop">
+    <span class="badge">Tricky line · stop 6</span>
+    <h2>Tricky <span>interview</span></h2>
+    <div class="task"><span class="t">SPEAK</span><p>Answer in 2–3 sentences, then ask me the same question.</p></div>
+    <div class="grid" style="--min:360px">
+      <div class="sp"><small>SOMETIMES</small>What's something you sometimes do, but you'd never tell your boss?</div>
+      <div class="sp"><small>SOMETIME</small>What would you like to try sometime next year?</div>
+      <div class="sp"><small>ANYMORE</small>What did you believe as a child that you don't believe anymore?</div>
+      <div class="sp"><small>SOMEHOW</small>Tell me about a day when everything went wrong, but somehow it ended well.</div>
+      <div class="sp"><small>EVERYDAY</small>What's an everyday thing you couldn't live without?</div>
+      <div class="sp"><small>ANYWAY</small>What did you do anyway, even when people said it was a bad idea?</div>
+      <div class="sp"><small>ANYTIME</small>Who can text you anytime, even at 3 a.m.?</div>
+      <div class="sp"><small>NOWHERE NEAR</small>What are you nowhere near ready for?</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLUE LINE: ARTICLES ============ -->
+<section class="divider" style="--c:var(--blue)" id="part-b">
+  <p>CHANGE HERE FOR</p>
+  <h2>The <span>article</span> line</h2>
+</section>
+
+<section class="sec" id="b1">
+  <div class="stop b">
+    <span class="badge">Article line · stop 1</span>
+    <h2>From <span>your homework</span></h2>
+    <div class="task"><span class="t">TASK</span><p>These sentences are from your last homework (and two more). Something small is wrong in each one. What is it?</p></div>
+    <div class="grid" style="--min:340px" id="t-b1"></div>
+  </div>
+</section>
+
+<section class="sec" id="b2">
+  <div class="stop b">
+    <span class="badge">Article line · stop 2</span>
+    <h2>A, the <span>or nothing?</span></h2>
+    <div class="rules">
+      <div class="rb"><h4>a / an</h4><ul>
+        <li>the first time we mention it: I watched <i>a</i> film about <i>a</i> boy.</li>
+        <li>one of many, any one: Is there <i>an</i> ATM near here?</li>
+        <li>what someone or something is: She's <i>a</i> teacher. I'm <i>an</i> adult.</li>
+        <li><i>an</i> before a vowel sound: <i>an</i> hour, <i>an</i> idea, <i>an</i> umbrella</li>
+      </ul></div>
+      <div class="rb"><h4>the</h4><ul>
+        <li>the second time, or we both know which one: <i>The</i> boy was angry.</li>
+        <li>it's clear from the sentence: <i>the</i> end of <i>the</i> film, <i>the</i> boy's dog</li>
+        <li>there's only one: <i>the</i> sun, <i>the</i> best film, <i>the</i> Thames</li>
+      </ul></div>
+      <div class="rb"><h4>nothing (—)</h4><ul>
+        <li>in general, plural or uncountable: I love <i>films</i>. <i>Coffee</i> keeps me awake.</li>
+        <li>most names: London, Serbia, Oxford Street<br>(but <i>the</i> UK, <i>the</i> USA, <i>the</i> British Museum)</li>
+        <li>set phrases: at home, at work, by train, have breakfast, go to bed</li>
+      </ul></div>
+    </div>
+    <div class="think"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6.5" fill="none" stroke="#14193B" stroke-width="2"/><path d="M9.5 19h5M10.5 22h3" stroke="#14193B" stroke-width="2" stroke-linecap="round"/></svg><p>Look back at stop 1. Which rule did each homework sentence break?</p></div>
+  </div>
+</section>
+
+<section class="sec" id="b3">
+  <div class="stop b">
+    <span class="badge">Article line · stop 3</span>
+    <h2>Fill <span>the gap</span></h2>
+    <div class="task"><span class="t">TASK</span><p>a, an, the or nothing (—)? Choose.</p></div>
+    <div class="grid" style="--min:290px" id="q-b"></div>
+  </div>
+</section>
+
+<section class="sec" id="b4">
+  <div class="stop b">
+    <span class="badge">Article line · stop 4</span>
+    <h2>Tell <span>the story</span></h2>
+    <div class="task"><span class="t">SPEAK</span><p>Choose a film and tell me the story in 6–8 sentences. First time you mention something: <b>a / an</b>. After that: <b>the</b>. I'll listen for the articles!</p></div>
+    <div class="grid" style="--min:220px">
+      <div class="sp"><small>FILM</small>Home Alone</div>
+      <div class="sp"><small>FILM</small>Titanic</div>
+      <div class="sp"><small>FILM</small>Harry Potter (any film)</div>
+      <div class="sp"><small>CARTOON</small>The Present</div>
+      <div class="sp"><small>FILM</small>Love Actually</div>
+      <div class="sp"><small>YOUR CHOICE</small>A film you saw recently</div>
+    </div>
+    <div class="think"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6.5" fill="none" stroke="#14193B" stroke-width="2"/><path d="M9.5 19h5M10.5 22h3" stroke="#14193B" stroke-width="2" stroke-linecap="round"/></svg><p>Start like this: “It's a film about a… The… One day, the…”</p></div>
+  </div>
+</section>
+
+<!-- ============ GREEN LINE: POLITE QUESTIONS ============ -->
+<section class="divider" style="--c:var(--green)" id="part-g">
+  <p>CHANGE HERE FOR</p>
+  <h2>The <span>question</span> line</h2>
+</section>
+
+<section class="sec" id="g1">
+  <div class="stop g">
+    <span class="badge">Question line · stop 1</span>
+    <h2>What <span>changed?</span></h2>
+    <div class="task"><span class="t">SPEAK</span><p>Compare the two questions in each line. Find three differences.</p></div>
+    <div class="pairs">
+      <div class="pr"><p>Where is the station?</p><span class="arr">→</span><p class="ind">Could you tell me where the station is?</p></div>
+      <div class="pr"><p>What time does the museum open?</p><span class="arr">→</span><p class="ind">Do you know what time the museum opens?</p></div>
+      <div class="pr"><p>Is there a lift?</p><span class="arr">→</span><p class="ind">I wonder if there's a lift.</p></div>
+    </div>
+    <div class="card" style="margin-top:14px;border-style:dashed">
+      <button class="rv" type="button" data-rv="g1a">Show the differences</button>
+      <p class="ans" id="g1a" hidden>1) After the question word: subject + verb, like a normal sentence (where the station <b>is</b>). 2) No do / does / did (what time the museum <b>opens</b>). 3) Yes / no questions get <b>if</b> or <b>whether</b>. And it all sounds more polite.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="g2">
+  <div class="stop g">
+    <span class="badge">Question line · stop 2</span>
+    <h2>Polite <span>questions</span></h2>
+    <div class="rules" style="--rmin:330px">
+      <div class="rb"><h4>Start with…</h4><ul>
+        <li>Could you tell me…? Do you know…? Can you tell me…?</li>
+        <li>I wonder… I don't know… I'm not sure… It depends on…</li>
+        <li>A question mark only when the start is a question: Do you know where it is<i>?</i> / I wonder where it is<i>.</i></li>
+      </ul></div>
+      <div class="rb"><h4>Question word + subject + verb</h4><ul>
+        <li>Where <s>is it</s>? → …where <i>it is</i>.</li>
+        <li>What <s>does she want</s>? → …what <i>she wants</i>.</li>
+        <li>Where <s>did he go</s>? → …where <i>he went</i>.</li>
+        <li>It depends on <i>what kind of film you're</i> going to watch.</li>
+      </ul></div>
+      <div class="rb"><h4>Yes / no → if / whether</h4><ul>
+        <li>Is it open? → Do you know <i>if it's</i> open?</li>
+        <li>Did the package arrive? → I wonder <i>whether it arrived</i>.</li>
+      </ul></div>
+    </div>
+    <div class="think"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6.5" fill="none" stroke="#14193B" stroke-width="2"/><path d="M9.5 19h5M10.5 22h3" stroke="#14193B" stroke-width="2" stroke-linecap="round"/></svg><p>When do you need polite questions in real life? Think of two situations from this week.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="g3">
+  <div class="stop g">
+    <span class="badge">Question line · stop 3</span>
+    <h2>Which one <span>is right?</span></h2>
+    <div class="task"><span class="t">TASK</span><p>Choose the correct end of each sentence.</p></div>
+    <div class="grid" style="--min:330px" id="q-g"></div>
+  </div>
+</section>
+
+<section class="sec" id="g4">
+  <div class="stop g">
+    <span class="badge">Question line · stop 4</span>
+    <h2>Make it <span>polite</span></h2>
+    <div class="task"><span class="t">TASK</span><p>You're in London. Make each question polite with the start in green. Then check.</p></div>
+    <div class="grid" style="--min:330px" id="t-g"></div>
+  </div>
+</section>
+
+<section class="sec" id="g5">
+  <div class="stop g">
+    <span class="badge">Question line · stop 5</span>
+    <h2>At the <span>hotel</span></h2>
+    <div class="two">
+      <div>
+        <h3>1. You're the guest. Find out politely:</h3>
+        <div class="grid" style="--min:240px">
+          <div class="sp"><small>FIND OUT</small>what time breakfast starts</div>
+          <div class="sp"><small>FIND OUT</small>if there's a lift</div>
+          <div class="sp"><small>FIND OUT</small>how to get to the British Museum</div>
+          <div class="sp"><small>FIND OUT</small>whether you can leave your bag after check-out</div>
+          <div class="sp"><small>FIND OUT</small>how much a taxi to the airport costs</div>
+          <div class="sp"><small>FIND OUT</small>where the nearest pharmacy is</div>
+        </div>
+      </div>
+      <div>
+        <h3>2. Answer with “It depends on…”</h3>
+        <div class="grid" style="--min:240px">
+          <div class="sp"><small>IT DEPENDS ON…</small>Is London expensive?</div>
+          <div class="sp"><small>IT DEPENDS ON…</small>Is it better to travel by train or by plane?</div>
+          <div class="sp"><small>IT DEPENDS ON…</small>Do you prefer books or films?</div>
+          <div class="sp"><small>IT DEPENDS ON…</small>What time do you go to bed?</div>
+          <div class="sp"><small>IT DEPENDS ON…</small>Is Persik a good cat?</div>
+          <div class="sp"><small>IT DEPENDS ON…</small>Would you like to live in a big city?</div>
+        </div>
+      </div>
+    </div>
+    <div class="think"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6.5" fill="none" stroke="#14193B" stroke-width="2"/><path d="M9.5 19h5M10.5 22h3" stroke="#14193B" stroke-width="2" stroke-linecap="round"/></svg><p>Then we swap: I'm the guest, you're at reception.</p></div>
+  </div>
+</section>
+
+<!-- ============ YELLOW: FINAL STOP ============ -->
+<section class="sec" id="y1">
+  <div class="stop y">
+    <span class="badge">Final stop · all lines</span>
+    <h2>Fix <span>the email</span></h2>
+    <div class="task"><span class="t">TASK</span><p>You wrote this email to a London hotel. There are SEVEN mistakes: tricky words, articles, polite questions and one comma. Find and fix them.</p></div>
+    <div class="chat" id="mail"><span class="who">TO: RECEPTION · SUBJECT: MY STAY NEXT WEEK</span>
+      Hello! I'm staying at your hotel next week. Could you tell me <mark><span class="orig">where is the hotel</span><span class="fix">where the hotel is</span></mark> from <mark><span class="orig">the King's Cross</span><span class="fix">King's Cross</span></mark>? I also wonder <mark><span class="orig">is there</span><span class="fix">if there is</span></mark> a gym. I <mark><span class="orig">sometime</span><span class="fix">sometimes</span></mark> work out in the morning. Your hotel looks amazing<mark><span class="orig">, having said that</span><span class="fix">. Having said that,</span></mark> I couldn't find the price for breakfast. I'd also like to book <mark><span class="orig">the table</span><span class="fix">a table</span></mark> for dinner on Friday. I don't know <mark><span class="orig">what time does my train arrive</span><span class="fix">what time my train arrives</span></mark>, but I'll get there somehow!<br>Best wishes, K.
+    </div>
+    <button class="rv" type="button" id="mailBtn" style="margin-top:12px">Show the fixed email</button>
+  </div>
+</section>
+
+<section class="end"><p>Mind <span>the gap.</span></p></section>
+
+</main>
+<script>
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var XS='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+var uid=0;
+function rvBtn(answer,label){var id='a'+(uid++);return '<button class="rv" type="button" data-rv="'+id+'">'+(label||'Show')+'</button><p class="ans" id="'+id+'" hidden>'+answer+'</p>';}
+
+/* choose quiz: first option is right; keep:true keeps the order */
+function quiz(id,items,keep){
+  var box=document.getElementById(id);
+  items.forEach(function(it,i){
+    var c=document.createElement('div');c.className='card';
+    c.innerHTML='<p><span class="n">'+(i+1)+'</span>'+esc(it.q).replace('___','<span class="gap">?</span>')+'</p><div class="opts"></div><p class="why" hidden></p>';
+    var o=c.querySelector('.opts'),g=c.querySelector('.gap'),w=c.querySelector('.why');
+    (keep?it.o:shuffle(it.o)).forEach(function(t){
+      var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=t;
+      b.addEventListener('click',function(){
+        if(t.toLowerCase()===it.a.toLowerCase()){b.classList.add('right');o.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});if(g)g.textContent=t;if(it.why){w.textContent=it.why;w.hidden=false;}}
+        else{b.classList.add('wrong');b.disabled=true;}
+      });
+      o.append(b);
+    });
+    box.append(c);
+  });
+}
+function Q(q,o,why){return {q:q,o:o,a:o[0],why:why};}
+/* transform / fix cards: [type, text, answer, startHint] */
+function tcards(id,items){
+  document.getElementById(id).innerHTML=items.map(function(x,i){
+    var top=x[0]==='f'?'<p class="bad">'+XS+'<span><span class="n">'+(i+1)+'</span>'+esc(x[1])+'</span></p>':'<p><span class="n">'+(i+1)+'</span>'+esc(x[1])+'</p>'+(x[3]?'<p class="start">'+esc(x[3])+'</p>':'');
+    return '<div class="card">'+top+rvBtn(esc(x[2]),'Check')+'</div>';
+  }).join('');
+}
+
+/* RED */
+quiz('q-r',[
+  Q("I don't live with my parents ___. I moved out last year.",["anymore","any more","sometime"]),
+  Q("Would you like ___ tea? There's a little left.",["any more","anymore","sometimes"],"More of something: two words."),
+  Q("Text me ___. I'm free all weekend.",["anytime","sometime","some time"]),
+  Q("I ___ take the bus, but usually I walk.",["sometimes","sometime","someday"]),
+  Q("The flight was late, but ___ we got to the hotel before midnight.",["somehow","anytime","sometime"],"We don't know how!"),
+  Q("The hotel was expensive, but we booked it ___.",["anyway","somehow","sometime"],"Still, it didn't matter."),
+  Q("___ I'd love to study in Cambridge.",["Someday","Sometimes","Anytime"]),
+  Q("It takes ___ to get used to cars on the left.",["some time","sometime","sometimes"],"A period of time: two words."),
+  Q("These are my ___ boots. I wear them to work.",["everyday","every day"]),
+  Q("We wanted to visit a museum on Monday, but ___ of them were open.",["none","no one","nobody"],"Not one (about things): none.")
+]);
+tcards('t-r',[
+  ['t',"I ate a lot of fast food before, but now I don't.","I don't eat fast food anymore.","anymore"],
+  ['t',"It was raining, but we still went to the park.","It was raining, but we went to the park anyway.","anyway"],
+  ['t',"I don't know how, but I found my keys.","Somehow, I found my keys.","somehow"],
+  ['t',"Let's meet one day next month. I'm not sure when.","Let's meet sometime next month.","sometime"],
+  ['t',"You can call me whenever you want.","You can call me anytime.","anytime"],
+  ['t',"I need a few days to think about it.","I need some time to think about it.","some time"],
+  ['t',"The hotel is very, very far from the center.","The hotel is nowhere near the center.","nowhere near"],
+  ['t',"Not one of my friends came to the party.","None of my friends came to the party.","none"]
+]);
+
+/* BLUE */
+tcards('t-b1',[
+  ['f',"Without spoiling anything, it's the film about the boy.","It's a film about a boy. (first time we mention them: a)"],
+  ['f',"What struck me was the end of film.","What struck me was the end of the film. (we know which film: the)"],
+  ['f',"I liked it, even though I'm adult.","I'm an adult. (what someone is: a / an)"],
+  ['f',"The reason for boy's behavior wasn't clear.","The reason for the boy's behavior wasn't clear. (we know which boy: the)"],
+  ['f',"I'd love to visit the London next year.","I'd love to visit London next year. (names of cities: nothing)"],
+  ['f',"I love the cats, but I'm allergic to them.","I love cats. (cats in general: nothing)"]
+]);
+var A3=["a","an","the","—"];
+function AQ(q,a,why){return {q:q,o:A3,a:a,why:why};}
+quiz('q-b',[
+  AQ("I watched ___ great film last night.","a","First time we mention it."),
+  AQ("___ film was about a girl who moves to London.","The","Second time: we know which film."),
+  AQ("My sister is ___ architect.","an","What she is + a vowel sound."),
+  AQ("I love ___ dogs, but I'm allergic to them.","—","Dogs in general."),
+  AQ("Can you close ___ window, please? It's cold.","the","We both know which window."),
+  AQ("___ London is my dream city.","—","City names: no article."),
+  AQ("I'd love to see ___ Thames at night.","the","Rivers: the."),
+  AQ("She's ___ best teacher I've ever had.","the","The best: only one."),
+  AQ("What time do you usually have ___ breakfast?","—","Meals: no article."),
+  AQ("Excuse me, is there ___ ATM near here?","an","Any one + a vowel sound."),
+  AQ("___ coffee in this café is amazing.","The","This café's coffee: we know which."),
+  AQ("I usually go to work by ___ bus.","—","Set phrase: by bus.")
+],true);
+
+/* GREEN */
+quiz('q-g',[
+  Q("Could you tell me ___?",["where the bathroom is","where is the bathroom","where does the bathroom is"]),
+  Q("Do you know ___?",["what time the train leaves","what time does the train leave","what time leaves the train"]),
+  Q("I wonder ___.",["if it's going to rain","is it going to rain","if is it going to rain"]),
+  Q("I don't know ___.",["where she went","where did she go","where she did go"]),
+  Q("It depends on ___.",["how much it costs","how much does it cost","how much costs it"]),
+  Q("Can you tell me ___?",["whether breakfast is included","is breakfast included","whether is breakfast included"]),
+  Q("I'm not sure ___.",["what he wants","what does he want","what wants he"]),
+  Q("Do you remember ___?",["where we parked","where did we park","where parked we"])
+]);
+tcards('t-g',[
+  ['t',"Where is the nearest tube station?","Could you tell me where the nearest tube station is?","Could you tell me…"],
+  ['t',"What time does the British Museum open?","Do you know what time the British Museum opens?","Do you know…"],
+  ['t',"Is breakfast included?","Can you tell me if breakfast is included?","Can you tell me…"],
+  ['t',"How much does a ticket to Cambridge cost?","Do you know how much a ticket to Cambridge costs?","Do you know…"],
+  ['t',"Did my package arrive?","I wonder if my package arrived.","I wonder…"],
+  ['t',"Where did I leave my umbrella?","I don't know where I left my umbrella.","I don't know…"],
+  ['t',"Train or bus? How long does it take?","It depends on how long it takes.","It depends on…"],
+  ['t',"Why is the train late?","I'm not sure why the train is late.","I'm not sure…"]
+]);
+
+/* reveals */
+document.querySelectorAll('[data-rv]').forEach(function(b){
+  var label=b.textContent;
+  b.addEventListener('click',function(){var t=document.getElementById(b.dataset.rv);t.hidden=!t.hidden;b.textContent=t.hidden?label:'Hide';});
+});
+function toggle(btnId,boxId,on,off){document.getElementById(btnId).addEventListener('click',function(){var c=document.getElementById(boxId);c.classList.toggle('fixed');this.textContent=c.classList.contains('fixed')?off:on;});}
+toggle('pcBtn','pc','Show the answers','Hide the answers');
+toggle('mailBtn','mail','Show the fixed email','Show the original');
+</script>
+</body>
+</html>
