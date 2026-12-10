@@ -125,6 +125,9 @@ h2 span{color:var(--c)}
 .tale .who{display:block;font-weight:800;font-size:.66em;letter-spacing:.14em;color:var(--mut);margin-bottom:.2em}
 .tale mark{background:transparent;color:inherit}
 .tale.fixed mark{background:var(--oksoft);color:var(--ok);font-weight:800;border-radius:4px;padding:0 .15em}
+.tale.checked mark{background:var(--badsoft);color:var(--bad);font-weight:800;border-radius:4px;padding:0 .15em;text-decoration:underline wavy var(--bad);text-underline-offset:4px}
+.tale.right{margin-top:10px;background:var(--oksoft);border-color:var(--ok)}
+.tale.right .who{color:var(--ok)}
 .tale .fix{display:none}.tale.fixed .orig{display:none}.tale.fixed .fix{display:inline}
 
 /* scoreboard */
@@ -511,7 +514,12 @@ document.querySelectorAll('[data-more]').forEach(function(b){var label=b.textCon
   var t=document.getElementById(b.dataset.more);t.hidden=!t.hidden;b.dataset.label=b.dataset.label||label;b.textContent=t.hidden?b.dataset.label:'Hide';});});
 /* reveals */
 document.querySelectorAll('[data-rv]').forEach(function(b){var label=b.textContent;b.addEventListener('click',function(){var t=document.getElementById(b.dataset.rv);t.hidden=!t.hidden;b.textContent=t.hidden?label:'Hide';});});
-document.querySelectorAll('[data-fix]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.fix);t.classList.toggle('fixed');b.textContent=t.classList.contains('fixed')?'Show the story':'Show the answer';});});
+document.querySelectorAll('[data-fix]').forEach(function(b){
+  var t=document.getElementById(b.dataset.fix),r=t.cloneNode(true);
+  r.removeAttribute('id');r.classList.add('fixed','right');r.hidden=true;r.querySelector('.who').textContent='THE CORRECT STORY';
+  b.after(r);
+  b.addEventListener('click',function(){var on=!t.classList.contains('checked');t.classList.toggle('checked',on);r.hidden=!on;b.textContent=on?'Hide the answer':'Show the answer';});
+});
 </script>
 </body>
 </html>
