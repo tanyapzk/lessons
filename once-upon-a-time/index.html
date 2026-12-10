@@ -21,16 +21,16 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(18px,1.32vw,24px)/1.45 var(--body)}
-main{max-width:1500px;margin:auto;padding:0 clamp(16px,3vw,48px) 14vh}
+main{max-width:1500px;margin:auto;padding:0 clamp(16px,3vw,48px)}
 p{margin:0}
 button{font:inherit;color:inherit}
 b{font-weight:800}
 .a-{color:var(--teal);font-weight:800}.the-{color:var(--pink);font-weight:800}.no-{color:var(--orange);font-weight:800}
 
 /* hero */
-.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;gap:.5em;position:relative}
+.hero{min-height:100vh;min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;gap:.5em;position:relative}
 .hero .kick{align-self:flex-start;background:var(--violet);color:#fff;font-weight:800;letter-spacing:.16em;font-size:.78em;padding:.35em 1em;border-radius:999px}
 .hero h1{font:800 clamp(4rem,11.5vw,10.5rem)/.88 var(--head);letter-spacing:-.04em;margin:0}
 .hero h1 .w1{color:var(--teal)}.hero h1 .w2{color:var(--pink)}.hero h1 .w3{color:var(--orange)}
@@ -38,7 +38,8 @@ b{font-weight:800}
 .dots i{width:22px;height:22px;border-radius:50%;display:block}
 
 /* rounds */
-.sec{padding-top:6vh}
+.sec{min-height:100vh;min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;padding:22px 8px 30px 0}
+.sec > .round{flex:1}
 .round{--c:var(--violet);--soft:var(--violetsoft);background:var(--card);border-radius:22px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--c);padding:1em clamp(16px,2vw,32px) 1.3em}
 .round.t{--c:var(--teal);--soft:var(--tealsoft)}
 .round.p{--c:var(--pink);--soft:var(--pinksoft)}
@@ -100,6 +101,11 @@ h2 span{color:var(--c)}
 .cr h3{margin:0 0 .3em;font:800 2em/1 var(--head);color:var(--k)}
 .cr ul{margin:0;padding-left:1.1em}
 .cr li{margin:.25em 0}
+.more{display:flex;gap:10px;margin-top:12px}
+.morebox{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media (max-width:900px){.morebox{grid-template-columns:1fr}}
+.morebox .cr{border-width:2px;padding:.5em .9em}
+.cr h4{margin:0 0 .2em;font:800 1.1em var(--head);color:var(--k)}
 .cr i{font-style:normal;font-weight:800;color:var(--k)}
 
 /* story builder */
@@ -113,6 +119,9 @@ h2 span{color:var(--c)}
 
 /* catch me */
 .tale{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:.8em 1.1em;font-size:1.05em;line-height:1.7}
+.tale.big{font-size:1.15em;line-height:1.85;padding:1em 1.3em}
+.barwrap{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(16px,2.5vw,34px);align-items:start}
+@media (max-width:1000px){.barwrap{grid-template-columns:1fr}}
 .tale .who{display:block;font-weight:800;font-size:.66em;letter-spacing:.14em;color:var(--mut);margin-bottom:.2em}
 .tale mark{background:transparent;color:inherit}
 .tale.fixed mark{background:var(--oksoft);color:var(--ok);font-weight:800;border-radius:4px;padding:0 .15em}
@@ -131,7 +140,7 @@ h2 span{color:var(--c)}
 .pop{animation:pop .35s ease}
 @keyframes pop{50%{transform:scale(1.35)}}
 
-.end{padding-top:12vh;display:flex;flex-direction:column;gap:.3em}
+.end{min-height:100vh;min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;gap:.3em}
 .end p{font:800 clamp(3rem,8vw,7rem)/.9 var(--head);letter-spacing:-.03em}
 .end p span{color:var(--pink)}
 .end .final{font:800 1.4em var(--head);color:var(--violet)}
@@ -143,11 +152,11 @@ button:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
 <body>
 
 <div class="score" aria-label="Scoreboard">
-  <div class="pl k"><small>KSYUSHA</small><b id="sk">0</b></div>
-  <button type="button" data-add="k" aria-label="Add a point for Ksyusha">+</button>
+  <div class="pl k"><small>YOU</small><b id="sk">0</b></div>
+  <button type="button" data-add="k" aria-label="Add a point for you">+</button>
   <span class="vs">:</span>
-  <button type="button" data-add="t" aria-label="Add a point for Tanya">+</button>
-  <div class="pl t"><small>TANYA</small><b id="st">0</b></div>
+  <button type="button" data-add="t" aria-label="Add a point for me">+</button>
+  <div class="pl t"><small>ME</small><b id="st">0</b></div>
   <button type="button" class="reset" id="reset">reset</button>
 </div>
 
@@ -187,8 +196,32 @@ button:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
   <div class="round">
     <span class="label">Warm-up · round 2</span>
     <h2>Which <span>one?</span></h2>
-    <div class="task"><span class="t">TASK</span><p>Choose the right word. First try right: a point for you. Wrong: a point for Tanya!</p></div>
+    <div class="task"><span class="t">TASK</span><p>Choose the right word. First try right: a point for you. Wrong: a point for me!</p></div>
     <div class="grid" style="--min:330px" id="q-time"></div>
+  </div>
+</section>
+
+<!-- 2 ARTICLES: OPENER -->
+<section class="sec" id="a0">
+  <div class="round p">
+    <span class="label">Articles · warm-up</span>
+    <h2>Trouble <span>at the bar</span></h2>
+    <div class="task"><span class="t">TASK</span><p>Read the story. Something feels strange. Answer the questions.</p></div>
+    <div class="barwrap">
+      <div>
+        <div class="tale big" id="bar"><span class="who">A SHORT STORY</span>
+          <mark><span class="orig">The man</span><span class="fix">A man</span></mark> walked into a bar. He was in a really bad mood, so he ordered <mark><span class="orig">the beer</span><span class="fix">a beer</span></mark> and sat down. Suddenly, a stranger came in, picked up <mark><span class="orig">a beer</span><span class="fix">the beer</span></mark> and drank it. <mark><span class="orig">A man</span><span class="fix">The man</span></mark> jumped up, and <mark><span class="orig">the fight</span><span class="fix">a fight</span></mark> started.
+        </div>
+        <button class="rv" type="button" id="barBtn" style="margin-top:10px">Show the real story</button>
+      </div>
+      <div class="grid" style="--min:100%">
+        <div class="card"><p><span class="n">1</span>“The man walked into a bar.” Do we know this man? Who is he?</p></div>
+        <div class="card"><p><span class="n">2</span>Did the stranger drink <b>his</b> beer, or just some beer?</p></div>
+        <div class="card"><p><span class="n">3</span>Who jumped up: the first man or a new man?</p></div>
+        <div class="card"><p><span class="n">4</span>So what's the secret? When do we say <span class="a-">a</span> and when <span class="the-">the</span>?</p></div>
+        <p class="ans" id="barSecret" hidden><span class="a-">a</span> = someone or something new, we don't know which yet. <span class="the-">the</span> = we already know which one: the man from the start, the beer he ordered.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -224,7 +257,35 @@ button:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
         <li>set phrases: at home, by bus, have dinner</li>
       </ul></div>
     </div>
-    <div class="think"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 19h5M10.5 22h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><p>Go back to your homework sentences. What colour was each mistake?</p></div>
+    <div class="more"><button class="rv" type="button" data-more="geo">More: places on the map</button><button class="rv" type="button" data-more="grp">More: groups of people</button></div>
+    <div class="morebox" id="geo" hidden>
+      <div class="cr" style="--k:var(--pink);background:var(--pinksoft)"><h4><i>the</i> + …</h4><ul>
+        <li>rivers, seas, oceans: <i>the</i> Danube, <i>the</i> Thames, <i>the</i> Adriatic, <i>the</i> Pacific</li>
+        <li>mountain ranges, groups of islands: <i>the</i> Alps, <i>the</i> Balkans, <i>the</i> Canaries</li>
+        <li>deserts: <i>the</i> Sahara</li>
+        <li>countries with “states / kingdom / republic” or plural: <i>the</i> USA, <i>the</i> UK, <i>the</i> Czech Republic, <i>the</i> Netherlands</li>
+        <li>many famous buildings: <i>the</i> British Museum, <i>the</i> Eiffel Tower</li>
+      </ul></div>
+      <div class="cr" style="--k:var(--orange);background:var(--orangesoft)"><h4>— (nothing) + …</h4><ul>
+        <li>most countries, cities, continents: <i>Serbia</i>, <i>Belgrade</i>, <i>Europe</i></li>
+        <li>one mountain, one lake: <i>Everest</i>, <i>Lake Ohrid</i></li>
+        <li>streets, squares, parks: <i>Oxford Street</i>, <i>Times Square</i>, <i>Hyde Park</i></li>
+        <li>airports and stations: <i>Heathrow</i>, <i>King's Cross</i></li>
+      </ul></div>
+    </div>
+    <div class="morebox" id="grp" hidden>
+      <div class="cr" style="--k:var(--pink);background:var(--pinksoft)"><h4><i>the</i> + adjective = a group of people</h4><ul>
+        <li><i>the</i> rich, <i>the</i> poor, <i>the</i> young, <i>the</i> elderly, <i>the</i> homeless</li>
+        <li>nationalities: <i>the</i> British, <i>the</i> French, <i>the</i> Dutch</li>
+        <li>a whole family: <i>the</i> Smiths are coming for dinner.</li>
+        <li><i>The</i> elderly often feel lonely. (all elderly people)</li>
+      </ul></div>
+      <div class="cr" style="--k:var(--orange);background:var(--orangesoft)"><h4>Careful: people in general</h4><ul>
+        <li>plural noun, no <i>the</i>: <i>Psychologists</i> say that sleep is important.</li>
+        <li><i>the</i> = a group we know: <i>The psychologists</i> at my conference were great.</li>
+        <li><i>People</i> love stories. / <i>The people</i> in my building are noisy.</li>
+      </ul></div>
+    </div>
   </div>
 </section>
 
@@ -280,8 +341,8 @@ button:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
 <section class="sec" id="f1">
   <div class="round p">
     <span class="label">Final round</span>
-    <h2>Catch <span>Tanya!</span></h2>
-    <div class="task"><span class="t">TASK</span><p>Tanya tells three little stories, but she makes mistakes with a, the and nothing. Catch them all! Every mistake you catch is a point.</p></div>
+    <h2>Spot <span>the mistakes</span></h2>
+    <div class="task"><span class="t">TASK</span><p>I'll read three little stories. They have mistakes with a, the and nothing. Catch them all! Every mistake you catch is a point.</p></div>
     <div class="grid" style="--min:380px">
       <div>
         <div class="tale" id="tale1"><span class="who">STORY 1 · 5 MISTAKES</span>
@@ -323,7 +384,7 @@ function drawScore(who){
   document.getElementById('sk').textContent=S.k;document.getElementById('st').textContent=S.t;
   ls.set('ouat-k',S.k);ls.set('ouat-t',S.t);
   if(who){var el=document.getElementById(who==='k'?'sk':'st');el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
-  document.getElementById('final').textContent=S.k===S.t?'Final score: '+S.k+' : '+S.t+'. A draw!':(S.k>S.t?'Final score: '+S.k+' : '+S.t+'. Ksyusha wins!':'Final score: '+S.k+' : '+S.t+'. Tanya wins this time!');
+  document.getElementById('final').textContent=S.k===S.t?'Final score: '+S.k+' : '+S.t+'. A draw!':(S.k>S.t?'Final score: '+S.k+' : '+S.t+'. You win!':'Final score: '+S.k+' : '+S.t+'. I win this time!');
 }
 function point(who){S[who]++;drawScore(who);}
 document.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){point(b.dataset.add);});});
@@ -437,9 +498,17 @@ quiz('q-a2',[
   AQ("She's ___ best friend I've ever had.","the","The best: only one."),
   AQ("We usually have ___ dinner at seven.","—","Set phrase: have dinner."),
   AQ("What struck me was ___ end of the movie.","the","We know which end: the end."),
-  AQ("I'd love to see ___ Thames at night.","the","Rivers: the.")
+  AQ("I'd love to see ___ Thames at night.","the","Rivers: the."),
+  AQ("___ Danube flows through Belgrade.","the","Rivers: the."),
+  AQ("Life in big cities isn't easy for ___ elderly.","the","the + adjective: a group of people.")
 ],{keep:true,color:true});
 
+/* bar story */
+document.getElementById('barBtn').addEventListener('click',function(){var t=document.getElementById('bar');t.classList.toggle('fixed');var on=t.classList.contains('fixed');document.getElementById('barSecret').hidden=!on;this.textContent=on?'Show the strange story':'Show the real story';});
+/* more boxes */
+document.querySelectorAll('[data-more]').forEach(function(b){var label=b.textContent;b.addEventListener('click',function(){
+  document.querySelectorAll('[data-more]').forEach(function(x){var box=document.getElementById(x.dataset.more);if(x!==b){box.hidden=true;x.textContent=x.dataset.label||x.textContent;}});
+  var t=document.getElementById(b.dataset.more);t.hidden=!t.hidden;b.dataset.label=b.dataset.label||label;b.textContent=t.hidden?b.dataset.label:'Hide';});});
 /* reveals */
 document.querySelectorAll('[data-rv]').forEach(function(b){var label=b.textContent;b.addEventListener('click',function(){var t=document.getElementById(b.dataset.rv);t.hidden=!t.hidden;b.textContent=t.hidden?label:'Hide';});});
 document.querySelectorAll('[data-fix]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.fix);t.classList.toggle('fixed');b.textContent=t.classList.contains('fixed')?'Show the story':'Show the answer';});});
