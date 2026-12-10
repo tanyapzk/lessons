@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Once Upon a Time</title>
+<meta property="og:title" content="Once Upon a Time">
+<meta property="og:description" content="Time words, articles and telling a story: a game night.">
+<meta property="og:image" content="https://tanyapzk.github.io/vocabulary-app/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<style>
+/* Game night: short rounds, a wheel, a scoreboard. Colours carry meaning: teal = a/an, pink = the, orange = no article. Shared on screen: big type, one task per screen. */
+:root{
+  --bg:#FFF7EA;--card:#FFFFFF;--ink:#2A2140;--mut:#6A6280;--line:#E9DCC6;
+  --violet:#5B45C9;--violetsoft:#ECE8FB;
+  --teal:#13938C;--tealsoft:#DDF3F1;--pink:#D9417A;--pinksoft:#FBE3EC;--orange:#DD8410;--orangesoft:#FDEDD6;
+  --ok:#1F8A4C;--oksoft:#DDF2E5;--bad:#D23B3B;--badsoft:#FBE1E1;
+  --head:"Bricolage Grotesque",system-ui,sans-serif;--body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(18px,1.32vw,24px)/1.45 var(--body)}
+main{max-width:1500px;margin:auto;padding:0 clamp(16px,3vw,48px) 14vh}
+p{margin:0}
+button{font:inherit;color:inherit}
+b{font-weight:800}
+.a-{color:var(--teal);font-weight:800}.the-{color:var(--pink);font-weight:800}.no-{color:var(--orange);font-weight:800}
+
+/* hero */
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;gap:.5em;position:relative}
+.hero .kick{align-self:flex-start;background:var(--violet);color:#fff;font-weight:800;letter-spacing:.16em;font-size:.78em;padding:.35em 1em;border-radius:999px}
+.hero h1{font:800 clamp(4rem,11.5vw,10.5rem)/.88 var(--head);letter-spacing:-.04em;margin:0}
+.hero h1 .w1{color:var(--teal)}.hero h1 .w2{color:var(--pink)}.hero h1 .w3{color:var(--orange)}
+.dots{display:flex;gap:14px;margin-top:.4em}
+.dots i{width:22px;height:22px;border-radius:50%;display:block}
+
+/* rounds */
+.sec{padding-top:6vh}
+.round{--c:var(--violet);--soft:var(--violetsoft);background:var(--card);border-radius:22px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--c);padding:1em clamp(16px,2vw,32px) 1.3em}
+.round.t{--c:var(--teal);--soft:var(--tealsoft)}
+.round.p{--c:var(--pink);--soft:var(--pinksoft)}
+.round.o{--c:var(--orange);--soft:var(--orangesoft)}
+.label{display:inline-flex;gap:.5em;align-items:center;background:var(--c);color:#fff;font-weight:800;letter-spacing:.14em;font-size:.66em;padding:.28em .85em;border-radius:999px;margin-bottom:.4em;text-transform:uppercase}
+h2{font:800 clamp(2.1rem,4vw,3.4rem)/1.02 var(--head);letter-spacing:-.02em;margin:0 0 .3em}
+h2 span{color:var(--c)}
+.task{display:flex;gap:.7em;align-items:flex-start;margin-bottom:.8em;max-width:62em}
+.task .t{font-weight:800;font-size:.64em;letter-spacing:.14em;background:var(--ink);color:#fff;border-radius:6px;padding:.28em .6em;flex:none;margin-top:.35em}
+
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--min,280px)),1fr))}
+.card{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:.6em .9em;display:flex;flex-direction:column;gap:.45em}
+.n{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:.7em;margin-right:.45em;vertical-align:.15em}
+.gap{display:inline-block;min-width:3.6em;border-bottom:3px solid var(--c);text-align:center;font-weight:800;color:var(--c);padding:0 .2em}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opt{background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:.12em .9em;cursor:pointer;font-weight:800;font-size:.95em}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.k-a{border-color:var(--teal);color:var(--teal);background:var(--tealsoft)}
+.opt.k-the{border-color:var(--pink);color:var(--pink);background:var(--pinksoft)}
+.opt.k-no{border-color:var(--orange);color:var(--orange);background:var(--orangesoft)}
+.opt.right{background:var(--oksoft)!important;border-color:var(--ok)!important;color:var(--ok)!important}
+.opt.wrong{background:var(--badsoft)!important;border-color:var(--bad)!important;color:var(--bad)!important;text-decoration:line-through}
+.opt:disabled{cursor:default}
+.why{font-size:.84em;color:var(--ok);font-weight:700}
+
+.rv{align-self:flex-start;background:transparent;border:2px solid var(--ink);border-radius:999px;padding:.08em .9em;cursor:pointer;font-weight:800;font-size:.8em}
+.rv:hover{background:var(--soft)}
+.ans{border-left:4px solid var(--ok);padding:.05em .7em;color:var(--ok);font-weight:700;font-size:.92em}
+.bad{display:flex;gap:.45em;align-items:flex-start}
+.bad svg{flex:none;margin-top:.25em;color:var(--bad)}
+
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:var(--soft);border-radius:10px;padding:.2em .7em;font-size:.88em}
+.chip b{color:var(--c)}
+
+.think{display:flex;gap:.7em;align-items:flex-start;margin-top:.9em;background:var(--violetsoft);border-radius:14px;padding:.5em .9em;max-width:60em}
+.think svg{flex:none;margin-top:.1em;color:var(--violet)}
+.think p{font-weight:700}
+
+/* wheel */
+.wheelwrap{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:clamp(16px,3vw,40px);align-items:center}
+@media (max-width:900px){.wheelwrap{grid-template-columns:1fr}}
+.wheel{position:relative;width:100%;max-width:420px;aspect-ratio:1}
+.wheel svg{width:100%;height:100%;display:block}
+.wheel .rot{transform-origin:220px 220px;transition:transform 4.2s cubic-bezier(.12,.75,.12,1)}
+.wheel text{font:800 17px var(--body);fill:#fff}
+.spin{margin-top:12px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:.5em 1.6em;font-weight:800;cursor:pointer;box-shadow:4px 4px 0 var(--c)}
+.spin:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--c)}
+.spin:disabled{opacity:.6;cursor:default}
+.result{background:var(--soft);border-radius:18px;padding:1em 1.2em;min-height:8em;display:flex;flex-direction:column;gap:.4em;justify-content:center}
+.result .w{font:800 clamp(2rem,3.6vw,3rem)/1 var(--head);color:var(--c)}
+.result .q{font-size:1.1em;font-weight:700}
+.result .hint{color:var(--mut);font-size:.9em}
+
+/* colour rules */
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:900px){.cols3{grid-template-columns:1fr}}
+.cr{border-radius:16px;padding:.7em 1em;border:3px solid var(--k)}
+.cr h3{margin:0 0 .3em;font:800 2em/1 var(--head);color:var(--k)}
+.cr ul{margin:0;padding-left:1.1em}
+.cr li{margin:.25em 0}
+.cr i{font-style:normal;font-weight:800;color:var(--k)}
+
+/* story builder */
+.story{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:clamp(16px,2.5vw,34px);align-items:start}
+@media (max-width:1000px){.story{grid-template-columns:1fr}}
+.frame{display:grid;gap:7px;counter-reset:s}
+.frame p{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:.3em .8em;font-weight:600}
+.frame p::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--ink);color:#fff;font-size:.66em;font-weight:800;margin-right:.55em;vertical-align:.15em}
+.helpers{margin-top:10px}
+.helpers small{display:block;font-weight:800;font-size:.66em;letter-spacing:.14em;color:var(--mut);margin-bottom:.3em}
+
+/* catch me */
+.tale{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:.8em 1.1em;font-size:1.05em;line-height:1.7}
+.tale .who{display:block;font-weight:800;font-size:.66em;letter-spacing:.14em;color:var(--mut);margin-bottom:.2em}
+.tale mark{background:transparent;color:inherit}
+.tale.fixed mark{background:var(--oksoft);color:var(--ok);font-weight:800;border-radius:4px;padding:0 .15em}
+.tale .fix{display:none}.tale.fixed .orig{display:none}.tale.fixed .fix{display:inline}
+
+/* scoreboard */
+.score{position:fixed;right:clamp(10px,2vw,24px);bottom:clamp(10px,2vw,24px);z-index:10;background:var(--ink);color:#fff;border-radius:18px;padding:.45em .7em;display:flex;align-items:center;gap:.6em;box-shadow:0 10px 24px -10px rgba(42,33,64,.6);font-size:.85em}
+.score .pl{display:flex;flex-direction:column;align-items:center;line-height:1.05}
+.score .pl small{font-weight:800;font-size:.6em;letter-spacing:.14em;opacity:.8}
+.score .pl b{font:800 1.9em/1 var(--head)}
+.score .pl.k b{color:#8FE3DC}.score .pl.t b{color:#FFB3CC}
+.score .vs{opacity:.6;font-weight:800}
+.score button{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:8px;width:1.7em;height:1.7em;cursor:pointer;font-weight:800}
+.score button:hover{background:rgba(255,255,255,.28)}
+.score .reset{width:auto;padding:0 .5em;font-size:.7em;opacity:.7}
+.pop{animation:pop .35s ease}
+@keyframes pop{50%{transform:scale(1.35)}}
+
+.end{padding-top:12vh;display:flex;flex-direction:column;gap:.3em}
+.end p{font:800 clamp(3rem,8vw,7rem)/.9 var(--head);letter-spacing:-.03em}
+.end p span{color:var(--pink)}
+.end .final{font:800 1.4em var(--head);color:var(--violet)}
+
+button:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="score" aria-label="Scoreboard">
+  <div class="pl k"><small>KSYUSHA</small><b id="sk">0</b></div>
+  <button type="button" data-add="k" aria-label="Add a point for Ksyusha">+</button>
+  <span class="vs">:</span>
+  <button type="button" data-add="t" aria-label="Add a point for Tanya">+</button>
+  <div class="pl t"><small>TANYA</small><b id="st">0</b></div>
+  <button type="button" class="reset" id="reset">reset</button>
+</div>
+
+<main>
+
+<header class="hero">
+  <span class="kick">GAME NIGHT</span>
+  <h1><span class="w1">Once</span> upon<br>a <span class="w2">time</span><span class="w3">.</span></h1>
+  <div class="dots" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--pink)"></i><i style="background:var(--orange)"></i><i style="background:var(--violet)"></i></div>
+</header>
+
+<!-- 1 WARM-UP: TIME WORDS -->
+<section class="sec" id="w1">
+  <div class="round">
+    <span class="label">Warm-up · round 1</span>
+    <h2>Spin <span>the wheel</span></h2>
+    <div class="wheelwrap">
+      <div>
+        <div class="wheel" id="wheelTime"></div>
+        <button class="spin" type="button" id="spinTime">Spin!</button>
+      </div>
+      <div>
+        <div class="result" id="resTime"><p class="hint">Spin the wheel. Then answer about yourself, and use the word in your answer.</p></div>
+        <div class="chips" style="margin-top:14px">
+          <span class="chip"><b>anytime</b> = whenever you want</span>
+          <span class="chip"><b>sometime</b> = one day, not sure when</span>
+          <span class="chip"><b>sometimes</b> = not always</span>
+          <span class="chip"><b>some time</b> = a period of time</span>
+          <span class="chip"><b>someday</b> = one day, a dream</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="w2">
+  <div class="round">
+    <span class="label">Warm-up · round 2</span>
+    <h2>Which <span>one?</span></h2>
+    <div class="task"><span class="t">TASK</span><p>Choose the right word. First try right: a point for you. Wrong: a point for Tanya!</p></div>
+    <div class="grid" style="--min:330px" id="q-time"></div>
+  </div>
+</section>
+
+<!-- 2 ARTICLES: HER MISTAKES -->
+<section class="sec" id="a1">
+  <div class="round p">
+    <span class="label">Articles · round 1</span>
+    <h2>Catch <span>the mistake</span></h2>
+    <div class="task"><span class="t">TASK</span><p>These sentences are from your homework. One small word is wrong or missing in each. Find it and say the correct sentence.</p></div>
+    <div class="grid" style="--min:340px" id="t-mist"></div>
+  </div>
+</section>
+
+<section class="sec" id="a2">
+  <div class="round p">
+    <span class="label">Articles · the rules</span>
+    <h2>Three <span>colours</span></h2>
+    <div class="cols3">
+      <div class="cr" style="--k:var(--teal);background:var(--tealsoft)"><h3>a / an</h3><ul>
+        <li>first time: I watched <i>a</i> movie about <i>a</i> boy.</li>
+        <li>one of many: Is there <i>an</i> ATM here?</li>
+        <li>what someone is: She's <i>a</i> doctor. I'm <i>an</i> adult.</li>
+        <li><i>an</i> + vowel sound: <i>an</i> hour, <i>an</i> idea</li>
+      </ul></div>
+      <div class="cr" style="--k:var(--pink);background:var(--pinksoft)"><h3>the</h3><ul>
+        <li>second time: <i>The</i> boy was angry.</li>
+        <li>we both know which: <i>the</i> end of <i>the</i> movie</li>
+        <li>only one: <i>the</i> best, <i>the</i> sun, <i>the</i> Thames</li>
+      </ul></div>
+      <div class="cr" style="--k:var(--orange);background:var(--orangesoft)"><h3>— (nothing)</h3><ul>
+        <li>in general: I love <i>cats</i>. <i>Coffee</i> wakes me up.</li>
+        <li>names: <i>Belgrade</i>, <i>Serbia</i>, <i>London</i></li>
+        <li>set phrases: at home, by bus, have dinner</li>
+      </ul></div>
+    </div>
+    <div class="think"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 19h5M10.5 22h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><p>Go back to your homework sentences. What colour was each mistake?</p></div>
+  </div>
+</section>
+
+<section class="sec" id="a3">
+  <div class="round t">
+    <span class="label">Articles · round 2 · easy</span>
+    <h2>Fill <span>the gap</span></h2>
+    <div class="task"><span class="t">TASK</span><p>a, an, the or nothing (—)? Points for the first try!</p></div>
+    <div class="grid" style="--min:330px" id="q-a1"></div>
+  </div>
+</section>
+
+<section class="sec" id="a4">
+  <div class="round o">
+    <span class="label">Articles · round 3 · harder</span>
+    <h2>Level <span>up</span></h2>
+    <div class="task"><span class="t">TASK</span><p>Same game, a bit harder. Think: in general? A name? Only one?</p></div>
+    <div class="grid" style="--min:330px" id="q-a2"></div>
+  </div>
+</section>
+
+<!-- 3 STORY -->
+<section class="sec" id="s1">
+  <div class="round">
+    <span class="label">Story time</span>
+    <h2>Tell <span>the story</span></h2>
+    <div class="story">
+      <div>
+        <div class="wheel" id="wheelMovie"></div>
+        <button class="spin" type="button" id="spinMovie">Spin for a movie</button>
+        <div class="result" id="resMovie" style="margin-top:12px;min-height:4.5em"><p class="hint">Which movie will you tell?</p></div>
+      </div>
+      <div>
+        <div class="task"><span class="t">SPEAK</span><p>Tell the story in 6–8 sentences. Use these to build it:</p></div>
+        <div class="frame">
+          <p>It's a movie about <span class="a-">a</span>… (<span class="a-">a</span> boy / <span class="a-">a</span> family / <span class="a-">a</span> lion)</p>
+          <p><span class="the-">The</span> main character is <span class="a-">a</span>… He / she lives in…</p>
+          <p>At <span class="the-">the</span> beginning, <span class="the-">the</span>…</p>
+          <p>One day, … / Then, …</p>
+          <p><span class="the-">The</span> problem is that…</p>
+          <p>In <span class="the-">the</span> end, …</p>
+          <p>What I liked most was <span class="the-">the</span>…</p>
+          <p>I'd recommend it if you like…</p>
+        </div>
+        <div class="helpers chips"><small style="width:100%">STORY HELPERS</small><span class="chip">after that</span><span class="chip">suddenly</span><span class="chip">luckily</span><span class="chip">unfortunately</span><span class="chip">at the same time</span><span class="chip">finally</span></div>
+      </div>
+    </div>
+    <div class="think"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 19h5M10.5 22h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><p>Now tell the same story again in only THREE sentences: the start, the problem, the end.</p></div>
+  </div>
+</section>
+
+<!-- 4 FINAL: CATCH ME -->
+<section class="sec" id="f1">
+  <div class="round p">
+    <span class="label">Final round</span>
+    <h2>Catch <span>Tanya!</span></h2>
+    <div class="task"><span class="t">TASK</span><p>Tanya tells three little stories, but she makes mistakes with a, the and nothing. Catch them all! Every mistake you catch is a point.</p></div>
+    <div class="grid" style="--min:380px">
+      <div>
+        <div class="tale" id="tale1"><span class="who">STORY 1 · 5 MISTAKES</span>
+          Yesterday I watched <mark><span class="orig">the movie</span><span class="fix">a movie</span></mark> about <mark><span class="orig">small dog</span><span class="fix">a small dog</span></mark>. <mark><span class="orig">A dog</span><span class="fix">The dog</span></mark> lived in <mark><span class="orig">the New York</span><span class="fix">New York</span></mark> with <mark><span class="orig">a old man</span><span class="fix">an old man</span></mark>.
+        </div>
+        <button class="rv" type="button" data-fix="tale1" style="margin-top:8px">Show the answer</button>
+      </div>
+      <div>
+        <div class="tale" id="tale2"><span class="who">STORY 2 · 4 MISTAKES</span>
+          My sister is <mark><span class="orig">architect</span><span class="fix">an architect</span></mark>. She works in <mark><span class="orig">the office</span><span class="fix">an office</span></mark> in the center of <mark><span class="orig">the Belgrade</span><span class="fix">Belgrade</span></mark>. The office is on <mark><span class="orig">a tenth floor</span><span class="fix">the tenth floor</span></mark>.
+        </div>
+        <button class="rv" type="button" data-fix="tale2" style="margin-top:8px">Show the answer</button>
+      </div>
+      <div>
+        <div class="tale" id="tale3"><span class="who">STORY 3 · 5 MISTAKES</span>
+          I love <mark><span class="orig">the coffee</span><span class="fix">coffee</span></mark>. Every morning I have a cup of <mark><span class="orig">the coffee</span><span class="fix">coffee</span></mark> and <mark><span class="orig">the croissant</span><span class="fix">a croissant</span></mark>. <mark><span class="orig">Croissant</span><span class="fix">The croissant</span></mark> is my favorite part of <mark><span class="orig">a day</span><span class="fix">the day</span></mark>.
+        </div>
+        <button class="rv" type="button" data-fix="tale3" style="margin-top:8px">Show the answer</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <p>The <span>end.</span></p>
+  <p class="final" id="final"></p>
+</section>
+
+</main>
+<script>
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var XS='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+var ls={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+
+/* scoreboard */
+var S={k:parseInt(ls.get('ouat-k')||'0',10)||0,t:parseInt(ls.get('ouat-t')||'0',10)||0};
+function drawScore(who){
+  document.getElementById('sk').textContent=S.k;document.getElementById('st').textContent=S.t;
+  ls.set('ouat-k',S.k);ls.set('ouat-t',S.t);
+  if(who){var el=document.getElementById(who==='k'?'sk':'st');el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
+  document.getElementById('final').textContent=S.k===S.t?'Final score: '+S.k+' : '+S.t+'. A draw!':(S.k>S.t?'Final score: '+S.k+' : '+S.t+'. Ksyusha wins!':'Final score: '+S.k+' : '+S.t+'. Tanya wins this time!');
+}
+function point(who){S[who]++;drawScore(who);}
+document.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){point(b.dataset.add);});});
+document.getElementById('reset').addEventListener('click',function(){S.k=0;S.t=0;drawScore();});
+drawScore();
+
+/* wheel */
+var COLS=['#13938C','#D9417A','#DD8410','#5B45C9'];
+function makeWheel(boxId,btnId,items,onResult){
+  var n=items.length,seg=360/n,R=200,C=220,rot=0,busy=false,used={};
+  function pt(a,r){var t=a*Math.PI/180;return [C+r*Math.sin(t),C-r*Math.cos(t)];}
+  var s='<svg viewBox="0 0 440 440" aria-hidden="true"><g class="rot">';
+  items.forEach(function(it,i){
+    var a0=i*seg,a1=(i+1)*seg,p0=pt(a0,R),p1=pt(a1,R),mid=a0+seg/2;
+    s+='<path d="M'+C+' '+C+' L'+p0[0]+' '+p0[1]+' A'+R+' '+R+' 0 '+(seg>180?1:0)+' 1 '+p1[0]+' '+p1[1]+' Z" fill="'+COLS[i%COLS.length]+'" stroke="#fff" stroke-width="3"/>';
+    s+='<g transform="translate('+C+' '+C+') rotate('+mid+')"><text transform="translate(0 -'+(R*0.2)+') rotate(-90)" dominant-baseline="middle">'+esc(it.label)+'</text></g>';
+  });
+  s+='</g><circle cx="220" cy="220" r="26" fill="#2A2140"/><circle cx="220" cy="220" r="10" fill="#FFF7EA"/><path d="M220 34 L204 2 L236 2 Z" fill="#2A2140"/></svg>';
+  var box=document.getElementById(boxId);box.innerHTML=s;
+  var g=box.querySelector('.rot'),btn=document.getElementById(btnId);
+  btn.addEventListener('click',function(){
+    if(busy)return;busy=true;btn.disabled=true;
+    var free=[];for(var i=0;i<n;i++)if(!used[i])free.push(i);
+    if(!free.length){used={};for(i=0;i<n;i++)free.push(i);}
+    var k=free[Math.floor(Math.random()*free.length)];used[k]=1;
+    var a=k*seg+seg*(0.25+Math.random()*0.5);
+    var cur=((rot%360)+360)%360;
+    rot+=360*5+((360-a)-cur+720)%360;
+    g.style.transform='rotate('+rot+'deg)';
+    setTimeout(function(){busy=false;btn.disabled=false;onResult(items[k]);},4300);
+  });
+}
+makeWheel('wheelTime','spinTime',[
+  {label:'sometimes',q:"What do you sometimes do on weekends?"},
+  {label:'someday',q:"What would you love to do someday?"},
+  {label:'anytime',q:"Who can call you anytime, even at night?"},
+  {label:'some time',q:"What takes some time to learn? Tell me about it."},
+  {label:'sometime',q:"What do you want to do sometime this winter?"},
+  {label:'sometimes',q:"What do you sometimes forget?"},
+  {label:'someday',q:"Where do you want to live someday?"},
+  {label:'anytime',q:"What food could you eat anytime?"},
+  {label:'some time',q:"When did you last need some time alone?"},
+  {label:'sometime',q:"Which movie do you want to watch sometime soon?"}
+],function(it){
+  document.getElementById('resTime').innerHTML='<p class="w">'+esc(it.label)+'</p><p class="q">'+esc(it.q)+'</p><p class="hint">Use <b>'+esc(it.label)+'</b> in your answer.</p>';
+});
+makeWheel('wheelMovie','spinMovie',[
+  {label:'Home Alone'},{label:'Titanic'},{label:'The Lion King'},{label:'Harry Potter'},
+  {label:'Love Actually'},{label:'Frozen'},{label:'Shrek'},{label:'Toy Story'}
+],function(it){
+  document.getElementById('resMovie').innerHTML='<p class="w" style="font-size:2rem">'+esc(it.label)+'</p><p class="hint">Don’t know it well? Spin again!</p>';
+});
+
+/* quiz: first option right; first try scores */
+function quiz(id,items,opts){
+  opts=opts||{};
+  var box=document.getElementById(id);
+  items.forEach(function(it,i){
+    var c=document.createElement('div');c.className='card';
+    c.innerHTML='<p><span class="n">'+(i+1)+'</span>'+esc(it.q).replace('___','<span class="gap">?</span>')+'</p><div class="opts"></div><p class="why" hidden></p>';
+    var o=c.querySelector('.opts'),g=c.querySelector('.gap'),w=c.querySelector('.why'),tried=false;
+    (opts.keep?it.o:shuffle(it.o)).forEach(function(t){
+      var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=t;
+      if(opts.color){b.classList.add(t==='—'?'k-no':(t==='the'?'k-the':'k-a'));}
+      b.addEventListener('click',function(){
+        var right=t.toLowerCase()===it.a.toLowerCase();
+        if(!tried){tried=true;point(right?'k':'t');}
+        if(right){b.classList.add('right');o.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});if(g)g.textContent=t;if(it.why){w.textContent=it.why;w.hidden=false;}}
+        else{b.classList.add('wrong');b.disabled=true;}
+      });
+      o.append(b);
+    });
+    box.append(c);
+  });
+}
+var TW=["anytime","sometime","sometimes","some time","someday"];
+function TQ(q,a,why){return {q:q,o:TW,a:a,why:why};}
+quiz('q-time',[
+  TQ("I ___ watch movies in English, but not every day.","sometimes","Not always."),
+  TQ("“Thanks for your help!” “___! Really.”","anytime","Whenever you need."),
+  TQ("Let's go to the mountains ___ in January.","sometime","One day, not sure when."),
+  TQ("It takes ___ to get used to a new city.","some time","A period of time: two words."),
+  TQ("___ I'll visit London and Cambridge.","someday","A dream about the future."),
+  TQ("Can you give me ___ to think about it?","some time","A period of time: two words.")
+],{keep:true});
+
+/* her mistakes */
+var MIST=[
+  ["Without spoiling anything, it's the film about the boy.","It's a film about a boy. (first time: a)"],
+  ["What struck me was the end of film.","What struck me was the end of the film. (we know which one: the)"],
+  ["I liked it, even though I'm adult.","I'm an adult. (what someone is: a / an)"],
+  ["The reason for boy's behavior wasn't clear.","The reason for the boy's behavior wasn't clear. (we know which boy: the)"],
+  ["Everybody are waiting for you.","Everybody is waiting for you. (not an article, but a classic!)"]
+];
+var uid=0;
+document.getElementById('t-mist').innerHTML=MIST.map(function(x,i){var id='m'+(uid++);return '<div class="card"><p class="bad">'+XS+'<span><span class="n">'+(i+1)+'</span>'+esc(x[0])+'</span></p><button class="rv" type="button" data-rv="'+id+'">Check</button><p class="ans" id="'+id+'" hidden>'+esc(x[1])+'</p></div>';}).join('');
+
+var A3=["a","an","the","—"];
+function AQ(q,a,why){return {q:q,o:A3,a:a,why:why};}
+quiz('q-a1',[
+  AQ("I watched ___ great movie yesterday.","a","First time we mention it."),
+  AQ("___ movie was about a dog and a little girl.","the","Second time: we know which movie."),
+  AQ("My friend is ___ doctor.","a","What someone is."),
+  AQ("Can you open ___ door, please?","the","We both know which door."),
+  AQ("I'm ___ adult, but I still love cartoons.","an","What someone is + a vowel sound."),
+  AQ("I have ___ cat called Persik.","a","First time, one cat.")
+],{keep:true,color:true});
+quiz('q-a2',[
+  AQ("I love ___ cats. They're so independent.","—","Cats in general."),
+  AQ("___ Belgrade is a beautiful city in winter.","—","City names: nothing."),
+  AQ("She's ___ best friend I've ever had.","the","The best: only one."),
+  AQ("We usually have ___ dinner at seven.","—","Set phrase: have dinner."),
+  AQ("What struck me was ___ end of the movie.","the","We know which end: the end."),
+  AQ("I'd love to see ___ Thames at night.","the","Rivers: the.")
+],{keep:true,color:true});
+
+/* reveals */
+document.querySelectorAll('[data-rv]').forEach(function(b){var label=b.textContent;b.addEventListener('click',function(){var t=document.getElementById(b.dataset.rv);t.hidden=!t.hidden;b.textContent=t.hidden?label:'Hide';});});
+document.querySelectorAll('[data-fix]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.fix);t.classList.toggle('fixed');b.textContent=t.classList.contains('fixed')?'Show the story':'Show the answer';});});
+</script>
+</body>
+</html>
