@@ -350,7 +350,7 @@ svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
   <span class="tag">Role-play · you are the manager</span>
   <h2>Play the <em>scene</em></h2>
   <div class="grid g2">
-    <div class="c"><b>Scene 1 · The queue</b>A customer has been waiting at the till for 20 minutes. “I’ve been standing here forever! This is ridiculous!”</div>
+    <div class="c"><b>Scene 1 · The line</b>A customer has been waiting at the till for 20 minutes. “I’ve been standing here forever! This is ridiculous!”</div>
     <div class="c"><b>Scene 2 · Six days in a row</b>An assistant has worked six days in a row because of the December schedule. “I’ve had enough. I haven’t seen my family all week!”</div>
   </div>
   <p class="tag">Phrases you can use</p>
@@ -479,7 +479,7 @@ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{let g=b.dataset.
 
 /* ---------- MATCHING ---------- */
 const ML=[["I’ve noticed you’ve been coming in late","this week. Is everything OK?"],["I’ve checked the system, and","the 25 report was late three times on Saturday."],
-          ["I know you’ve been working a lot of closings,","so next week you’ll have two mornings."],["We’ve had a lot of complaints about the queue,","so let’s open the second till at 5."],
+          ["I know you’ve been working a lot of closings,","so next week you’ll have two mornings."],["We’ve had a lot of complaints about the line,","so let’s open the second till at 5."],
           ["I’m so sorry you’ve been waiting.","Let me help you right now."]];
 const ORD=[2,4,0,3,1];let mSel=null;const mDone=[];
 ML.forEach(([l],i)=>{const b=document.createElement('button');b.type='button';b.className='mi';b.textContent=l;b.dataset.i=i;b.onclick=()=>{if(b.classList.contains('done'))return;document.querySelectorAll('#mL .mi').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');mSel=i};$('#mL').appendChild(b)});
