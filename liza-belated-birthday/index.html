@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Belated Birthday</title>
+<meta property="og:title" content="Happy Belated Birthday">
+<meta property="og:description" content="Speaking practice: birthdays, traditions, party planning and plans for the year ahead.">
+<meta property="og:image" content="https://tanyapzk.github.io/vocabulary-app/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Manrope:wght@400;600;800&display=swap">
+<style>
+/* Concept: "The Birthday Album" — the lesson is a record, every task is a track. Night-sky navy + candle gold, warm paper cards. */
+:root{
+  --night:#1C2140;
+  --night2:#2A3160;
+  --gold:#F2B84B;
+  --gold-soft:#FBE7B8;
+  --paper:#FBF6EC;
+  --card:#FFFFFF;
+  --wine:#8C2F4B;
+  --teal:#23857C;
+  --ink:#1C2140;
+  --muted:#5F6384;
+  --line:#E7DDC8;
+  --display:"Fraunces",Georgia,serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55;padding:36px 18px 80px;
+  background-image:radial-gradient(circle at 20% 30%,rgba(242,184,75,.22) 1.2px,transparent 1.6px),radial-gradient(circle at 70% 80%,rgba(255,255,255,.18) 1px,transparent 1.4px);
+  background-size:90px 90px,60px 60px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1,h2{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance;line-height:1.08}
+h3{margin:0;font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+p{margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* hero */
+.hero{color:#fff;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;padding:20px 6px}
+.hero .kicker{color:var(--gold);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem}
+.hero h1{font-size:clamp(3rem,7vw,5.2rem);margin:10px 0 18px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{font-size:1.15rem;color:#D9DBEE;max-width:40ch}
+.tracklist{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;font-size:1rem;color:#D9DBEE}
+.tracklist li{display:flex;gap:10px;border-bottom:1px dashed rgba(255,255,255,.18);padding:4px 0}
+.tracklist b{color:var(--gold);font-variant-numeric:tabular-nums}
+.record{width:100%;max-width:380px;justify-self:center}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.record{max-width:240px}.tracklist{grid-template-columns:1fr}}
+
+/* track cards */
+.track{background:var(--paper);border-radius:28px;padding:40px 36px 34px;position:relative;display:flex;flex-direction:column;gap:20px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+@media (max-width:600px){.track{padding:36px 18px 24px}}
+.label{position:absolute;top:-18px;left:28px;display:flex;align-items:center;gap:10px;background:var(--gold);color:var(--night);border-radius:999px;padding:6px 18px 6px 8px;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.label svg{width:22px;height:22px}
+.track h2{font-size:clamp(1.9rem,4.4vw,2.7rem);color:var(--night)}
+.track h2 em{color:var(--wine)}
+.lead{color:var(--muted);max-width:68ch}
+.task{background:var(--gold-soft);border-radius:18px;padding:16px 22px}
+.task strong{color:var(--wine)}
+ul.qs{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:9px 15px;display:flex;flex-direction:column;gap:2px;font-weight:600}
+.chip .eg{font-weight:400;font-style:italic;color:var(--teal);font-size:.92rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.col{background:var(--card);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;border:2px solid var(--line)}
+.col h3{color:var(--wine)}
+.col .chip{background:var(--paper);border-color:transparent}
+
+/* traditions */
+.trad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:820px){.trad{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.trad{grid-template-columns:1fr}}
+.tcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.tcard .where{font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--wine)}
+.tcard .claim{font-size:1rem;line-height:1.4;flex:1}
+.tbtns{display:flex;gap:8px}
+.tbtns button{flex:1;border:2px solid var(--night);background:var(--paper);color:var(--night);border-radius:999px;padding:6px 8px;font-weight:700;font-size:.9rem}
+.tcard .verdict{display:none;font-size:.9rem;color:var(--muted)}
+.tcard.done .tbtns{display:none}
+.tcard.done .verdict{display:block}
+.tcard.right{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 8%,white)}
+.tcard.wrong{border-color:var(--wine);background:color-mix(in srgb,var(--wine) 7%,white)}
+.verdict b{color:var(--night)}
+
+/* scoreboard */
+.score{display:flex;align-items:center;gap:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.score span{background:var(--night);color:var(--gold);border-radius:12px;padding:4px 12px;font-size:1.05rem}
+
+/* matching */
+.match{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px 120px}
+@media (max-width:700px){.match{gap:10px 40px}}
+.match svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mcol{display:flex;flex-direction:column;gap:10px}
+.mitem{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;color:var(--ink);font-size:1rem;line-height:1.35;min-height:52px}
+.mitem.term{font-family:var(--display);font-weight:600;font-size:1.15rem}
+.mitem.sel{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.mitem.ok{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 8%,white)}
+.mitem.bad{border-color:var(--wine);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* would you rather */
+.versus{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch}
+@media (max-width:600px){.versus{grid-template-columns:1fr}.versus .or{text-align:center}}
+.side{background:var(--card);color:var(--night);border:3px solid var(--night);border-radius:24px;padding:28px 20px;font-family:var(--display);font-weight:600;font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.2;text-wrap:balance}
+.side[aria-pressed="true"]{background:var(--night);color:var(--gold)}
+.or{align-self:center;font-family:var(--display);font-style:italic;font-size:1.6rem;color:var(--wine)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.count{color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.btn{background:var(--night);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:800;display:inline-flex;align-items:center;gap:8px}
+.btn svg{width:18px;height:18px}
+.btn.light{background:var(--card);color:var(--night);border:2px solid var(--night)}
+
+/* brief */
+.brief{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+@media (max-width:760px){.brief{grid-template-columns:1fr}}
+.ticket{background:var(--night);color:#fff;border-radius:22px;padding:24px 26px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.ticket::after{content:"";position:absolute;right:-28px;top:50%;width:56px;height:56px;border-radius:50%;background:var(--paper);transform:translateY(-50%)}
+.ticket h3{color:var(--gold)}
+.ticket .what{font-family:var(--display);font-size:1.6rem;line-height:1.2}
+.ticket dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:1rem}
+.ticket dt{color:var(--gold);font-weight:700}
+.ticket dd{margin:0;color:#E3E5F4}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.plan div{background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:10px 14px;font-weight:700}
+.plan div span{display:block;font-weight:400;font-size:.9rem;color:var(--muted)}
+
+/* grammar */
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:700px){.rule{grid-template-columns:1fr}}
+.rule .col p.form{font-family:var(--display);font-size:1.3rem;color:var(--night)}
+.rule .col .eg{font-style:italic;color:var(--teal)}
+.gaps{display:flex;flex-direction:column;gap:10px}
+.gap{background:var(--card);border-radius:14px;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:2px solid var(--line)}
+.gap .s{flex:1 1 320px}
+.gap .blank{display:inline-block;min-width:150px;border-bottom:2px solid var(--night);text-align:center;font-weight:700;color:var(--teal)}
+.gap button{border:2px solid var(--night);background:var(--paper);border-radius:999px;padding:4px 12px;font-weight:600;font-size:.95rem}
+.gap button.no{border-color:var(--wine);color:var(--wine);text-decoration:line-through}
+.gap.solved{border-color:var(--teal)}
+
+/* album */
+.album{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:start}
+@media (max-width:760px){.album{grid-template-columns:1fr}}
+.prompts{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.prompts label:first-child{grid-column:1/-1}
+.prompts label{display:flex;flex-direction:column;gap:4px;font-size:.92rem;color:var(--muted);font-weight:600}
+.prompts input{font:inherit;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card);color:var(--ink)}
+.cover{background:var(--night);color:#fff;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;min-height:100%}
+.cover .title{font-family:var(--display);font-style:italic;font-size:1.7rem;color:var(--gold);line-height:1.1}
+.cover ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px;color:#E3E5F4}
+.cover ol li::marker{color:var(--gold);font-weight:800}
+.cover li.empty{color:rgba(255,255,255,.35)}
+
+/* card */
+.wish{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:24px 28px;font-family:var(--display);font-size:1.35rem;line-height:1.45;color:var(--night);max-width:720px}
+.wish em{color:var(--wine)}
+footer{text-align:center;color:#9EA2C6;font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <p class="kicker">A little late, but still on the record</p>
+      <h1>Happy <em>Belated</em> Birthday!</h1>
+      <p>Your birthday was a while ago, but the celebration isn't over. Today's lesson is an album: six tracks, one for each part.</p>
+      <ul class="tracklist">
+        <li><b>01</b> How was the big day?</li>
+        <li><b>02</b> True or made up?</li>
+        <li><b>03</b> Birthday talk</li>
+        <li><b>04</b> Would you rather: Hogwarts edition</li>
+        <li><b>05</b> The party planner</li>
+        <li><b>06</b> Next year's album</li>
+      </ul>
+    </div>
+    <svg class="record" viewBox="0 0 300 300" aria-hidden="true">
+      <circle cx="150" cy="170" r="120" fill="#11152C"/>
+      <circle cx="150" cy="170" r="104" fill="none" stroke="#2A3160" stroke-width="2"/>
+      <circle cx="150" cy="170" r="88" fill="none" stroke="#2A3160" stroke-width="2"/>
+      <circle cx="150" cy="170" r="72" fill="none" stroke="#2A3160" stroke-width="2"/>
+      <circle cx="150" cy="170" r="46" fill="#F2B84B"/>
+      <circle cx="150" cy="170" r="34" fill="none" stroke="#8C2F4B" stroke-width="3" stroke-dasharray="4 6"/>
+      <circle cx="150" cy="170" r="6" fill="#11152C"/>
+      <!-- candle -->
+      <rect x="143" y="40" width="14" height="76" rx="4" fill="#FBF6EC"/>
+      <path d="M143 56 L157 48 M143 74 L157 66 M143 92 L157 84 M143 110 L157 102" stroke="#8C2F4B" stroke-width="4"/>
+      <path d="M150 8 C160 22 162 30 150 36 C138 30 140 22 150 8 Z" fill="#F2B84B"/>
+      <path d="M150 18 C155 25 155 29 150 32 C145 29 145 25 150 18 Z" fill="#FBF6EC"/>
+      <g fill="#F2B84B"><circle cx="40" cy="60" r="3"/><circle cx="262" cy="80" r="2.5"/><circle cx="268" cy="250" r="3"/><circle cx="30" cy="230" r="2"/></g>
+    </svg>
+  </header>
+
+  <!-- TRACK 1 -->
+  <section class="track">
+    <span class="label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1C2140"/><circle cx="12" cy="12" r="3" fill="#F2B84B"/></svg>Track 01</span>
+    <h2>How was the <em>big day</em>?</h2>
+    <p class="lead">Phrases for talking about a celebration after it happened. Pick at least three and use them in your answers.</p>
+    <div class="cols">
+      <div class="col">
+        <h3>What you did</h3>
+        <p class="chip">We kept it low-key.<span class="eg">Just pizza, a film and my two closest friends.</span></p>
+        <p class="chip">We went all out.<span class="eg">Balloons, a DJ, a cake the size of a table.</span></p>
+        <p class="chip">I didn't make a big deal of it.<span class="eg">I had classes, so I celebrated at the weekend.</span></p>
+        <p class="chip">It turned into…<span class="eg">A quick coffee turned into a whole evening out.</span></p>
+      </div>
+      <div class="col">
+        <h3>How it felt</h3>
+        <p class="chip">It was an absolute blast.<span class="eg">We danced until three in the morning.</span></p>
+        <p class="chip">I'm not big on birthdays.<span class="eg">I always feel a bit awkward when people sing to me.</span></p>
+        <p class="chip">It made my day.<span class="eg">A message from my old school friend really made my day.</span></p>
+        <p class="chip">It went by in a flash.<span class="eg">I blinked and it was midnight.</span></p>
+      </div>
+    </div>
+    <ul class="qs">
+      <li>How did you celebrate this year? Who were you with?</li>
+      <li>What was the best moment? Did anything go wrong?</li>
+      <li>Are you big on birthdays, or would you rather skip them?</li>
+    </ul>
+  </section>
+
+  <!-- TRACK 2 -->
+  <section class="track">
+    <span class="label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1C2140"/><circle cx="12" cy="12" r="3" fill="#F2B84B"/></svg>Track 02</span>
+    <h2>True or <em>made up</em>?</h2>
+    <div class="bar">
+      <p class="lead">Birthday traditions from around the world. Some of them are real, three are invented by me. Guess before you click!</p>
+      <div class="score">YOU <span id="sYou">0</span> : <span id="sMe">0</span> ME</div>
+    </div>
+    <div class="trad" id="trad"></div>
+    <p class="task"><strong>Then talk.</strong> Which tradition would you love to try? Which one would you hate? What's a birthday tradition in your family?</p>
+  </section>
+
+  <!-- TRACK 3 -->
+  <section class="track">
+    <span class="label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1C2140"/><circle cx="12" cy="12" r="3" fill="#F2B84B"/></svg>Track 03</span>
+    <h2>Birthday <em>talk</em></h2>
+    <p class="lead">Connect each expression with its meaning. Click one on the left, then one on the right.</p>
+    <div class="match" id="match">
+      <svg class="lines" id="lines"></svg>
+      <div class="mcol" id="mLeft"></div>
+      <div class="mcol" id="mRight"></div>
+    </div>
+    <ul class="qs">
+      <li>Which birthday was a real <b>milestone</b> for you? Why?</li>
+      <li>When do you <b>feel your age</b>? And when do you feel much younger?</li>
+      <li>Have you ever forgotten someone's birthday? Did you send a <b>belated</b> message?</li>
+    </ul>
+  </section>
+
+  <!-- TRACK 4 -->
+  <section class="track">
+    <span class="label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1C2140"/><circle cx="12" cy="12" r="3" fill="#F2B84B"/></svg>Track 04</span>
+    <h2>Would you rather: <em>Hogwarts edition</em></h2>
+    <p class="lead">Harry spent ten birthdays with the Dursleys before his first real cake arrived. Yours can be better. Choose a side and explain why.</p>
+    <div class="cols">
+      <div class="col"><h3>Choosing</h3><p class="chip">If I had to choose, I'd go for…</p><p class="chip">For me, it's a no-brainer.</p></div>
+      <div class="col"><h3>Explaining</h3><p class="chip">The thing is, …</p><p class="chip">That way, I could…</p></div>
+      <div class="col"><h3>Neither</h3><p class="chip">To be honest, neither. I'd rather…</p><p class="chip">It's a tough one.</p></div>
+    </div>
+    <div class="bar"><h3>Which one?</h3><span class="count" id="wyrCount"></span></div>
+    <div class="versus">
+      <button class="side" id="sideA" aria-pressed="false"></button>
+      <span class="or">or</span>
+      <button class="side" id="sideB" aria-pressed="false"></button>
+    </div>
+    <div class="bar"><span></span><button class="btn light" id="wyrNext">Next question <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </section>
+
+  <!-- TRACK 5 -->
+  <section class="track">
+    <span class="label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1C2140"/><circle cx="12" cy="12" r="3" fill="#F2B84B"/></svg>Track 05</span>
+    <h2>The <em>party planner</em></h2>
+    <p class="lead">You're the event manager, I'm the client. Read my brief, then pitch me a party. I'll be a difficult client, so be ready to defend your ideas!</p>
+    <div class="brief">
+      <div class="ticket">
+        <h3>Client brief <span id="briefNo"></span></h3>
+        <p class="what" id="bWhat"></p>
+        <dl>
+          <dt>Guests</dt><dd id="bGuests"></dd>
+          <dt>Budget</dt><dd id="bBudget"></dd>
+          <dt>The catch</dt><dd id="bCatch"></dd>
+        </dl>
+        <div><button class="btn light" id="briefNext">Another brief <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <h3>Your pitch should cover</h3>
+        <div class="plan">
+          <div>Venue<span>Where?</span></div>
+          <div>Theme<span>What's the idea?</span></div>
+          <div>Food &amp; drinks<span>What will people eat?</span></div>
+          <div>Music<span>Who's on the playlist?</span></div>
+          <div>The wow moment<span>What will people remember?</span></div>
+          <div>Plan B<span>What if it goes wrong?</span></div>
+        </div>
+        <h3>Pitching</h3>
+        <div class="chips">
+          <p class="chip">How about…?</p><p class="chip">What if we…?</p><p class="chip">We could always…</p>
+          <p class="chip">The idea is to…</p><p class="chip">That way, guests will…</p><p class="chip">Trust me, it'll be…</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACK 6 -->
+  <section class="track">
+    <span class="label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1C2140"/><circle cx="12" cy="12" r="3" fill="#F2B84B"/></svg>Track 06</span>
+    <h2>Next year's <em>album</em></h2>
+    <p class="lead">A new year of your life has started. Let's look ahead to your next birthday with two future forms.</p>
+    <div class="rule">
+      <div class="col">
+        <h3>Finished by then</h3>
+        <p class="form">will have + past participle</p>
+        <p class="eg">By my next birthday, I'll have finished my master's.</p>
+        <p class="eg">I'll have learned to cook at least three proper dishes.</p>
+      </div>
+      <div class="col">
+        <h3>In progress at that moment</h3>
+        <p class="form">will be + -ing</p>
+        <p class="eg">This time next year, I'll be working on real events.</p>
+        <p class="eg">I'll probably be celebrating somewhere new.</p>
+      </div>
+    </div>
+    <div class="gaps" id="gaps"></div>
+  </section>
+
+  <section class="track">
+    <span class="label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1C2140"/><circle cx="12" cy="12" r="3" fill="#F2B84B"/></svg>Track 06 · Part 2</span>
+    <h2>Name your <em>tracks</em></h2>
+    <p class="lead">Every great artist turns a year of their life into an album. If the next year of your life were an album, what would the tracks be called? Give each one a title, then tell me the story behind it.</p>
+    <div class="album">
+      <div class="prompts" id="prompts"></div>
+      <div class="cover">
+        <h3 style="color:var(--gold)">Now playing</h3>
+        <p class="title" id="albumTitle">Untitled album</p>
+        <ol id="albumList"></ol>
+      </div>
+    </div>
+    <p class="task"><strong>For each track:</strong> “I'd call it … because by my next birthday I'll have… / this time next year I'll be…”</p>
+  </section>
+
+  <section class="track">
+    <span class="label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1C2140"/><circle cx="12" cy="12" r="3" fill="#F2B84B"/></svg>Bonus track</span>
+    <h2>A card from <em>me</em></h2>
+    <p class="wish">Happy belated birthday! I hope this year is full of creative ideas, great events (the ones you plan and the ones you go to), and exams that go better than expected. <em>Many happy returns!</em></p>
+  </section>
+
+  <footer>Happy Belated Birthday · speaking lesson</footer>
+</div>
+
+<script>
+/* ---------- Track 2: traditions ---------- */
+var trad=[
+  {w:"Brazil",c:"Friends gently pull the birthday person's earlobe, once for every year.",t:true,n:"Real! It's meant to bring luck."},
+  {w:"Germany",c:"Wishing someone a happy birthday before the actual day is bad luck.",t:true,n:"Real! Germans wait until the day itself."},
+  {w:"Iceland",c:"The birthday person has to walk into their own party backwards.",t:false,n:"Made up by me."},
+  {w:"South Korea",c:"People eat seaweed soup on their birthday.",t:true,n:"Real! It's also what mothers eat after giving birth."},
+  {w:"Italy",c:"The birthday person isn't allowed to eat any of their own cake.",t:false,n:"Made up. Italians definitely eat their cake."},
+  {w:"Mexico",c:"Friends push the birthday person's face into the cake after the first bite.",t:true,n:"Real! People shout “Mordida!” (bite!)."},
+  {w:"Denmark",c:"Families put a flag outside the house to show it's someone's birthday.",t:true,n:"Real! The Danish flag goes up in the window or garden."},
+  {w:"Japan",c:"Everyone gives the birthday person white flowers for good luck.",t:false,n:"Made up. White flowers are for funerals there."},
+  {w:"Russia",c:"At work, the birthday person often brings cake for everyone else.",t:true,n:"Real! You know this one."}
+];
+var you=0,me=0,tw=document.getElementById('trad');
+trad.forEach(function(x){
+  var d=document.createElement('div');d.className='tcard';
+  d.innerHTML='<span class="where">'+x.w+'</span><p class="claim">'+x.c+'</p><div class="tbtns"><button data-a="1">True</button><button data-a="0">Made up</button></div><p class="verdict"><b></b> '+x.n+'</p>';
+  d.querySelectorAll('.tbtns button').forEach(function(b){
+    b.onclick=function(){
+      var ok=(b.dataset.a==='1')===x.t;
+      d.classList.add('done',ok?'right':'wrong');
+      d.querySelector('.verdict b').textContent=ok?'A point for you.':'A point for me.';
+      if(ok)you++;else me++;
+      document.getElementById('sYou').textContent=you;document.getElementById('sMe').textContent=me;
+    };
+  });
+  tw.appendChild(d);
+});
+
+/* ---------- Track 3: matching with lines ---------- */
+var pairs=[
+  ["the big day","the special day itself"],
+  ["a milestone birthday","an important one, like 18, 30 or 50"],
+  ["go all out","put a lot of effort and money into something"],
+  ["keep it low-key","celebrate quietly, without any fuss"],
+  ["feel your age","feel older or more tired than usual"],
+  ["act your age","behave in a more grown-up way"],
+  ["belated","coming late, after the actual date"],
+  ["Many happy returns!","an old-fashioned way to say “Happy birthday!”"]
+];
+var L=document.getElementById('mLeft'),R=document.getElementById('mRight'),svg=document.getElementById('lines'),box=document.getElementById('match');
+var selL=null,selR=null,done=[];
+var order=pairs.map(function(_,i){return i}).sort(function(){return Math.random()-.5});
+pairs.forEach(function(p,i){
+  var a=document.createElement('button');a.className='mitem term';a.textContent=p[0];a.dataset.i=i;L.appendChild(a);
+  a.onclick=function(){if(a.classList.contains('ok'))return;if(selL)selL.classList.remove('sel');selL=a;a.classList.add('sel');tryPair();};
+});
+order.forEach(function(i){
+  var b=document.createElement('button');b.className='mitem';b.textContent=pairs[i][1];b.dataset.i=i;R.appendChild(b);
+  b.onclick=function(){if(b.classList.contains('ok'))return;if(selR)selR.classList.remove('sel');selR=b;b.classList.add('sel');tryPair();};
+});
+function tryPair(){
+  if(!selL||!selR)return;
+  var a=selL,b=selR;selL=selR=null;a.classList.remove('sel');b.classList.remove('sel');
+  if(a.dataset.i===b.dataset.i){a.classList.add('ok');b.classList.add('ok');done.push([a,b]);draw();}
+  else{a.classList.add('bad');b.classList.add('bad');setTimeout(function(){a.classList.remove('bad');b.classList.remove('bad')},400);}
+}
+function draw(){
+  var r=box.getBoundingClientRect(),h='';
+  done.forEach(function(p){
+    var a=p[0].getBoundingClientRect(),b=p[1].getBoundingClientRect();
+    var x1=a.right-r.left,y1=a.top+a.height/2-r.top,x2=b.left-r.left,y2=b.top+b.height/2-r.top,mx=(x1+x2)/2;
+    h+='<path d="M'+x1+' '+y1+' C'+mx+' '+y1+' '+mx+' '+y2+' '+x2+' '+y2+'" fill="none" stroke="#23857C" stroke-width="3" stroke-linecap="round"/>'+
+       '<circle cx="'+x1+'" cy="'+y1+'" r="5" fill="#23857C"/><circle cx="'+x2+'" cy="'+y2+'" r="5" fill="#23857C"/>';
+  });
+  svg.innerHTML=h;
+}
+window.addEventListener('resize',draw);
+
+/* ---------- Track 4: would you rather ---------- */
+var wyr=[
+  ["A slightly squashed homemade cake from Hagrid","A perfect cake from the best bakery in town"],
+  ["A huge party in the Great Hall","A cosy dinner at the Burrow"],
+  ["An Invisibility Cloak as a present","A Marauder's Map as a present"],
+  ["A hundred owls with letters","One long call from your best friend"],
+  ["A birthday in Hogsmeade","A birthday in any city in the world"],
+  ["A hand-knitted Weasley jumper","A designer jumper you chose yourself"],
+  ["A surprise party you knew nothing about","A party you planned down to the last detail"],
+  ["Celebrating with the whole house","Celebrating with three close friends"]
+];
+var wi=0,A=document.getElementById('sideA'),B=document.getElementById('sideB');
+function showW(){A.textContent=wyr[wi][0];B.textContent=wyr[wi][1];A.setAttribute('aria-pressed','false');B.setAttribute('aria-pressed','false');
+  document.getElementById('wyrCount').textContent=(wi+1)+' / '+wyr.length;}
+[A,B].forEach(function(s){s.onclick=function(){A.setAttribute('aria-pressed',s===A);B.setAttribute('aria-pressed',s===B);}});
+document.getElementById('wyrNext').onclick=function(){wi=(wi+1)%wyr.length;showW();};
+showW();
+
+/* ---------- Track 5: briefs ---------- */
+var briefs=[
+  {w:"A surprise 60th birthday for my dad",g:"25 relatives and old friends",b:"Medium",c:"He hates surprises and goes to bed at ten."},
+  {w:"A wizard-themed party for my 10-year-old",g:"15 very loud kids",b:"Small",c:"Half of them have never read the books."},
+  {w:"A launch party for a hip-hop artist's new album",g:"150 fans and some journalists",b:"Big",c:"The artist is shy and doesn't want to give a speech."},
+  {w:"A birthday for my friend who just moved to Moscow",g:"She knows almost nobody here yet",b:"Small",c:"It's on a Monday in February."},
+  {w:"A 30th birthday on a boat",g:"40 people",b:"Big",c:"The forecast says rain all day."},
+  {w:"A birthday party for my dog",g:"8 dogs and their owners",b:"Medium",c:"One of the dogs is scared of balloons."}
+];
+var bi=0;
+function showB(){var x=briefs[bi];
+  document.getElementById('briefNo').textContent='#'+(bi+1);
+  document.getElementById('bWhat').textContent=x.w;document.getElementById('bGuests').textContent=x.g;
+  document.getElementById('bBudget').textContent=x.b;document.getElementById('bCatch').textContent=x.c;}
+document.getElementById('briefNext').onclick=function(){bi=(bi+1)%briefs.length;showB();};
+showB();
+
+/* ---------- Track 6: gaps ---------- */
+var gaps=[
+  ["By my next birthday, I","my master's degree.","will have finished","will be finishing"],
+  ["This time next year, I","at a job I really enjoy.","will be working","will have worked"],
+  ["By the summer, I","the exam, so I can relax.","will have passed","will be passing"],
+  ["Don't call me at nine tonight. I","the new Eminem interview.","will be watching","will have watched"],
+  ["By the end of the year, we","all the Harry Potter films again.","will have rewatched","will be rewatching"]
+];
+var gw=document.getElementById('gaps');
+gaps.forEach(function(g){
+  var d=document.createElement('div');d.className='gap';
+  var opts=[g[2],g[3]].sort(function(){return Math.random()-.5});
+  d.innerHTML='<span class="s">'+g[0]+' <span class="blank">&nbsp;</span> '+g[1]+'</span>';
+  opts.forEach(function(o){var b=document.createElement('button');b.textContent=o;d.appendChild(b);
+    b.onclick=function(){if(d.classList.contains('solved'))return;
+      if(o===g[2]){d.classList.add('solved');d.querySelector('.blank').textContent=o;d.querySelectorAll('button').forEach(function(x){x.remove()});}
+      else b.classList.add('no');};});
+  gw.appendChild(d);
+});
+
+/* ---------- Track 6 part 2: album ---------- */
+var prompts=[
+  ["Album title","Your next year in a few words"],
+  ["Track 1","Something you'll have finished"],
+  ["Track 2","A place you'll be"],
+  ["Track 3","A person who'll be part of it"],
+  ["Track 4","A habit you'll have dropped"],
+  ["Track 5","The best moment you're hoping for"]
+];
+var pw=document.getElementById('prompts'),list=document.getElementById('albumList'),inputs=[];
+prompts.forEach(function(p,i){
+  var l=document.createElement('label');l.innerHTML=p[0]+' · <span style="font-weight:400">'+p[1]+'</span>';
+  var inp=document.createElement('input');inp.type='text';inp.oninput=renderAlbum;l.appendChild(inp);pw.appendChild(l);inputs.push(inp);
+});
+function renderAlbum(){
+  document.getElementById('albumTitle').textContent=inputs[0].value.trim()||'Untitled album';
+  list.innerHTML='';
+  for(var i=1;i<inputs.length;i++){var li=document.createElement('li');var v=inputs[i].value.trim();
+    li.textContent=v||prompts[i][1];if(!v)li.className='empty';list.appendChild(li);}
+}
+renderAlbum();
+</script>
+</body>
+</html>
