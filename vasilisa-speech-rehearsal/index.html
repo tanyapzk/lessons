@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My speech, out loud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>:root{--paper:#FBF7EE;--card:#FFFFFF;--ink:#1F1B2E;--muted:#6B6578;--line:#E6DFCF;
+--red:#D7263D;--hl:#FFE45E;--blue:#2F6FDB;--green:#2E9E6B;
+--f-head:'Fraunces',Georgia,serif;--f-body:'Inter',system-ui,sans-serif;--f-hand:'Caveat',cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:1.5;
+background-image:repeating-linear-gradient(transparent 0 35px,color-mix(in srgb,var(--blue) 7%,transparent) 35px 36px)}
+button{font-family:inherit;cursor:pointer}
+.hero,.page{max-width:1200px;margin:0 auto;padding:44px 48px}
+.page{background:var(--card);border:2px solid var(--ink);border-radius:22px;margin:0 auto 56px;box-shadow:6px 6px 0 color-mix(in srgb,var(--ink) 12%,transparent);max-width:1180px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:560px}
+.kick,.tag{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:4px 12px}
+.hero h1{font-family:var(--f-head);font-weight:800;font-size:92px;line-height:.95;margin:18px 0 14px;letter-spacing:-.02em}
+.hl{background:linear-gradient(transparent 55%,var(--hl) 55% 92%,transparent 92%);padding:0 6px}
+.lead{font-size:23px;color:var(--muted);max-width:520px}
+.facts{display:flex;gap:14px;margin-top:26px}
+.facts div{border:2px solid var(--ink);border-radius:14px;padding:10px 18px;background:var(--card);font-weight:600;color:var(--muted);font-size:15px}
+.facts b{display:block;font-family:var(--f-head);font-size:34px;color:var(--ink);line-height:1.05}
+.script-card{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:34px 30px;transform:rotate(1.5deg);box-shadow:6px 6px 0 color-mix(in srgb,var(--ink) 12%,transparent);font-size:22px;line-height:2.1}
+.note{position:absolute;font-family:var(--f-hand);color:var(--red);font-size:30px;transform:rotate(-6deg)}
+.n1{top:-20px;right:30px}.n2{bottom:-14px;left:26px;color:var(--blue)}
+/* common */
+h2{font-family:var(--f-head);font-weight:800;font-size:50px;line-height:1.05;margin:14px 0 8px;letter-spacing:-.01em}
+.sub{font-size:20px;color:var(--muted);max-width:860px}
+.small{font-size:15px;color:var(--muted);margin-top:12px}
+em{font-style:normal}
+/* marks */
+b.st{font-weight:800;background:linear-gradient(transparent 62%,var(--hl) 62% 94%,transparent 94%);padding:0 2px}
+i.p1,i.p2{font-style:normal;font-weight:800;color:var(--red);margin:0 4px;font-family:var(--f-body)}
+i.p2{letter-spacing:-2px}
+.slow{text-decoration:underline wavy var(--blue);text-decoration-thickness:2px;text-underline-offset:6px}
+.up{display:inline-flex;vertical-align:middle;color:var(--green);margin-left:4px}
+.eye{width:24px;height:24px}
+/* stopwatch */
+.watch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.watch .time{font-family:var(--f-head);font-weight:800;font-size:64px;min-width:150px;line-height:1}
+.btn{border:2px solid var(--ink);border-radius:999px;padding:10px 20px;font-weight:700;font-size:16px;background:var(--hl);color:var(--ink)}
+.btn.ghost{background:var(--card)}
+.btn.run{background:var(--red);color:#fff;border-color:var(--red)}
+/* cold */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:26px;align-items:start}
+.box{border:2px dashed var(--line);border-radius:18px;padding:30px}
+.center .watch{justify-content:flex-start}
+.qs{display:flex;flex-direction:column;gap:12px}
+.q{display:flex;gap:14px;align-items:center;border:2px solid var(--ink);border-radius:14px;padding:14px 18px;font-size:20px;font-weight:600}
+.q b{font-family:var(--f-head);font-size:28px;color:var(--red);min-width:22px}
+/* fixes */
+.fixes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+.fix{position:relative;border:2px solid var(--ink);border-radius:16px;padding:18px 20px 16px 58px}
+.num{position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:800;font-size:15px}
+.was{font-size:17px;color:var(--muted)}
+.was u{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:var(--ink)}
+.now{font-size:19px;font-weight:600;margin-top:8px}
+.now em{background:color-mix(in srgb,var(--green) 22%,white);border-radius:4px;padding:0 3px}
+.why{font-family:var(--f-hand);font-size:24px;color:var(--blue);margin-top:6px;line-height:1.15}
+/* words */
+.words{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.wd{border:2px solid var(--ink);border-radius:14px;padding:14px 16px}
+.wd .w{display:block;font-weight:700;font-size:21px}
+.wd .pat{display:block;font-size:20px;color:var(--muted);margin-top:4px;letter-spacing:.02em}
+.wd .pat b{color:var(--red);font-size:26px;font-weight:800;text-transform:uppercase}
+/* legend */
+.legend{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:24px}
+.lg{border:2px solid var(--ink);border-radius:14px;padding:16px}
+.sym{display:flex;align-items:center;height:42px;font-size:24px}
+.sym .eye{width:32px;height:32px}
+.lg p{font-size:16px;line-height:1.4;margin-top:6px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+.cmp{border:2px dashed var(--line);border-radius:16px;padding:18px 22px}
+.cmp.on{border:2px solid var(--ink)}
+.cmp em{font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cmp p{font-size:26px;line-height:1.8;margin-top:6px}
+/* parts */
+.ph{display:flex;justify-content:space-between;align-items:center}
+.toggle{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.toggle button{border:0;background:var(--card);padding:8px 18px;font-weight:700;font-size:15px;color:var(--ink)}
+.toggle button.on{background:var(--ink);color:var(--paper)}
+.two.wide{grid-template-columns:1.75fr 1fr}
+.text{font-size:26px;line-height:2.05}
+.text .c{display:none}
+.text.clean .m{display:none}.text.clean .c{display:block}
+.how{border:2px solid var(--ink);border-radius:18px;padding:20px 22px;background:color-mix(in srgb,var(--hl) 18%,white)}
+.how em{display:block;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.feel{font-family:var(--f-hand);font-size:38px;color:var(--red);line-height:1.1;margin:2px 0 14px}
+.how ul{list-style:none;margin-top:6px}
+.how li{font-size:18px;line-height:1.4;padding:8px 0 8px 22px;position:relative;border-top:1px solid var(--line)}
+.how li::before{content:"";position:absolute;left:2px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--red)}
+/* choices */
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.ch{border:2px solid var(--ink);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.ch em{display:block;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ch .yours p{font-size:15px;line-height:1.35}
+.ch .opt p{font-size:15.5px;line-height:1.35;font-weight:600;background:color-mix(in srgb,var(--green) 14%,white);border-radius:8px;padding:4px 8px;margin-top:2px}
+.ch .why{font-size:20px;margin-top:0;line-height:1.05}
+.pick{display:flex;gap:8px;margin-top:auto}
+.pick button{flex:1;border:2px solid var(--ink);border-radius:999px;background:var(--card);padding:6px 8px;font-weight:700;font-size:14px}
+.pick button.sel{background:var(--ink);color:var(--paper)}
+/* keys */
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 22px}
+.kc{position:relative;border:2px solid var(--ink);border-radius:14px;padding:14px 16px 12px;background:var(--card)}
+.kc:nth-child(odd){transform:rotate(-.6deg)}.kc:nth-child(even){transform:rotate(.6deg)}
+.kn{position:absolute;right:12px;top:8px;font-family:var(--f-head);font-weight:800;font-size:30px;color:color-mix(in srgb,var(--red) 35%,white)}
+.kc b{font-size:18px}
+.kc ul{list-style:none;margin-top:6px}
+.kc li{font-family:var(--f-hand);font-size:24px;line-height:1.15;color:var(--blue)}
+/* final */
+.final{display:flex;flex-direction:column;gap:18px;margin-top:14px}
+.fhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.fin{display:flex;align-items:center;gap:18px}
+.fin .runs{margin:0;min-width:220px}
+#check .check{columns:2;column-gap:40px;margin-top:22px;max-width:980px}
+#check .check li{break-inside:avoid;font-size:21px;padding:14px 0 14px 44px}
+#check .check li::before{width:28px;height:28px;top:14px}
+#check .check li.ok::before{background-size:22px}
+.full{columns:3;column-gap:30px;font-size:16.5px;line-height:1.5;margin-top:16px}
+.full p{margin-bottom:10px;break-inside:avoid-column}
+.fin .watch .time{font-size:52px;min-width:120px}
+.fin .watch{gap:8px}
+.runs{display:flex;gap:10px;margin:16px 0}
+.runs div{flex:1;border:2px solid var(--ink);border-radius:12px;padding:8px 12px}
+.runs em,.lab{display:block;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.runs b{font-family:var(--f-head);font-size:28px}
+.check{list-style:none;margin-top:6px}
+.check li{position:relative;padding:7px 0 7px 34px;font-size:16px;line-height:1.35;cursor:pointer;border-top:1px solid var(--line)}
+.check li::before{content:"";position:absolute;left:0;top:8px;width:22px;height:22px;border:2px solid var(--ink);border-radius:6px;background:var(--card)}
+.check li.ok::before{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;border-color:var(--green)}
+.foot{text-align:center;font-family:var(--f-hand);font-size:30px;color:var(--red);padding:10px 0 60px}
+@media (max-width:900px){.hero,.two,.two.wide,.fixes,.compare,.final{grid-template-columns:1fr}.words,.keys,.choices{grid-template-columns:1fr 1fr}.legend{grid-template-columns:1fr 1fr}.hero h1{font-size:60px}.full{columns:1}.page{padding:28px 22px}}
+</style></head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <span class="kick">Rehearsal day</span>
+    <h1>My speech,<br><span class="hl">out loud</span></h1>
+    <p class="lead">Same words. Same story. Today we make it sound like <i>you</i>.</p>
+    <div class="facts"><div><b>416</b>words</div><div><b>7</b>parts</div><div><b>~3</b>minutes</div></div>
+  </div>
+  <div class="script-card" aria-hidden="true">
+    <div class="sc-line">Hi everyone. <i class="p2">//</i> My name is <b class="st">Vasilisa</b> <i class="p1">/</i></div>
+    <div class="sc-line">and I want to <b class="st">dedicate</b> my speech <i class="p1">/</i></div>
+    <div class="sc-line">to the <b class="st">meaningful moments</b> <i class="p1">/</i> …</div>
+    <span class="note n1">pause!</span><span class="note n2">smile</span>
+  </div>
+</header>
+<section class="page" id="cold">
+  <span class="tag">Warm-up</span>
+  <h2>Run 1: just read it</h2>
+  <p class="sub">Read your speech the way it is now. No stopping, no fixing. I’ll time you.</p>
+  <div class="two">
+    <div class="box center">
+      <div class="watch" id="w1"><span class="time">0:00</span>
+      <button class="btn go" type="button">Start run 1</button><button class="btn ghost reset" type="button">Reset</button></div>
+      <p class="small">Your goal on the day: about 3 minutes.</p>
+    </div>
+    <div class="qs">
+      <div class="q"><b>1</b>Which part do you like most? Why?</div>
+      <div class="q"><b>2</b>Where did you run out of breath?</div>
+      <div class="q"><b>3</b>Which word was hard to say?</div>
+      <div class="q"><b>4</b>Which part do you want people to remember?</div>
+    </div>
+  </div>
+</section>
+<section class="page" id="fixes">
+  <span class="tag">Before we start</span>
+  <h2>Four small fixes</h2>
+  <p class="sub">Your speech stays your speech. These four lines just need a small grammar fix.</p>
+  <div class="fixes"><div class="fix"><span class="num">1</span>
+  <p class="was">Deciding to transfer wasn’t easy<u>, taking the step</u> is always really hard.</p><p class="now">Deciding to transfer wasn’t easy<em>. Taking that first step</em> is always really hard.</p><p class="why">Two ideas, two sentences. The full stop gives you a pause.</p></div><div class="fix"><span class="num">2</span>
+  <p class="was"><u>Looking at</u> that time, I feel grateful…</p><p class="now"><em>Looking back at</em> that time, I feel grateful…</p><p class="why">We look <b>back</b> at the past.</p></div><div class="fix"><span class="num">3</span>
+  <p class="was">My family, friends, teachers, and <u>everyone of them brought into my path, different ways</u> to grow and live.</p><p class="now">My family, my friends, my teachers, and <em>everyone life brought into my path showed me different ways</em> to grow and live.</p><p class="why">The sentence needs a verb: who did what?</p></div><div class="fix"><span class="num">4</span>
+  <p class="was">Thank you to me for not giving up, and for taking <u>things first</u> important step.</p><p class="now">Thank you to me for not giving up, and for taking <em>that first</em> important step.</p><p class="why">“That first step”: the step to the new school.</p></div></div>
+</section>
+<section class="page" id="words">
+  <span class="tag">Say it right</span>
+  <h2>Tricky words</h2>
+  <p class="sub">The big part is the strong one. Say each word three times: slowly, normally, then in the sentence.</p>
+  <div class="words"><div class="wd"><span class="w">dedicate</span><span class="pat"><b>ded</b>·i·cate</span></div><div class="wd"><span class="w">meaningful</span><span class="pat"><b>mean</b>·ing·ful</span></div><div class="wd"><span class="w">figuring out</span><span class="pat"><b>fig</b>·ur·ing <b>out</b></span></div><div class="wd"><span class="w">confusing</span><span class="pat">con·<b>fu</b>·sing</span></div><div class="wd"><span class="w">constantly</span><span class="pat"><b>con</b>·stant·ly</span></div><div class="wd"><span class="w">questioning</span><span class="pat"><b>ques</b>·tion·ing</span></div><div class="wd"><span class="w">setbacks</span><span class="pat"><b>set</b>·backs</span></div><div class="wd"><span class="w">calmly</span><span class="pat"><b>calm</b>·ly</span></div><div class="wd"><span class="w">approach</span><span class="pat">ap·<b>proach</b></span></div><div class="wd"><span class="w">emotionally</span><span class="pat">e·<b>mo</b>·tion·al·ly</span></div><div class="wd"><span class="w">graduation</span><span class="pat">grad·u·<b>a</b>·tion</span></div><div class="wd"><span class="w">advised</span><span class="pat">ad·<b>vised</b></span></div><div class="wd"><span class="w">transfer</span><span class="pat"><b>trans</b>·fer</span></div><div class="wd"><span class="w">unfamiliar</span><span class="pat">un·fa·<b>mil</b>·iar</span></div><div class="wd"><span class="w">valuable</span><span class="pat"><b>val</b>·u·a·ble</span></div><div class="wd"><span class="w">grateful</span><span class="pat"><b>grate</b>·ful</span></div></div>
+</section>
+<section class="page" id="marks">
+  <span class="tag">How to read the marks</span>
+  <h2>Your speech has a map</h2>
+  <p class="sub">On the next pages, every part has these marks. Follow them like music.</p>
+  <div class="legend">
+    <div class="lg"><span class="sym"><b class="st">word</b></span><p><b>Strong word.</b> Say it a bit louder and longer.</p></div>
+    <div class="lg"><span class="sym"><i class="p1">/</i></span><p><b>Short pause.</b> Half a second. Take a small breath.</p></div>
+    <div class="lg"><span class="sym"><i class="p2">//</i></span><p><b>Long pause.</b> One second. Let the idea land.</p></div>
+    <div class="lg"><span class="sym"><span class="slow">slow</span></span><p><b>Slow down.</b> This is important.</p></div>
+    <div class="lg"><span class="sym"><span class="up"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span></span><p><b>Look up.</b> Find a face in the room.</p></div>
+  </div>
+  <div class="compare">
+    <div class="cmp"><em>Without the map</em><p>In ninth grade things felt heavy and confusing.</p></div>
+    <div class="cmp on"><em>With the map</em><p>In <b class="st">ninth</b> grade, <i class="p1">/</i> things felt <b class="st">heavy</b> <i class="p1">/</i> and <b class="st">confusing</b>. <i class="p2">//</i><span class="up"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span></p></div>
+  </div>
+</section>
+<section class="page part" id="p1">
+  <div class="ph"><span class="tag">Part 1 of 7</span><div class="toggle" role="group"><button type="button" class="on" data-v="m">Marks</button><button type="button" data-v="c">Clean</button></div></div>
+  <h2>Who I am</h2>
+  <div class="two wide">
+    <div class="text marked"><div class="m">Hi everyone. <i class="p2">//</i> My name is <b class="st">Vasilisa</b> <i class="p1">/</i> and I want to <b class="st">dedicate</b> my speech <i class="p1">/</i> to the <b class="st">meaningful moments</b> <i class="p1">/</i> that high school has <b class="st">left</b> me with. <i class="p2">//</i> When I look <b class="st">back</b> at the past few years, <i class="p1">/</i> my story <b class="st">isn’t</b> about suddenly becoming an <b class="st">adult</b>, <i class="p1">/</i> it’s about <b class="st">forming myself</b>, <i class="p1">/</i> figuring out <b class="st">who I am</b>, <i class="p1">/</i> and learning how to move forward <i class="p1">/</i> <span class="slow">on my <b class="st">own</b> terms.</span> <i class="p2">//</i><span class="up"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span></div><div class="c">Hi everyone. My name is Vasilisa and I want to dedicate my speech to the meaningful moments that high school has left me with. When I look back at the past few years, my story isn’t about suddenly becoming an adult, it’s about forming myself, figuring out who I am, and learning how to move forward on my own terms.</div></div>
+    <aside class="how"><em>Feeling</em><p class="feel">Warm and calm</p><em>How to say it</em><ul><li>Smile on “Hi everyone”, then wait a second.</li><li>Look at the people, not at the paper.</li><li>Slow down at “on my own terms”: this is your main idea.</li></ul></aside>
+  </div>
+</section>
+<section class="page part" id="p2">
+  <div class="ph"><span class="tag">Part 2 of 7</span><div class="toggle" role="group"><button type="button" class="on" data-v="m">Marks</button><button type="button" data-v="c">Clean</button></div></div>
+  <h2>Ninth grade</h2>
+  <div class="two wide">
+    <div class="text marked"><div class="m">In <b class="st">ninth</b> grade, <i class="p1">/</i> things felt <b class="st">heavy</b> <i class="p1">/</i> and <b class="st">confusing</b>. <i class="p2">//</i> I was <b class="st">new</b> <i class="p1">/</i> not only to the <b class="st">school</b>, <i class="p1">/</i> but to the <b class="st">country</b> as a whole. <i class="p2">//</i> I was <b class="st">struggling</b> with school work, <i class="p1">/</i> <b class="st">constantly</b> feeling <b class="st">stressed</b>, <i class="p1">/</i> and often <b class="st">questioning myself</b>. <i class="p2">//</i> <span class="slow">I didn’t <b class="st">yet</b> know</span> how to handle setbacks <b class="st">calmly</b> <i class="p1">/</i> or where I actually <b class="st">fit in</b>. <i class="p2">//</i><span class="up"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span></div><div class="c">In ninth grade, things felt heavy and confusing. I was new not only to the school, but to the country as a whole. I was struggling with school work, constantly feeling stressed, and often questioning myself. I didn’t yet know how to handle setbacks calmly or where I actually fit in.</div></div>
+    <aside class="how"><em>Feeling</em><p class="feel">Quiet and honest</p><em>How to say it</em><ul><li>A little lower and slower than part 1.</li><li>Don’t rush the list: stressed, questioning myself.</li><li>Long pause at the end. Let the room feel it.</li></ul></aside>
+  </div>
+</section>
+<section class="page part" id="p3">
+  <div class="ph"><span class="tag">Part 3 of 7</span><div class="toggle" role="group"><button type="button" class="on" data-v="m">Marks</button><button type="button" data-v="c">Clean</button></div></div>
+  <h2>Meeting Diana</h2>
+  <div class="two wide">
+    <div class="text marked"><div class="m">An important <b class="st">turning point</b> in my life <i class="p1">/</i> came through my friend <b class="st">Diana</b>. <i class="p2">//</i> We only talked for <b class="st">one year</b>. <i class="p1">/</i> At <b class="st">first</b>, <i class="p1">/</i> she seemed <b class="st">serious</b> <i class="p1">/</i> and <b class="st">cool</b>, <i class="p1">/</i> so I didn’t even know how to <b class="st">approach</b> her. <i class="p2">//</i> Over <b class="st">time</b>, <i class="p1">/</i> she began <b class="st">opening up</b> <i class="p1">/</i> and we started <b class="st">chatting</b> during passing periods. <i class="p2">//</i> One day, <i class="p1">/</i> we met up at <b class="st">Starbucks</b>, <i class="p1">/</i> and she even <b class="st">treated</b> me. <i class="p2">//</i><span class="up"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span></div><div class="c">An important turning point in my life came through my friend Diana. We only talked for one year. At first, she seemed serious and cool, so I didn’t even know how to approach her. Over time, she began opening up and we started chatting during passing periods. One day, we met up at Starbucks, and she even treated me.</div></div>
+    <aside class="how"><em>Feeling</em><p class="feel">Lighter, a small smile</p><em>How to say it</em><ul><li>This is a story. Tell it like you tell it to a friend.</li><li>Smile at “Starbucks” and “she even treated me”.</li><li>Say “Diana” clearly: the audience needs to remember her name.</li></ul></aside>
+  </div>
+</section>
+<section class="page part" id="p4">
+  <div class="ph"><span class="tag">Part 4 of 7</span><div class="toggle" role="group"><button type="button" class="on" data-v="m">Marks</button><button type="button" data-v="c">Clean</button></div></div>
+  <h2>The advice</h2>
+  <div class="two wide">
+    <div class="text marked"><div class="m">At that time, <i class="p1">/</i> my old school felt <b class="st">emotionally heavy</b>. <i class="p2">//</i> I wanted to <b class="st">change</b> something, <i class="p1">/</i> though I didn’t know who to <b class="st">turn to</b> <i class="p1">/</i> or who among the people I knew <i class="p1">/</i> would actually <b class="st">understand</b> me. <i class="p2">//</i> I decided to talk to <b class="st">Diana</b> <i class="p1">/</i> because she was planning to <b class="st">move away</b> after graduation, <i class="p1">/</i> and to me, <i class="p1">/</i> she seemed like someone <i class="p1">/</i> who wasn’t <b class="st">afraid</b> to change her life. <i class="p2">//</i> She <b class="st">advised</b> me <i class="p1">/</i> not to <b class="st">waste time</b> in a place where I felt <b class="st">unhappy</b>, <i class="p1">/</i> to <b class="st">switch schools</b>, <i class="p1">/</i> <span class="slow">and to look for a place <i class="p1">/</i> that fit me <b class="st">better</b>.</span> <i class="p2">//</i><span class="up"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span></div><div class="c">At that time, my old school felt emotionally heavy. I wanted to change something, though I didn’t know who to turn to or who among the people I knew would actually understand me. I decided to talk to Diana because she was planning to move away after graduation, and to me, she seemed like someone who wasn’t afraid to change her life. She advised me not to waste time in a place where I felt unhappy, to switch schools, and to look for a place that fit me better.</div></div>
+    <aside class="how"><em>Feeling</em><p class="feel">Serious</p><em>How to say it</em><ul><li>The longest part: take a breath at every line.</li><li>Stress “switch schools”: this is the big advice.</li><li>Slow down on the last line.</li></ul></aside>
+  </div>
+</section>
+<section class="page part" id="p5">
+  <div class="ph"><span class="tag">Part 5 of 7</span><div class="toggle" role="group"><button type="button" class="on" data-v="m">Marks</button><button type="button" data-v="c">Clean</button></div></div>
+  <h2>The new school</h2>
+  <div class="two wide">
+    <div class="text marked"><div class="m">Deciding to <b class="st">transfer</b> <i class="p1">/</i> wasn’t <b class="st">easy</b>. <i class="p2">//</i> Taking that <b class="st">first step</b> <i class="p1">/</i> is always <b class="st">really hard</b>. <i class="p2">//</i> The new school came with its <b class="st">own</b> tests <i class="p1">/</i> and challenging <b class="st">tasks</b>, <i class="p1">/</i> and <b class="st">unfamiliar</b> situations. <i class="p2">//</i> <b class="st">Yet</b> <i class="p1">/</i> over time, <i class="p1">/</i> I noticed <b class="st">real changes</b> within myself, <i class="p1">/</i> and I learned how to <b class="st">adapt</b> <i class="p1">/</i> <span class="slow">instead of <b class="st">freezing up</b>.</span> <i class="p2">//</i><span class="up"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span></div><div class="c">Deciding to transfer wasn’t easy. Taking that first step is always really hard. The new school came with its own tests and challenging tasks, and unfamiliar situations. Yet over time, I noticed real changes within myself, and I learned how to adapt instead of freezing up.</div></div>
+    <aside class="how"><em>Feeling</em><p class="feel">Strong</p><em>How to say it</em><ul><li>Say “wasn’t easy” slowly, with a pause before it.</li><li>The last sentence is a win: a bit stronger and louder.</li><li>Look up after “freezing up”.</li></ul></aside>
+  </div>
+</section>
+<section class="page part" id="p6">
+  <div class="ph"><span class="tag">Part 6 of 7</span><div class="toggle" role="group"><button type="button" class="on" data-v="m">Marks</button><button type="button" data-v="c">Clean</button></div></div>
+  <h2>Diana now</h2>
+  <div class="two wide">
+    <div class="text marked"><div class="m"><b class="st">Now</b> that I’m older <i class="p1">/</i> and closer to <b class="st">finishing</b> high school myself, <i class="p1">/</i> I see Diana <b class="st">differently</b>. <i class="p2">//</i> She <b class="st">wasn’t</b> some <b class="st">all-knowing</b> grown-up; <i class="p1">/</i> she was just <b class="st">starting</b> her own path too <i class="p1">/</i> and dealing with her <b class="st">own struggles</b> <i class="p1">/</i> and figuring out life <b class="st">as she went</b>. <i class="p2">//</i> <span class="slow">That makes her advice feel <b class="st">even more valuable</b> <i class="p1">/</i> and <b class="st">real</b>.</span> <i class="p2">//</i><span class="up"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span></div><div class="c">Now that I’m older and closer to finishing high school myself, I see Diana differently. She wasn’t some all-knowing grown-up; she was just starting her own path too and dealing with her own struggles and figuring out life as she went. That makes her advice feel even more valuable and real.</div></div>
+    <aside class="how"><em>Feeling</em><p class="feel">Thoughtful</p><em>How to say it</em><ul><li>Pause before “She wasn’t some all-knowing grown-up”.</li><li>Slow down on “even more valuable and real”.</li><li>This part is the heart of the speech. No rush.</li></ul></aside>
+  </div>
+</section>
+<section class="page part" id="p7">
+  <div class="ph"><span class="tag">Part 7 of 7</span><div class="toggle" role="group"><button type="button" class="on" data-v="m">Marks</button><button type="button" data-v="c">Clean</button></div></div>
+  <h2>Thank you</h2>
+  <div class="two wide">
+    <div class="text marked"><div class="m">Looking <b class="st">back</b> at that time, <i class="p1">/</i> I feel <b class="st">grateful</b> <i class="p1">/</i> to the people who <b class="st">stood by me</b>. <i class="p2">//</i> My <b class="st">family</b>, <i class="p1">/</i> my <b class="st">friends</b>, <i class="p1">/</i> my <b class="st">teachers</b>, <i class="p1">/</i> and everyone life brought into my path <i class="p1">/</i> showed me <b class="st">different ways</b> to grow and live. <i class="p2">//</i> Thank you to <b class="st">Diana</b>, too, <i class="p1">/</i> for being <b class="st">there</b>. <i class="p2">//</i> <span class="slow">Thank you to <b class="st">me</b></span> <i class="p1">/</i> for not <b class="st">giving up</b>, <i class="p1">/</i> and for taking that <b class="st">first important step</b>. <i class="p2">//</i> And thank you <b class="st">all</b> <i class="p1">/</i> for <b class="st">listening</b>. <i class="p2">//</i><span class="up"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span></div><div class="c">Looking back at that time, I feel grateful to the people who stood by me. My family, my friends, my teachers, and everyone life brought into my path showed me different ways to grow and live. Thank you to Diana, too, for being there. Thank you to me for not giving up, and for taking that first important step. And thank you all for listening.</div></div>
+    <aside class="how"><em>Feeling</em><p class="feel">Grateful</p><em>How to say it</em><ul><li>Look at different people while you say thank you.</li><li>Long pause before “Thank you to me”, then smile.</li><li>After “listening”: stop, smile, and wait. Don’t run away!</li></ul></aside>
+  </div>
+</section>
+<section class="page" id="choice">
+  <span class="tag">Your choice</span>
+  <h2>Keep it or change it?</h2>
+  <p class="sub">Your lines are correct. These options are just easier to say out loud. You decide.</p>
+  <div class="choices"><div class="ch"><div class="yours"><em>Yours</em><p>I want to dedicate my speech to the meaningful moments that high school has left me with.</p></div><div class="opt"><em>Option</em><p>I want to talk about the moments from high school that really mattered to me.</p></div><p class="why">Easier to say in one breath.</p>
+  <div class="pick" role="group"><button type="button" data-k="keep">Keep mine</button><button type="button" data-k="change">Change it</button></div></div><div class="ch"><div class="yours"><em>Yours</em><p>…it’s about forming myself…</p></div><div class="opt"><em>Option</em><p>…it’s about finding myself…</p></div><p class="why">“Finding myself” is the usual way to say it.</p>
+  <div class="pick" role="group"><button type="button" data-k="keep">Keep mine</button><button type="button" data-k="change">Change it</button></div></div><div class="ch"><div class="yours"><em>Yours</em><p>We only talked for one year.</p></div><div class="opt"><em>Option</em><p>We only knew each other for one year.</p></div><p class="why">Sounds like a real friendship, not one chat.</p>
+  <div class="pick" role="group"><button type="button" data-k="keep">Keep mine</button><button type="button" data-k="change">Change it</button></div></div><div class="ch"><div class="yours"><em>Yours</em><p>…and she even treated me.</p></div><div class="opt"><em>Option</em><p>…and she even paid for my coffee.</p></div><p class="why">Clearer for people who are listening.</p>
+  <div class="pick" role="group"><button type="button" data-k="keep">Keep mine</button><button type="button" data-k="change">Change it</button></div></div><div class="ch"><div class="yours"><em>Yours</em><p>The new school came with its own tests and challenging tasks, and unfamiliar situations.</p></div><div class="opt"><em>Option</em><p>The new school came with new tests, hard tasks and unfamiliar situations.</p></div><p class="why">A simple list: A, B and C.</p>
+  <div class="pick" role="group"><button type="button" data-k="keep">Keep mine</button><button type="button" data-k="change">Change it</button></div></div><div class="ch"><div class="yours"><em>Yours</em><p>…she was just starting her own path too and dealing with her own struggles and figuring out life as she went.</p></div><div class="opt"><em>Option</em><p>She was just starting her own path too. She had her own struggles. She was figuring out life as she went.</p></div><p class="why">Three short sentences: three breaths.</p>
+  <div class="pick" role="group"><button type="button" data-k="keep">Keep mine</button><button type="button" data-k="change">Change it</button></div></div></div>
+</section>
+<section class="page" id="keys">
+  <span class="tag">No paper</span>
+  <h2>Speak from key words</h2>
+  <p class="sub">On the day, you’ll have a card, not a script. Tell each part with only these words. First one part at a time, then all of it.</p>
+  <div class="keys"><div class="kc"><span class="kn">1</span><b>Who I am</b><ul><li>dedicate my speech</li><li>meaningful moments</li><li>not suddenly an adult</li><li>forming myself</li><li>on my own terms</li></ul></div><div class="kc"><span class="kn">2</span><b>Ninth grade</b><ul><li>ninth grade</li><li>heavy and confusing</li><li>new school, new country</li><li>stressed</li><li>where I fit in</li></ul></div><div class="kc"><span class="kn">3</span><b>Meeting Diana</b><ul><li>turning point: Diana</li><li>one year</li><li>serious and cool</li><li>passing periods</li><li>Starbucks</li></ul></div><div class="kc"><span class="kn">4</span><b>The advice</b><ul><li>emotionally heavy</li><li>who to turn to</li><li>not afraid to change</li><li>switch schools</li><li>a place that fits me</li></ul></div><div class="kc"><span class="kn">5</span><b>The new school</b><ul><li>transfer: not easy</li><li>the first step</li><li>new tests, new tasks</li><li>real changes</li><li>adapt, not freeze</li></ul></div><div class="kc"><span class="kn">6</span><b>Diana now</b><ul><li>older now</li><li>I see Diana differently</li><li>not all-knowing</li><li>her own path</li><li>valuable and real</li></ul></div><div class="kc"><span class="kn">7</span><b>Thank you</b><ul><li>grateful</li><li>family, friends, teachers</li><li>different ways to grow</li><li>thank you, Diana</li><li>thank you to me</li></ul></div></div>
+  <div class="watch" id="w2"><span class="time">0:00</span>
+      <button class="btn go" type="button">Start</button><button class="btn ghost reset" type="button">Reset</button></div>
+</section>
+<section class="page" id="final">
+  <div class="fhead"><div><span class="tag">Final run</span><h2>The whole speech</h2></div>
+    <div class="fin"><div class="watch" id="w3"><span class="time">0:00</span>
+      <button class="btn go" type="button">Start final run</button><button class="btn ghost reset" type="button">Reset</button></div><div class="runs"><div><em>Run 1</em><b id="r1">–</b></div><div><em>Final</em><b id="r2">–</b></div></div></div></div>
+  <div class="full"><p>Hi everyone. My name is Vasilisa and I want to dedicate my speech to the meaningful moments that high school has left me with. When I look back at the past few years, my story isn’t about suddenly becoming an adult, it’s about forming myself, figuring out who I am, and learning how to move forward on my own terms.</p><p>In ninth grade, things felt heavy and confusing. I was new not only to the school, but to the country as a whole. I was struggling with school work, constantly feeling stressed, and often questioning myself. I didn’t yet know how to handle setbacks calmly or where I actually fit in.</p><p>An important turning point in my life came through my friend Diana. We only talked for one year. At first, she seemed serious and cool, so I didn’t even know how to approach her. Over time, she began opening up and we started chatting during passing periods. One day, we met up at Starbucks, and she even treated me.</p><p>At that time, my old school felt emotionally heavy. I wanted to change something, though I didn’t know who to turn to or who among the people I knew would actually understand me. I decided to talk to Diana because she was planning to move away after graduation, and to me, she seemed like someone who wasn’t afraid to change her life. She advised me not to waste time in a place where I felt unhappy, to switch schools, and to look for a place that fit me better.</p><p>Deciding to transfer wasn’t easy. Taking that first step is always really hard. The new school came with its own tests and challenging tasks, and unfamiliar situations. Yet over time, I noticed real changes within myself, and I learned how to adapt instead of freezing up.</p><p>Now that I’m older and closer to finishing high school myself, I see Diana differently. She wasn’t some all-knowing grown-up; she was just starting her own path too and dealing with her own struggles and figuring out life as she went. That makes her advice feel even more valuable and real.</p><p>Looking back at that time, I feel grateful to the people who stood by me. My family, my friends, my teachers, and everyone life brought into my path showed me different ways to grow and live. Thank you to Diana, too, for being there. Thank you to me for not giving up, and for taking that first important step. And thank you all for listening.</p></div>
+</section>
+<section class="page" id="check">
+  <span class="tag">How did it go?</span>
+  <h2>Check yourself</h2>
+  <p class="sub">Tick what you did in the final run. The rest is your homework for the next run.</p>
+  <ul class="check">
+    <li>I paused after the important lines.</li>
+    <li>I looked up at the people.</li>
+    <li>I said the strong words strongly.</li>
+    <li>I didn’t rush part 2.</li>
+    <li>I smiled at “Thank you to me”.</li>
+    <li>I waited after “listening”.</li>
+  </ul>
+</section>
+<footer class="foot">Your speech · one line at a time</footer>
+<script>(function(){
+function fmt(ms){var s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function showRuns(){var a=load('vs-run1'),b=load('vs-final');var r1=document.getElementById('r1'),r2=document.getElementById('r2');if(r1&&a)r1.textContent=a;if(r2&&b)r2.textContent=b}
+document.querySelectorAll('.watch').forEach(function(w){
+  var t=w.querySelector('.time'),go=w.querySelector('.go'),rs=w.querySelector('.reset'),label=go.textContent,start=0,acc=0,timer=null;
+  function tick(){t.textContent=fmt(acc+Date.now()-start)}
+  go.addEventListener('click',function(){
+    if(timer){clearInterval(timer);timer=null;acc+=Date.now()-start;t.textContent=fmt(acc);go.textContent='Go on';go.classList.remove('run');
+      if(w.id==='w1')store('vs-run1',fmt(acc));if(w.id==='w3')store('vs-final',fmt(acc));showRuns()}
+    else{start=Date.now();timer=setInterval(tick,250);go.textContent='Stop';go.classList.add('run')}
+  });
+  rs.addEventListener('click',function(){clearInterval(timer);timer=null;acc=0;t.textContent='0:00';go.textContent=label;go.classList.remove('run')});
+});
+document.querySelectorAll('.part').forEach(function(p){
+  var bs=p.querySelectorAll('.toggle button'),tx=p.querySelector('.text');
+  bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.classList.toggle('on',x===b)});tx.classList.toggle('clean',b.dataset.v==='c')})});
+});
+document.querySelectorAll('.pick').forEach(function(g){var bs=g.querySelectorAll('button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.classList.toggle('sel',x===b)})})})});
+document.querySelectorAll('.check li').forEach(function(li){li.addEventListener('click',function(){li.classList.toggle('ok')})});
+showRuns();
+})();
+</script>
+</body></html>
