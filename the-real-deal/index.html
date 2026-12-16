@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Real Deal</title>
+<meta property="og:title" content="The Real Deal">
+<meta property="og:description" content="Let's talk about imposter syndrome.">
+<meta property="og:image" content="https://tanyapzk.github.io/vocabulary-app/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+/* Night-blue cover, watercolor clouds, coral and periwinkle (colors taken from the cover picture). Shared in Google Meet: a normal long page, one task per screen, nothing in the bottom right corner. */
+:root{
+  --navy:#102C59;--ink:#16264A;--mut:#56648A;--bg:#E6EEFA;--card:#fff;--line:#C9D6EE;
+  --coral:#C8474F;--coralsoft:#FCE3E2;--blush:#F2A9A4;--peri:#4B5FD6;--perisoft:#E2E7FF;--sun:#FFD98A;--sunsoft:#FFF2D3;
+  --ok:#1C7A55;--oksoft:#D9F1E5;--bad:#B9323B;--badsoft:#FBE0E0;
+  --head:"Young Serif",Georgia,serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 clamp(17px,1.28vw,23px)/1.4 var(--body)}
+p,ul,figure{margin:0}
+button{font:inherit;color:inherit}
+b{font-weight:800}
+main{max-width:1560px;margin:auto;padding:0 clamp(16px,5vw,78px) 12vh}
+
+.hero{background:var(--navy);color:#fff;overflow:hidden}
+.hero div{max-width:1400px;margin:auto;padding:0 clamp(20px,5vw,78px);min-height:80vh;display:grid;grid-template-columns:1.2fr 1fr;align-items:end;gap:20px}
+.hero h1{align-self:center;font:400 clamp(4rem,11vw,10rem)/.92 var(--head);margin:0;color:var(--blush)}
+.hero img{display:block;width:100%;max-height:74vh;object-fit:contain;object-position:bottom}
+
+.sec{margin-top:8vh;background:var(--card);border-radius:28px;padding:1.1em clamp(16px,2.1vw,34px) 1.3em;--c:var(--peri);--s:var(--perisoft)}
+.sec.r{--c:var(--coral);--s:var(--coralsoft)}
+h2{font:400 clamp(1.9rem,3.3vw,3rem)/1.08 var(--head);margin:0 0 .2em;color:var(--c)}
+.task{max-width:64em;margin-bottom:.8em;font-size:1.05em}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(var(--n,3),1fr)}
+.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:.6em .85em;display:flex;flex-direction:column;gap:.4em}
+.num{font:400 1.1em var(--head);color:var(--c);margin-right:.35em}
+.gap{display:inline-block;min-width:4em;border-bottom:3px solid var(--c);color:var(--c);font-weight:800;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.btn{background:#fff;border:2px solid var(--line);border-radius:999px;padding:.14em .85em;font-weight:700;font-size:.92em;cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--ink)}
+.btn:disabled{cursor:default}
+.btn.right{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}
+.btn.wrong{background:var(--badsoft);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.btn.on{background:var(--c);border-color:var(--c);color:#fff}
+.why,.ans{font-size:.88em;color:var(--ok);font-weight:700}
+.show{align-self:flex-start;background:var(--s);border:0;border-radius:999px;padding:.16em .9em;font-weight:700;font-size:.85em;cursor:pointer}
+.show:hover{background:var(--sun)}
+.help{margin-top:.85em;background:var(--sunsoft);border-radius:18px;padding:.6em 1em}
+.help b:first-child{margin-right:.4em}
+.help span{display:inline-block;background:#fff;border-radius:10px;padding:.08em .6em;margin:.14em .2em .14em 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:.8em}
+.chips span{background:var(--s);border-radius:12px;padding:.18em .75em}
+.chips b{color:var(--c)}
+
+.flip{min-height:8.2em;border:0;border-radius:20px;background:var(--navy);color:#fff;padding:.8em 1em;cursor:pointer;font:400 1.6em/1.2 var(--head);display:grid;place-items:center;text-align:center}
+.flip.open{background:var(--s);color:var(--ink);font:700 1.15em/1.35 var(--body);min-height:11.4em}
+
+.toons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.toons figure{width:calc(25% - 9px);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.pic{border:0;background:none;padding:0;cursor:zoom-in;display:block;max-width:100%}
+.pic img{display:block;max-width:100%;height:var(--h,232px);object-fit:contain;border-radius:12px}
+.toons .show{align-self:center}
+.credit{font-size:.7em;color:var(--mut);margin-top:.6em}
+
+.side{display:grid;grid-template-columns:1fr minmax(180px,250px);gap:22px;align-items:end}
+.side>img{width:100%;display:block}
+.scale{display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:center;border-bottom:2px solid var(--line);padding:.38em 0}
+.scale .nums{display:flex;gap:3px}
+.scale button{width:1.75em;height:1.75em;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:700;font-size:.86em;cursor:pointer;padding:0}
+.scale button.on{background:var(--c);border-color:var(--c);color:#fff}
+.key{display:flex;justify-content:flex-end;gap:1.2em;color:var(--mut);font-size:.82em;font-weight:700}
+
+.book{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.book img{height:165px;border-radius:8px;display:block}
+.book>div{display:flex;flex-direction:column;gap:.45em}
+.sab{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+.sab h3,.card h3{font:400 1.18em/1.15 var(--head);margin:0;color:var(--c)}
+.sab .list{display:grid;gap:9px}.sab .card{justify-content:center}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pics .wide{grid-column:1/-1}
+.pics .pic img{width:100%;height:auto;max-height:265px}
+.post img{height:120px;object-fit:contain;align-self:center;border-radius:10px;max-width:100%}
+
+.spinbox{display:grid;grid-template-columns:360px 1fr;gap:40px;align-items:center}
+.wheel{position:relative;width:360px;height:360px}
+.wheel svg{width:100%;height:100%;display:block}
+.wheel g{transform-origin:180px 180px;transition:transform 3.6s cubic-bezier(.12,.75,.12,1)}
+.wheel text{font:400 34px var(--head);fill:#fff;text-anchor:middle;dominant-baseline:central}
+.go{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:.45em 1.8em;font-weight:800;cursor:pointer;display:block;margin:12px auto 0}
+.go:disabled{opacity:.6}
+.big{background:var(--s);border-radius:22px;min-height:8em;padding:1em 1.3em;display:grid;align-items:center;font:400 1.55em/1.3 var(--head)}
+
+.score{position:fixed;left:8px;bottom:16px;width:46px;background:var(--navy);color:#fff;border-radius:16px;padding:8px 0;text-align:center;z-index:5}
+.score small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em}
+.score b{display:block;font:400 24px/1.1 var(--head);margin-bottom:5px;color:var(--sun)}
+dialog{border:0;border-radius:20px;padding:14px;background:#fff;max-width:94vw}
+dialog::backdrop{background:rgba(16,44,89,.75)}
+dialog img{display:block;max-width:88vw;height:82vh;object-fit:contain;cursor:zoom-out}
+:focus-visible{outline:3px solid var(--peri);outline-offset:2px}
+[hidden]{display:none!important}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(min(var(--n,3),2),1fr)}.side,.sab,.spinbox{grid-template-columns:1fr}.side>img{max-width:180px;margin:auto}.toons figure{width:calc(50% - 6px)}}
+@media (max-width:640px){.grid,.hero div{grid-template-columns:1fr}.score{display:none}.scale{grid-template-columns:1fr}.scale .nums{flex-wrap:wrap}.wheel{width:290px;height:290px;margin:auto}.hero h1{padding-top:14vh}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wheel g{transition-duration:.01s}}
+</style>
+</head>
+<body>
+<aside class="score" aria-label="Score"><small>YOU</small><b id="sy">0</b><small>ME</small><b id="sm" style="margin:0">0</b></aside>
+<header class="hero"><div><h1>The Real Deal</h1><img src="img/man.webp" alt="A worried man holding his head, with a cloud above him"></div></header>
+<main>
+
+<section class="sec" id="w1">
+  <h2>Where is Persik?</h2>
+  <p class="task">Persik is missing! Choose the right word. Right the first time: a point for you. Wrong: a point for me.</p>
+  <div class="chips"><span><b>somewhere</b> in a place, we don't know which</span><span><b>anywhere</b> in questions, after not, or “it doesn't matter where”</span><span><b>nowhere</b> in no place</span><span><b>everywhere</b> in all places</span></div>
+  <div class="grid" style="--n:4" id="q1"></div>
+</section>
+
+<section class="sec" id="w2">
+  <h2>Pick a card</h2>
+  <p class="task">Choose a word. I'll open the card, and you answer in two or three sentences.</p>
+  <div class="grid" id="flips"></div>
+</section>
+
+<section class="sec r" id="t1">
+  <h2>In your own words</h2>
+  <p class="task">You're the expert here! A friend asks you: “What is imposter syndrome?” Explain it in simple words.</p>
+  <div class="grid" style="--n:2">
+    <div class="card"><p><span class="num">1</span>How does a person with imposter syndrome feel?</p></div>
+    <div class="card"><p><span class="num">2</span>Who has it more often: beginners or people with a lot of experience? Why?</p></div>
+    <div class="card"><p><span class="num">3</span>Can a psychologist have it too?</p></div>
+    <div class="card"><p><span class="num">4</span>Did you feel it when you saw your first clients?</p></div>
+  </div>
+  <p class="help"><b>Start like this:</b><span>It's when you feel like…</span><span>You think that…, even though…</span><span>For example, …</span><span>So basically, …</span></p>
+</section>
+
+<section class="sec r" id="t2">
+  <h2>Is it imposter syndrome?</h2>
+  <p class="task">Four people, four stories. Say yes or no, and explain why. Then we'll check.</p>
+  <div class="grid" style="--n:2" id="cases"></div>
+</section>
+
+<section class="sec" id="c1">
+  <h2>What's going on in her head?</h2>
+  <p class="task">Describe each cartoon. What is the problem? Which one feels familiar to you?</p>
+  <div class="toons" id="toons"></div>
+  <p class="credit">Cartoons by Gemma Correll</p>
+</section>
+
+<section class="sec r" id="v1">
+  <h2>Guess the meaning</h2>
+  <p class="task">Read the sentences. What do the words in bold mean? Say it in your own words, then we'll check.</p>
+  <div class="grid" id="words"></div>
+</section>
+
+<section class="sec r" id="v2">
+  <h2>Choose the word</h2>
+  <p class="task">First try right: a point for you. Wrong: a point for me.</p>
+  <div class="grid" id="q2"></div>
+</section>
+
+<section class="sec r" id="v3">
+  <h2>Say it another way</h2>
+  <p class="task">Say the same idea with the words in the colored box.</p>
+  <div class="grid" id="say"></div>
+</section>
+
+<section class="sec" id="s1">
+  <h2>How often does it happen to you?</h2>
+  <p class="task">Give each sentence a number from 1 to 10. Then choose three and tell me a real example.</p>
+  <div class="side"><div><p class="key"><span>1 = almost never</span><span>10 = all the time</span></p><div id="scale"></div></div><img src="img/woman.webp" alt="A sad woman hugging her knees"></div>
+  <p class="help"><b>Start like this:</b><span>I'd give it a…, because…</span><span>The last time it happened, I…</span><span>It depends on…</span></p>
+</section>
+
+<section class="sec" id="s2">
+  <h2>Good advice or just nice words?</h2>
+  <p class="task">Here's one idea from each of these famous books, in simple words. Does it really help? Could it help with imposter syndrome?</p>
+  <div class="grid" id="books"></div>
+</section>
+
+<section class="sec r" id="s3">
+  <h2>Better every day?</h2>
+  <p class="task">Some people try to improve themselves all the time. Is each thing healthy or not so healthy? There are no right answers.</p>
+  <div class="side"><div class="grid" style="--n:2" id="votes"></div><img src="img/shrug.webp" alt="A woman with her hands up, annoyed"></div>
+  <p class="help"><b>Now your opinion:</b><span>On the one hand, …</span><span>On the other hand, …</span><span>Having said that, …</span><span>So in the end, I think…</span></p>
+</section>
+
+<section class="sec r" id="s4">
+  <h2>How we get in our own way</h2>
+  <p class="task">Which one is the most “you”? When did you last do it? Which one do you see most often in other people?</p>
+  <div class="sab">
+    <div class="list">
+      <div class="card"><h3>Putting things off</h3><p>“I only started last night. What did you expect?”</p></div>
+      <div class="card"><h3>Setting the bar too high</h3><p>“It's not finished, because it isn't perfect yet.”</p></div>
+      <div class="card"><h3>Saying yes to everything</h3><p>“Sure, I can do that too!” And then there's no time for anything.</p></div>
+      <div class="card"><h3>Finding an excuse</h3><p>“I'm so sorry, my hamster is sick.”</p></div>
+      <div class="card"><h3>Not even trying</h3><p>“I could do it easily. I just don't feel like it.”</p></div>
+    </div>
+    <div class="pics">
+      <button class="pic" type="button"><img src="img/map.webp" alt="A cartoon map of procrastination"></button>
+      <button class="pic" type="button"><img src="img/gate.webp" alt="An elderly woman climbing a gate"></button>
+      <button class="pic wide" type="button"><img src="img/fine.webp" alt="A dog sitting in a burning room and saying: This is fine"></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s5">
+  <h2>Show your inner imposter who's boss</h2>
+  <p class="task">Choose the three best tips. How could you use them in real life?</p>
+  <div class="side"><div class="grid" style="--n:2" id="tips"></div><img src="img/trophy.webp" alt="A hand holding a trophy"></div>
+  <p class="help"><b>Start like this:</b><span>This one could work for me, because…</span><span>Next time I…, I'll…</span><span>I'm not sure about this one, because…</span></p>
+</section>
+
+<section class="sec" id="s6">
+  <h2>You're the psychologist</h2>
+  <p class="task">Three people wrote to you. What would you say to each of them?</p>
+  <div class="grid">
+    <div class="card post"><img src="img/shop.webp" alt="Handmade jewelry that looks like tiny clothes"><h3>The shop owner</h3><p>I make jewelry and sell it online. I know it's good, but every time I get an order, I panic. What if the customer writes a bad review? I feel like other people do this much better than me.</p></div>
+    <div class="card post"><img src="img/thesis.webp" alt="A pie chart about writing a thesis"><h3>The student</h3><p>I have to hand in my final paper this week. Everything I write seems stupid or too simple, so I keep putting it off. My friends say it's great, but I think they're just being nice.</p></div>
+    <div class="card post"><img src="img/enough.webp" alt="A cartoon woman full of doubts"><h3>The expert</h3><p>I've done this job for 27 years, and I still have to check my notes. When I make a mistake, I'm sure everyone will finally find out that I'm a fake. But they all seem happy with my work!</p></div>
+  </div>
+  <p class="help"><b>Start like this:</b><span>It sounds like you…</span><span>Have you tried …ing?</span><span>If I were you, I'd…</span><span>Try not to be so hard on yourself.</span><span>You deserve…</span></p>
+</section>
+
+<section class="sec r" id="s7">
+  <h2>One last spin</h2>
+  <p class="task">Answer the question. Then say your main idea again in only ONE sentence.</p>
+  <div class="spinbox">
+    <div><div class="wheel" id="wheel"></div><button class="go" type="button" id="spin">Spin!</button></div>
+    <div><div class="big" id="question">What will it be?</div><p class="help"><b>Finish with:</b><span>So what I mean is…</span><span>In short, …</span><span>The main thing is…</span></p></div>
+  </div>
+</section>
+</main>
+<dialog id="zoom"><img alt=""></dialog>
+
+<script>
+function $(i){return document.getElementById(i)}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function bold(s){return esc(s).replace(/\*(.+?)\*/g,'<b>$1</b>')}
+function fill(id,a,f){$(id).innerHTML=a.map(f).join('')}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function num(i){return '<span class="num">'+(i+1)+'</span>'}
+var S={y:0,m:0};function point(k){S[k]++;$('s'+k).textContent=S[k]}
+
+/* quiz: the first option is right */
+function quiz(id,items){items.forEach(function(it,i){
+  var c=document.createElement('div'),tried=false;c.className='card';
+  c.innerHTML='<p>'+num(i)+esc(it[0]).replace('___','<span class="gap">?</span>')+'</p><div class="row"></div><p class="why" hidden></p>';
+  var r=c.querySelector('.row');
+  shuffle(it[1]).forEach(function(t){var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=t;
+    b.onclick=function(){var ok=t===it[1][0];if(!tried){tried=true;point(ok?'y':'m')}b.disabled=true;
+      if(!ok){b.classList.add('wrong');return}
+      b.classList.add('right');r.querySelectorAll('button').forEach(function(x){x.disabled=true});
+      c.querySelector('.gap').textContent=t;var w=c.querySelector('.why');w.textContent=it[2];w.hidden=false};
+    r.append(b)});
+  $(id).append(c)})}
+quiz('q1',[
+ ["I can't find him! He must be ___ in the apartment.",["somewhere","anywhere","nowhere"],"In some place, we don't know which."],
+ ["I've looked ___: under the bed, in the closet, behind the TV.",["everywhere","nowhere","somewhere"],"In all the places."],
+ ["I called him three times, but he was ___ to be seen.",["nowhere","anywhere","everywhere"],"“Nowhere to be seen” = nobody can see him."],
+ ["Is there ___ else a cat can hide?",["anywhere","nowhere","everywhere"],"A real question."],
+ ["He didn't go ___. The front door was closed all day.",["anywhere","nowhere","somewhere"],"Didn't + anywhere: only one negative."],
+ ["He can sleep ___: in a box, in the sink, on my keyboard. He doesn't care!",["anywhere","nowhere","somewhere"],"It doesn't matter where."],
+ ["And then he jumped out of ___ and scared me!",["nowhere","anywhere","somewhere"],"“Out of nowhere” = suddenly."],
+ ["He's fine. But now there's cat hair ___.",["everywhere","anywhere","nowhere"],"In all the places."]]);
+
+fill('flips',[["somewhere","Tell me about somewhere you always feel calm."],["anywhere","You can work from anywhere in the world for a month. Where do you go?"],["nowhere","You have nowhere to be tomorrow. What does your day look like?"],["everywhere","What do you see everywhere these days? Do you like it?"],["getting nowhere","When do you feel like you're getting nowhere? What helps?"],["somewhere new","Do you like going somewhere new, or do you prefer places you know?"]],
+ function(x){return '<button class="flip" type="button" data-a="'+esc(x[0])+'" data-b="'+esc(x[1])+'">'+x[0]+'</button>'});
+document.querySelectorAll('.flip').forEach(function(b){b.onclick=function(){b.textContent=b.classList.toggle('open')?b.dataset.b:b.dataset.a}});
+
+function reveal(t,l){return '<button class="show" type="button" data-l="'+(l||'Check')+'">'+(l||'Check')+'</button><p class="ans" hidden>'+esc(t)+'</p>'}
+fill('cases',[
+ ["Ana, dentist","I've been a dentist for twelve years, and my patients love me. But one day they'll see that I don't know what I'm doing.","Yes. She has a lot of experience and good results, but she doesn't believe in them."],
+ ["Mark, guitar player","I bought a guitar last week. I'm not good at it yet, and my neighbors know it.","No. He's just a beginner, and he sees the situation as it is."],
+ ["Leo, student","I got the best grade in my group, but the exam was easy. Anyone could do it.","Yes. He doesn't see his own work. He thinks it doesn't count."],
+ ["Nina, office manager","I told everyone I speak fluent French. I don't. On Monday we have guests from Paris.","No. Nina really is an imposter!"]],
+ function(x){return '<div class="card"><h3>'+x[0]+'</h3><p>“'+esc(x[1])+'”</p>'+reveal(x[2])+'</div>'});
+
+fill('toons',[
+ ["everyone","People at a party all thinking that the others are cooler","comparing yourself to others"],
+ ["lucky","A superhero with a cup who says she is just lucky","thinking it was only luck"],
+ ["mirror","A woman being unkind to herself in the mirror","being too hard on yourself"],
+ ["positive","A woman who ignores ten good comments and cries about one bad one","believing only the bad comments"],
+ ["awards","Funny awards such as the pity prize","playing down your success"],
+ ["enough","A woman asking if she is good enough to have imposter syndrome","doubting everything, even this!"],
+ ["overthinking","A woman under a pile of worried thoughts","overthinking"]],
+ function(x){return '<figure><button class="pic" type="button"><img src="img/'+x[0]+'.webp" alt="'+x[1]+'"></button>'+reveal(x[2],'What is it?')+'</figure>'});
+
+fill('words',[
+ ["You worked so hard for this. You *deserve* a vacation!","It's right that you get it, because of what you did."],
+ ["Before every exam I'm full of *self-doubt*.","The feeling that you're not good enough."],
+ ["She won a big prize, but she always *plays it down*: “Oh, it's nothing.”","To play down = to make something sound less important than it is."],
+ ["He can't *take a compliment*. He goes red and changes the topic.","To accept nice words about yourself, for example: “Thank you!”"],
+ ["One small mistake is OK. Don't be so *hard on yourself*.","To be hard on yourself = to judge yourself too much."],
+ ["Everyone was in a suit, and I was in shorts. I felt so *out of place*.","Feeling that you don't belong somewhere."],
+ ["I didn't study at all. It was *pure luck* that I passed.","Only luck, nothing else."],
+ ["It's only a short text message. Don't *overthink* it.","To think about something too much."],
+ ["I've tried many pizza places, but this one is *the real deal*.","Really good and real, not a fake."]],
+ function(x,i){return '<div class="card"><p>'+num(i)+bold(x[0])+'</p>'+reveal(x[1])+'</div>'});
+
+quiz('q2',[
+ ["I only know one person at this party. I feel a bit ___.",["out of place","hard on myself","the real deal"],"You feel that you don't belong there."],
+ ["“Your cake is amazing!” “Oh, it's just flour and eggs.” Why do you always ___ your talent?",["play down","overthink","deserve"],"To make it sound less important than it is."],
+ ["You were kind and patient with everyone. You ___ a big thank-you.",["deserve","play down","overthink"],"It's right that you get it."],
+ ["She has read his message twenty times. She always ___ everything.",["overthinks","deserves","plays down"],"She thinks about it too much."],
+ ["I found the keys in the snow. It was ___!",["pure luck","self-doubt","out of place"],"Only luck."],
+ ["His first book was a hit, but he's full of ___ about the second one.",["self-doubt","pure luck","compliments"],"He isn't sure he's good enough."],
+ ["You slept for four hours, and you're still angry that you were slow today? You're too ___.",["hard on yourself","out of place","the real deal"],"You judge yourself too much."],
+ ["When someone says “You look great,” just say “Thanks!” Learn to ___.",["take a compliment","play it down","overthink it"],"Accept the nice words."],
+ ["I've seen many singers on TV, but her voice is ___.",["the real deal","pure luck","out of place"],"Really good, not a fake."]]);
+
+fill('say',[
+ ["He always says his work is no big deal.","play down","He always plays down his work."],
+ ["I think about every little thing for hours.","overthink","I overthink every little thing."],
+ ["It's right that you got this award.","deserve","You deserve this award."],
+ ["My sister gets angry with herself about every mistake.","hard on","My sister is too hard on herself."],
+ ["I felt like I didn't belong in that fancy restaurant.","out of place","I felt out of place in that fancy restaurant."],
+ ["When you say something nice to him, he doesn't know what to do.","take a compliment","He can't take a compliment."]],
+ function(x,i){return '<div class="card"><p>'+num(i)+esc(x[0])+'</p><div class="chips" style="margin:0"><span><b>'+x[1]+'</b></span></div>'+reveal(x[2])+'</div>'});
+
+fill('scale',["When something goes well, I think it was just luck.","I don't feel I deserve my success.","I'm afraid people will find out I'm not as smart as they think.","I play down the things I do well.","Compliments make me feel uncomfortable.","I compare myself to other people.","I can't stop, even when something clearly isn't working.","When I talk about my success, it feels like showing off."],
+ function(x,i){var b='';for(var k=1;k<11;k++)b+='<button type="button" aria-label="'+k+' out of 10">'+k+'</button>';return '<div class="scale"><p>'+num(i)+esc(x)+'</p><div class="nums">'+b+'</div></div>'});
+
+function pair(a,b){return '<div class="row pair"><button class="btn" type="button">'+a+'</button><button class="btn" type="button">'+b+'</button></div>'}
+fill('books',[
+ ["b-magic","Big Magic","The things you create don't have to be new or important. Just enjoy making them."],
+ ["b-robbins","Awaken the Giant Within","Spend a little time on the problem and a lot of time on the solution."],
+ ["b-secret","The Secret","Be thankful for what you have. Bad thoughts bring more bad things."],
+ ["b-atomic","Atomic Habits","Look at what you do, not at what you say. That's what you really want."],
+ ["b-everything","How to Be Everything","Explain your choices to the people you love. You don't have to explain them to everyone else."]],
+ function(x){return '<div class="card book"><img src="img/'+x[0]+'.webp" alt="Book cover: '+x[1]+'"><div><p>'+esc(x[2])+'</p>'+pair('It helps','Just nice words')+'</div></div>'});
+$('books').insertAdjacentHTML('beforeend','<div class="card" style="background:var(--s);border-color:var(--s);justify-content:center"><h3>And you?</h3><p>Do you read self-help books? Do your clients talk about them?</p></div>');
+fill('votes',["Trying to be a better version of yourself","Seeing only the things you need to fix","Reading a lot of books by life coaches","Thinking that success is only about money and work","Believing that everything is possible if you try hard","Having one strict idea of success","Stopping sometimes to think about your life","Knowing your weak sides and working on them"],
+ function(x){return '<div class="card"><p>'+esc(x)+'</p>'+pair('Healthy','Not so healthy')+'</div>'});
+fill('tips',[["It's normal.","Almost everyone feels like a fake sometimes."],["Feelings aren't facts.","Ask yourself: what do I know for sure?"],["Just say “thank you.”","Don't say it was luck or it was nothing."],["Keep a “wow” list.","Write down the good things you do, and read it on bad days."],["Decide what “good” means.","Do it before you start, and be realistic."],["Try it and see.","You can't know the future or read people's minds."],["Know your moments.","New job? Big talk? Get ready for self-doubt."],["Do it anyway.","You can be scared and still do it."]],
+ function(x,i){return '<div class="card" style="gap:.1em"><h3>'+x[0]+'</h3><p>'+esc(x[1])+'</p></div>'});
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.matches('.show')){var a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?b.dataset.l:'Hide'}
+  if(b.closest('.pair,.nums')){var on=b.classList.contains('on');b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});if(!on)b.classList.add('on')}
+  if(b.matches('.pic')){var i=b.querySelector('img'),z=$('zoom').querySelector('img');z.src=i.src;z.alt=i.alt;$('zoom').showModal()}
+});
+$('zoom').onclick=function(){this.close()};
+
+(function(){
+ var Q=["Why do smart, successful people often feel like a fake?","What do you say to yourself after a bad day?","What helps you feel more confident before something difficult?","Is a little self-doubt a good thing?","How can you help a friend who doesn't believe in themselves?","Does social media make imposter syndrome worse?","What are you proud of this year? Don't play it down!","How do you know when to push yourself and when to rest?"];
+ var n=Q.length,seg=360/n,rot=0,left=[],col=['#4B5FD6','#C8474F','#102C59','#2F7F93'];
+ function pt(a,r){a*=Math.PI/180;return (180+r*Math.sin(a))+' '+(180-r*Math.cos(a))}
+ var s='<svg viewBox="0 0 360 360" aria-hidden="true"><g>';
+ for(var i=0;i<n;i++)s+='<path d="M180 180L'+pt(i*seg,168)+'A168 168 0 0 1 '+pt((i+1)*seg,168)+'Z" fill="'+col[i%4]+'" stroke="#fff" stroke-width="3"/><g style="transition:none" transform="translate('+pt((i+.5)*seg,118)+')"><text>'+(i+1)+'</text></g>';
+ $('wheel').innerHTML=s+'</g><circle cx="180" cy="180" r="18" fill="#fff"/><path d="M180 32L164 2H196Z" fill="#FFD98A" stroke="#102C59" stroke-width="3"/></svg>';
+ var g=$('wheel').querySelector('g');
+ $('spin').onclick=function(){var b=this;b.disabled=true;if(!left.length)left=shuffle(Q.map(function(_,i){return i}));
+  var k=left.pop(),target=360-(k+.5)*seg;rot+=1440+((target-rot%360)+360)%360;g.style.transform='rotate('+rot+'deg)';
+  setTimeout(function(){b.disabled=false;$('question').textContent=Q[k]},3700)};
+})();
+</script>
+</body>
+</html>
