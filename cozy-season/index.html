@@ -55,29 +55,37 @@ h2{font-size:38px;font-weight:800}
 .help{margin-top:18px;font-size:19px;color:var(--mute)}.help b{color:var(--ink)}
 .row{margin-top:14px}.row h3{font-size:22px;margin-bottom:8px}
 .row .o{display:flex;flex-wrap:wrap;gap:10px}.row .opt{min-height:0;padding:10px 18px}
-@media(max-width:760px){.g2,.g3{grid-template-columns:1fr}section{padding:24px 18px}header{padding:36px 22px}}
+header{display:grid;grid-template-columns:1fr 300px;gap:36px;align-items:center;padding:36px 44px}
+img{display:block;object-fit:cover;border-radius:22px}
+header img{width:300px;height:380px}
+.pic{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:stretch}
+.pic.l{grid-template-columns:300px minmax(0,1fr)}
+.pic>img{width:100%;height:100%;min-height:340px;max-height:460px}
+.pic .g3{grid-template-columns:1fr 1fr}
+.pic #story .g3{grid-template-columns:1fr}
+@media(max-width:760px){header,.pic,.pic.l,.pic .g3{grid-template-columns:1fr}header img{width:100%;height:300px}.pic>img{height:280px;min-height:0}.g2,.g3{grid-template-columns:1fr}section{padding:24px 18px}header{padding:36px 22px}}
 </style>
 </head>
 <body><div class="w">
-<header><h1>Cozy Season</h1><p>It’s cold and dark outside. Let’s talk about warm evenings, strange winter habits and one night with no lights.</p></header>
+<header><div><h1>Cozy Season</h1><p>It’s cold and dark outside. Let’s talk about warm evenings, strange winter habits and one night with no lights.</p></div><img src="img/fireplace.webp" alt="A fireplace with warm boots, books, coffee and chocolate"></header>
 
 <section><h2>This or that?</h2><p class="in">Choose one in each pair and tell me why. Then guess my answers!</p><div class="g2" id="pairs"></div></section>
 
 <section><h2>Cozy words</h2><p class="in">Which of these did you do last weekend?</p>
-<div class="g3">
+<div class="pic"><div class="g3">
 <div class="box"><h3>stay in</h3><p>not go out in the evening</p></div>
 <div class="box"><h3>wrap up warm</h3><p>put on a hat, a scarf and a warm coat</p></div>
 <div class="box"><h3>chill out</h3><p>relax and do nothing special</p></div>
 <div class="box"><h3>feel like</h3><p>want: I feel like eating soup.</p></div>
 <div class="box"><h3>can’t stand</h3><p>really don’t like: I can’t stand the wind.</p></div>
 <div class="box"><h3>look forward to</h3><p>be happy about something in the future</p></div>
-</div></section>
+</div><img src="img/mug.webp" alt="A Santa mug with hot chocolate on a striped blanket"></div></section>
 
 <section><h2>Finish the sentences</h2><p class="in">Choose a phrase, then choose a gap. Is each sentence true for you?</p><div class="bank" id="bank"></div><div id="gaps"></div></section>
 
 <section><h2>Real or fake?</h2><p class="in">Read about these winter habits. What do you think: is it real?</p><div class="g3" id="facts"></div></section>
 
-<section><h2>The night with no lights</h2><p class="in">This is your story. Choose what you do and tell me more.</p><div id="story"></div></section>
+<section><h2>The night with no lights</h2><p class="in">This is your story. Choose what you do and tell me more.</p><div class="pic l"><img src="img/window-stars.webp" alt="Star lights on a dark window, snowy trees outside"><div id="story"></div></div></section>
 
 <section><h2>Your turn to ask</h2><p class="in">Ask me a question about each thing. Find three things we both like.</p>
 <div class="g3">
@@ -89,8 +97,8 @@ h2{font-size:38px;font-weight:800}
 <div class="box"><h3>a winter trip</h3><p>dream place, mountains or sea</p></div>
 </div></section>
 
-<section><h2>Let’s chat</h2><p class="in">Take a card and talk for one minute. Then ask me the same question.</p><div class="talk" id="talk" aria-live="polite"></div><button class="go" id="next">Next card</button>
-<p class="help"><b>Need time to think?</b> Let me think… · It depends. · That’s a good question! · What about you?</p></section>
+<section><h2>Let’s chat</h2><p class="in">Take a card and talk for one minute. Then ask me the same question.</p><div class="pic"><div><div class="talk" id="talk" aria-live="polite"></div><button class="go" id="next">Next card</button>
+<p class="help"><b>Need time to think?</b> Let me think… · It depends. · That’s a good question! · What about you?</p></div><img src="img/cat.webp" alt="A cat on a windowsill looking at the snow"></div></section>
 
 <section><h2>My perfect winter evening</h2><p class="in">Choose one thing in each line. Then describe your evening to me.</p><div id="plan"></div>
 <p class="help"><b>Start like this:</b> On my perfect winter evening, I stay in and… · First… · After that… · I don’t feel like…</p></section>
