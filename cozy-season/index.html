@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cozy Season</title>
+<link rel="icon" type="image/png" href="../icons/favicon.png">
+<link rel="apple-touch-icon" href="../icons/touch.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#DCE9E4;--pine:#17463F;--ink:#16312D;--mute:#4C6660;--card:#fff;--soft:#EDF4F1;--glow:#FFC75A;--plum:#8C2F52;--ok:#1C7D55;--no:#B93A3A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 21px/1.45 Figtree,system-ui,sans-serif;padding:0 24px 80px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.1}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+.w{max-width:1060px;margin:0 auto}
+header{background:var(--pine);color:#fff;border-radius:0 0 32px 32px;padding:56px 44px 48px}
+h1{font-size:clamp(52px,8vw,92px);font-weight:800;color:var(--glow)}
+header p{font-size:24px;margin-top:12px;max-width:30em}
+section{background:var(--card);border-radius:28px;padding:32px 36px;margin-top:32px}
+h2{font-size:38px;font-weight:800}
+.in{color:var(--mute);margin:8px 0 20px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.pair span{color:var(--mute);font-size:18px}
+.opt{background:var(--soft);border-radius:16px;padding:13px 14px;font-weight:700;min-height:58px;text-align:center}
+.opt:hover{background:#DDEBE5}
+.opt.on{background:var(--glow)}
+.box{background:var(--soft);border-radius:18px;padding:18px 20px}
+.box h3{font-size:25px;color:var(--plum);margin-bottom:4px}
+.box p{font-size:19px}
+.bank{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.bank button{background:var(--glow);font-weight:700;border-radius:99px;padding:8px 18px}
+.bank button.sel{background:var(--plum);color:#fff}
+.bank button.used{visibility:hidden}
+.ln{padding:9px 0;border-top:2px solid var(--soft)}
+.gap{display:inline-block;min-width:150px;border-bottom:3px solid var(--plum);font-weight:700;text-align:center;color:var(--plum);padding:0 8px}
+.gap.ok{color:var(--ok);border-color:var(--ok)}
+.gap.no{background:#F9DFDF}
+.fact{display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.fact .b{display:flex;gap:8px}
+.fact .b button{flex:1;background:#fff;border-radius:12px;font-weight:700;padding:9px}
+.fact .b .r{background:var(--ok);color:#fff}.fact .b .x{background:#F9DFDF;color:var(--no)}
+.fact small{font-size:18px;display:none}.fact.done small{display:block}
+.step{display:none}.step.on{display:block}
+.step p.t{font-size:27px;font-weight:600;margin-bottom:18px}
+.go{background:var(--pine);color:#fff;font-weight:700;border-radius:99px;padding:12px 28px;margin-top:20px}
+.talk{background:var(--pine);color:#fff;border-radius:22px;min-height:190px;display:grid;place-items:center;text-align:center;padding:26px;font:700 36px/1.2 Gabarito,sans-serif}
+.help{margin-top:18px;font-size:19px;color:var(--mute)}.help b{color:var(--ink)}
+.row{margin-top:14px}.row h3{font-size:22px;margin-bottom:8px}
+.row .o{display:flex;flex-wrap:wrap;gap:10px}.row .opt{min-height:0;padding:10px 18px}
+@media(max-width:760px){.g2,.g3{grid-template-columns:1fr}section{padding:24px 18px}header{padding:36px 22px}}
+</style>
+</head>
+<body><div class="w">
+<header><h1>Cozy Season</h1><p>It’s cold and dark outside. Let’s talk about warm evenings, strange winter habits and one night with no lights.</p></header>
+
+<section><h2>This or that?</h2><p class="in">Choose one in each pair and tell me why. Then guess my answers!</p><div class="g2" id="pairs"></div></section>
+
+<section><h2>Cozy words</h2><p class="in">Which of these did you do last weekend?</p>
+<div class="g3">
+<div class="box"><h3>stay in</h3><p>not go out in the evening</p></div>
+<div class="box"><h3>wrap up warm</h3><p>put on a hat, a scarf and a warm coat</p></div>
+<div class="box"><h3>chill out</h3><p>relax and do nothing special</p></div>
+<div class="box"><h3>feel like</h3><p>want: I feel like eating soup.</p></div>
+<div class="box"><h3>can’t stand</h3><p>really don’t like: I can’t stand the wind.</p></div>
+<div class="box"><h3>look forward to</h3><p>be happy about something in the future</p></div>
+</div></section>
+
+<section><h2>Finish the sentences</h2><p class="in">Choose a phrase, then choose a gap. Is each sentence true for you?</p><div class="bank" id="bank"></div><div id="gaps"></div></section>
+
+<section><h2>Real or fake?</h2><p class="in">Read about these winter habits. What do you think: is it real?</p><div class="g3" id="facts"></div></section>
+
+<section><h2>The night with no lights</h2><p class="in">This is your story. Choose what you do and tell me more.</p><div id="story"></div></section>
+
+<section><h2>Your turn to ask</h2><p class="in">Ask me a question about each thing. Find three things we both like.</p>
+<div class="g3">
+<div class="box"><h3>winter food</h3><p>favorite soup, hot drinks</p></div>
+<div class="box"><h3>last weekend</h3><p>where, who with, what</p></div>
+<div class="box"><h3>childhood winters</h3><p>snow, games, school</p></div>
+<div class="box"><h3>films and series</h3><p>now, in your life</p></div>
+<div class="box"><h3>this evening</h3><p>plans, dinner</p></div>
+<div class="box"><h3>a winter trip</h3><p>dream place, mountains or sea</p></div>
+</div></section>
+
+<section><h2>Let’s chat</h2><p class="in">Take a card and talk for one minute. Then ask me the same question.</p><div class="talk" id="talk" aria-live="polite"></div><button class="go" id="next">Next card</button>
+<p class="help"><b>Need time to think?</b> Let me think… · It depends. · That’s a good question! · What about you?</p></section>
+
+<section><h2>My perfect winter evening</h2><p class="in">Choose one thing in each line. Then describe your evening to me.</p><div id="plan"></div>
+<p class="help"><b>Start like this:</b> On my perfect winter evening, I stay in and… · First… · After that… · I don’t feel like…</p></section>
+</div>
+<script>
+const $=s=>document.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const pick=(box,b)=>{box.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on')};
+[['tea','hot chocolate'],['snow','rain'],['a book','a series'],['a long walk','a long bath'],['cook at home','order food'],['early morning','late night'],['a quiet evening','a noisy party'],['too cold','too hot']].forEach(p=>{const r=E('div','pair');p.forEach((t,i)=>{const b=E('button','opt',t);b.onclick=()=>pick(r,b);r.append(b);if(!i)r.append(E('span','','or'))});$('#pairs').append(r)});
+let sel=null;const S=[['It’s −10 today. You need to ___!','wrap up warm'],['I’m so tired. Let’s ___ tonight and watch something.','stay in'],['I ___ dark mornings. They’re terrible!','can’t stand'],['We ___ our trip to the mountains. It’s in two weeks!','look forward to'],['I don’t ___ cooking. Let’s order a pizza.','feel like'],['On Sunday I usually ___ at home with my cat.','chill out']];
+['stay in','feel like','wrap up warm','look forward to','chill out','can’t stand'].forEach(t=>{const b=E('button','',t);b.onclick=()=>{document.querySelectorAll('#bank .sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b};$('#bank').append(b)});
+S.forEach(([t,a])=>{const l=E('div','ln',t.replace('___','<button class="gap">&nbsp;</button>')),g=l.querySelector('.gap');g.onclick=()=>{if(!sel||g.classList.contains('ok'))return;if(sel.textContent===a){g.textContent=a;g.classList.add('ok');sel.classList.add('used');sel.classList.remove('sel');sel=null}else{g.classList.add('no');setTimeout(()=>g.classList.remove('no'),600)}};$('#gaps').append(l)});
+[['In Norway and Denmark, babies often sleep outside in winter.',1,'Real! Parents think fresh air is good for them. The babies are wrapped up warm.'],['In Finland, people sit in a hot sauna and then swim in an icy lake.',1,'Real! Many people say they feel great after it.'],['In Canada, schools close every day when it snows.',0,'Fake! Snow is normal there. Schools only close in very bad weather.'],['In Japan, some monkeys take hot baths in winter.',1,'Real! Snow monkeys in Nagano sit in hot springs to get warm.'],['In Iceland, people don’t eat ice cream in winter.',0,'Fake! Icelanders love ice cream all year, even in the snow.'],['In Sweden, there is a hotel made of ice.',1,'Real! Guests sleep in warm sleeping bags. It’s about −5 in the rooms.']].forEach(([t,r,x])=>{const c=E('div','box fact',`<p>${t}</p><small>${x}</small><div class="b"><button>Real</button><button>Fake</button></div>`);c.querySelectorAll('.b button').forEach((b,i)=>b.onclick=()=>{if(c.classList.contains('done'))return;const bs=c.querySelectorAll('.b button');bs[r?0:1].classList.add('r');if((i===0)!==!!r)b.classList.add('x');c.classList.add('done')});$('#facts').append(c)});
+const T=[['It’s Friday evening. It’s snowing. You’re at home, and suddenly all the lights go out. What do you do first?',['Look for candles','Call a friend','Go to bed']],['Your phone is at 4%. You can do only one thing with it. What do you do?',['Send a message','Take a photo','Use the light']],['Someone knocks on the door. It’s your neighbor. You don’t know each other well. What do you say?',['“Come in!”','“Who is it?”','Nothing. I stay quiet.']],['Your neighbor has a cake, a guitar and a very big dog. What happens next?',['We eat and sing','I play with the dog','We tell scary stories']],['The lights come back at midnight. How does your story end? Tell me everything from the beginning: “Last Friday…”',[]]];
+T.forEach(([t,o],i)=>{const s=E('div','step'+(i?'':' on'),`<p class="t">${t}</p>`),g=E('div','g3');o.forEach(x=>{const b=E('button','opt',x);b.onclick=()=>pick(g,b);g.append(b)});s.append(g);const b=E('button','go',i<T.length-1?'What happens next?':'Start again');b.onclick=()=>{s.classList.remove('on');$('#story').children[(i+1)%T.length].classList.add('on')};s.append(b);$('#story').append(s)});
+const Q=['What was the best thing about this week?','What do you do when you can’t sleep?','What food makes you feel at home?','Have you ever been really, really cold? What happened?','What is the best place for a coffee in Belgrade?','What did you love doing in winter when you were a child?','You have a free day tomorrow. What will you do?','What small thing made you smile this week?','What can’t you stand about winter?','Who is the coziest person you know? Why?','Which film can you watch again and again?','What are you looking forward to this month?'];let q=0;const show=()=>$('#talk').textContent=Q[q];show();$('#next').onclick=()=>{q=(q+1)%Q.length;show()};
+[['Where?',['on the sofa','in a small café','in a house in the mountains']],['Who with?',['alone','with a pet','with family','with old friends']],['Food?',['soup','pizza','something sweet','cheese and fruit']],['What do you do?',['watch a film','play a board game','read','talk all night']]].forEach(([h,o])=>{const r=E('div','row',`<h3>${h}</h3>`),d=E('div','o');o.forEach(x=>{const b=E('button','opt',x);b.onclick=()=>pick(d,b);d.append(b)});r.append(d);$('#plan').append(r)});
+</script></body></html>
