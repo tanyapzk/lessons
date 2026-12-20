@@ -43,10 +43,11 @@ section{max-width:1120px;margin:0 auto;padding:34px 24px 46px}
 .win span{display:none;line-height:1.22;font-size:16px}.win b{display:block;font-size:20px;margin-bottom:2px}
 .win.on{background:#ffe3a1}.win.on svg{width:76px;height:76px}.win.on span{display:block;margin-top:5px}
 /* match */
-.match{position:relative;display:grid;grid-template-columns:230px 1fr;justify-content:space-between;column-gap:230px}
+.match{position:relative;display:grid;--g:72px;grid-template-columns:220px 480px;justify-content:center;column-gap:var(--g)}
 .match svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .col{display:grid;gap:9px}.m{background:#fff;border:2px solid #bfd3e3;border-radius:10px;padding:9px 16px;text-align:left;font-weight:700;height:49px}
 .col:first-of-type .m{text-align:center}
+.m.join{position:relative;z-index:1}.col:first-of-type .m.join{border-right:0;border-radius:10px 0 0 10px;text-align:right;padding-right:5px;color:var(--pine)}.col:last-of-type .m.join{border-left:0;border-radius:0 10px 10px 0;margin-left:calc(-1*var(--g));padding-left:5px}
 .m.sel{border-color:var(--red);background:#fdecee}.m.ok{border-color:var(--pine);background:#e2f1ea}.m.no{animation:sh .3s}
 @keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 /* facts */
@@ -94,7 +95,7 @@ h3{margin:0 0 10px;font-size:22px}ul{margin:0;padding-left:22px}li{margin-bottom
 .tree svg{width:100%;height:610px}.orn{cursor:pointer}.orn circle{transition:.3s}.orn.on circle{fill:var(--gold);filter:drop-shadow(0 0 9px #ffdc8a)}
 .ask{min-height:210px;display:flex;align-items:center;font:600 34px/1.25 "Sansita Swashed",serif;color:var(--ink)}
 footer{position:relative;z-index:1;text-align:center;color:#fff;font:600 26px "Sansita Swashed";padding:10px 20px 70px}
-@media(max-width:900px){h2{font-size:36px}.tt,.two,.story,.song,.tree{grid-template-columns:1fr}.wins,.facts,.fix,.gifts{grid-template-columns:1fr 1fr}.match{grid-template-columns:1fr 1.5fr;column-gap:44px}.m{height:74px;padding:6px 8px;font-size:16px}.q{grid-template-columns:1fr}.ln{white-space:normal;flex-wrap:wrap}.card{padding:26px 16px}.win{height:240px}.tree svg{height:auto}.bar strong{min-width:0}}
+@media(max-width:900px){h2{font-size:36px}.tt,.two,.story,.song,.tree{grid-template-columns:1fr}.wins,.facts,.fix,.gifts{grid-template-columns:1fr 1fr}.match{grid-template-columns:1fr 1.5fr;--g:30px}.m{height:74px;padding:6px 8px;font-size:16px}.q{grid-template-columns:1fr}.ln{white-space:normal;flex-wrap:wrap}.card{padding:26px 16px}.win{height:240px}.tree svg{height:auto}.bar strong{min-width:0}}
 @media(prefers-reduced-motion:reduce){.b{animation:none}html{scroll-behavior:auto}}
 </style></head><body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -106,7 +107,7 @@ footer{position:relative;z-index:1;text-align:center;color:#fff;font:600 26px "S
 
 <section id="windows"><h2>Look in the windows</h2><p class="lead">You can see these things in American homes in December. What are they? What do people do with them? Tell me first, then we turn on the light.</p><div class="card"><div class="grid wins" id="wins"></div></div></section>
 
-<section id="match"><h2>What do people do?</h2><p class="lead">Connect the two parts.</p><div class="card"><div class="match" id="mt"><svg></svg><div class="col"></div><div class="col"></div></div><p class="say"><b>Tell me:</b> Which of these do you do at home? Which one did you see for the first time in America?</p></div></section>
+<section id="match"><h2>What do people do?</h2><p class="lead">Connect the two parts. The right pairs go down and make one phrase.</p><div class="card"><div class="match" id="mt"><svg></svg><div class="col"></div><div class="col"></div></div><p class="say"><b>Tell me:</b> Which of these do you do at home? Which one did you see for the first time in America?</p></div></section>
 
 <section id="facts"><h2>Real or fake?</h2><p class="lead">Some of these stories are true. Some I made up. Can you catch me?</p><div class="card"><div class="grid facts" id="fc"></div></div></section>
 
@@ -166,9 +167,14 @@ const bow=(x,y)=>`<path d="M${x} ${y}l-15-9v18zM${x} ${y}l15-9v18z" fill="${R}"/
 ].forEach(w=>{const b=mk($('#wins'),'button','win',`<svg viewBox="0 0 100 100" aria-hidden="true">${w[2]}</svg><span><b>${w[0]}</b>${w[1]}</span>`);b.setAttribute('aria-label','Window');b.onclick=()=>{const o=b.classList.toggle('on');b.setAttribute('aria-label',o?w[0]+': '+w[1]:'Window')}});
 // match
 (()=>{const P=[['hang','the stockings by the fireplace'],['wrap','the presents in colorful paper'],['decorate','the tree with lights and ornaments'],['build','a gingerbread house'],['sing','Christmas carols'],['leave','cookies and milk for Santa'],['stay up','late on Christmas Eve'],['exchange','gifts with friends']];
-const [A,B]=document.querySelectorAll('#mt .col'),svg=$('#mt svg'),done=[];let s={};
-const draw=()=>{const o=$('#mt').getBoundingClientRect();svg.innerHTML=done.map(([a,b])=>{const p=a.getBoundingClientRect(),q=b.getBoundingClientRect();return `<line x1="${p.right-o.left}" y1="${p.top+p.height/2-o.top}" x2="${q.left-o.left}" y2="${q.top+q.height/2-o.top}" stroke="${G}" stroke-width="4" stroke-linecap="round"/>`}).join('')};addEventListener('resize',draw);
-const add=(col,t,i,k)=>{const b=mk(col,'button','m',t);b.onclick=()=>{if(b.classList.contains('ok'))return;s[k]?.el.classList.remove('sel');s[k]={el:b,i};b.classList.add('sel');if(s.a&&s.b){const x=s.a,y=s.b;s={};[x,y].forEach(e=>e.el.classList.remove('sel'));if(x.i===y.i){[x,y].forEach(e=>e.el.classList.add('ok'));done.push([x.el,y.el]);draw()}else[x,y].forEach(e=>{e.el.classList.add('no');setTimeout(()=>e.el.classList.remove('no'),320)})}}};
+const [A,B]=document.querySelectorAll('#mt .col'),svg=$('#mt svg');let s={};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// a correct pair: line first, then both parts slide down and join into one phrase
+const join=(a,b)=>{const o=$('#mt').getBoundingClientRect(),p=a.getBoundingClientRect(),q=b.getBoundingClientRect(),l=document.createElementNS('http://www.w3.org/2000/svg','line');
+Object.entries({x1:p.right-o.left,y1:p.top+p.height/2-o.top,x2:q.left-o.left,y2:q.top+q.height/2-o.top,stroke:G,'stroke-width':4,'stroke-linecap':'round'}).forEach(([k,v])=>l.setAttribute(k,v));svg.append(l);
+setTimeout(()=>{l.remove();const all=[...document.querySelectorAll('#mt .m')],was=all.map(e=>e.getBoundingClientRect());A.append(a);B.append(b);a.classList.add('join');b.classList.add('join');
+if(!calm)all.forEach((e,i)=>{const n=e.getBoundingClientRect(),x=was[i].left-n.left,y=was[i].top-n.top;if(x||y)e.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:550,easing:'cubic-bezier(.2,.8,.2,1)'})})},450)};
+const add=(col,t,i,k)=>{const b=mk(col,'button','m',t);b.onclick=()=>{if(b.classList.contains('ok'))return;s[k]?.el.classList.remove('sel');s[k]={el:b,i};b.classList.add('sel');if(s.a&&s.b){const x=s.a,y=s.b;s={};[x,y].forEach(e=>e.el.classList.remove('sel'));if(x.i===y.i){[x,y].forEach(e=>e.el.classList.add('ok'));join(x.el,y.el)}else[x,y].forEach(e=>{e.el.classList.add('no');setTimeout(()=>e.el.classList.remove('no'),320)})}}};
 P.forEach((p,i)=>add(A,p[0],i,'a'));[3,6,0,5,7,2,4,1].forEach(i=>add(B,P[i][1],i,'b'))})();
 // facts
 [['In the 1600s, Christmas was against the law in Boston.',1,'People who celebrated had to pay five shillings.'],['Some families hide a pickle ornament in the tree.',1,'The first child who finds it gets an extra present.'],['Every US president has to wear a Santa hat on December 24.',0,'No such rule. I made it up.'],['A department store invented Rudolph, the reindeer with a red nose.',1,'He was in a free children’s book in 1939.'],['In the US, it is illegal to sell candy canes after January 1.',0,'You can buy them, and they’re cheaper!'],['The US and Canadian military “follow” Santa on a map every Christmas Eve.',1,'It’s called NORAD Tracks Santa. Kids can call and ask where he is.'],['The first Christmas tree in the White House was a cactus.',0,'A funny picture, but no.'],['People first sang “Silent Night” with a guitar.',1,'It was in a small church in Austria, in 1818.']].forEach(f=>{const d=mk($('#fc'),'div','fact',`<p>${f[0]}</p><div class="r"><button>Real</button><button>Fake</button></div>`);d.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const ok=(i===0)===!!f[1];d.classList.add(f[1]?'t':'f');d.querySelector('.r').outerHTML=`<small><b>${ok?'Yes! ':'No! '}It’s ${f[1]?'real':'fake'}.</b>${f[2]}</small>`})});
