@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Alone: The Safety Audit</title>
+<link rel="icon" type="image/png" href="../icons/favicon.png">
+<link rel="apple-touch-icon" href="../icons/touch.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F3EC;--ink:#2B1720;--mute:#6C5B64;--line:#E2D8CB;--red:#AE1E3B;--deep:#86132B;--green:#1F6350;--gold:#F4BC45;--ice:#DBEAF6;--blush:#FBE1E2;--mint:#D8EEE3;--cream:#FFF0CC}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 20px/1.45 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.d{font-family:Caprasimo,Georgia,serif;font-weight:400;margin:0;line-height:1.08}
+button{font:inherit;color:inherit;cursor:pointer}[hidden]{display:none!important}p{margin:0}
+.wrap{max-width:1560px;margin:0 auto;padding:0 28px}
+.tape{height:46px;background:repeating-linear-gradient(-45deg,var(--gold) 0 34px,var(--deep) 34px 68px);display:grid;place-items:center;overflow:hidden}
+.tape span{background:var(--gold);color:var(--deep);font:800 17px/1 Figtree;letter-spacing:.18em;padding:7px 18px;border-radius:6px;white-space:nowrap}
+.hero{background:var(--green);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:center;padding-top:52px;padding-bottom:52px}
+.hero h1{font-size:clamp(60px,8vw,124px);line-height:.95;margin-bottom:24px}.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{font-size:25px;max-width:660px;color:#DDF0E6}
+section{padding:58px 0}section+section{border-top:2px solid var(--line)}
+h2{font-size:clamp(38px,3.9vw,56px);margin-bottom:10px;display:flex;align-items:center;gap:18px}
+h2 b{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:12px;background:var(--red);color:#fff;font-size:28px;font-weight:400;line-height:1}
+.lead{font-size:21px;color:var(--mute);margin-bottom:22px}
+.ph{width:100%;height:100%;border:3px dashed #B9A88F;border-radius:14px;background:#EFE7DA;color:#5D4D3A;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:10px;font-size:16px;line-height:1.3}
+.ph b{font-size:24px;line-height:1.1}
+.im{display:block;width:100%;border-radius:14px;overflow:hidden;background:#fff}
+.im img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .im{height:460px;background:none}.hero .im.has{display:grid;place-items:center}.hero .im.has img{width:auto;max-width:100%;height:460px;border-radius:22px;object-fit:contain}
+.ask{background:var(--green);color:#fff;border-radius:20px;padding:18px 26px;margin-top:20px;display:flex;flex-wrap:wrap;gap:8px 44px;font-size:21px;font-weight:600}
+.card{background:#fff;border:2px solid var(--line);border-radius:20px}
+.btn{border:2px solid var(--ink);background:none;border-radius:12px;padding:11px 22px;font-weight:700;font-size:18px;line-height:1.2}
+.btn:hover{background:var(--ink);color:#fff}
+.o{border:2px solid var(--line);background:var(--bg);border-radius:11px;padding:7px 14px;font-weight:600;font-size:18px;line-height:1.3;text-align:center}
+.o:hover{border-color:var(--ink)}.o.ok{background:var(--mint);border-color:var(--green)}.o.bad{background:var(--blush);border-color:var(--red)}
+.shake{animation:sh .4s}@keyframes sh{0%,100%{transform:none}25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.say{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px;align-items:center}.say>b{margin-right:4px}
+.tg{background:#fff;border:2px solid var(--line);border-radius:10px;padding:7px 14px;font-weight:700;font-size:19px;line-height:1.3}
+.now{border-radius:22px;background:var(--ice);padding:24px 26px;display:flex;flex-direction:column;justify-content:center;gap:12px}.now h3{font-size:28px}.now p{background:#fff;border-radius:12px;padding:10px 16px;font-weight:600;line-height:1.35}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+
+/* 1 warm-up */
+.qs4{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.qs4 .card{padding:24px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px;text-align:center}.qs4 .d{font-size:27px;text-wrap:balance}.qs4 span:last-child{color:var(--mute);line-height:1.35}
+
+/* 2 plot */
+.plot{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pl{padding:10px;display:grid;gap:10px;text-align:left;position:relative}.pl .im{height:230px}
+.pl .cap{min-height:62px;border-radius:12px;background:var(--bg);display:flex;align-items:center;gap:12px;padding:8px 14px;font-weight:700;line-height:1.3;color:var(--mute)}
+.pl .cap i{flex:none;font:400 26px/1 Caprasimo;color:var(--line);width:26px;text-align:center}
+.pl:hover{border-color:var(--ink)}.pl.on{border-color:var(--green);cursor:default}.pl.on .cap{background:var(--mint);color:var(--ink)}.pl.on .cap i{color:var(--green)}
+.pl .cap em{font-style:normal;color:var(--red)}
+
+/* 3 hazards */
+.hz{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.h{padding:10px;display:grid;gap:9px;align-content:start}.h .im{height:190px}.h .t{font-weight:800;text-align:center;line-height:1.25;min-height:50px;display:grid;place-items:center}
+.h .os{display:grid;grid-template-columns:1fr 1fr;gap:7px}.h .o{font-size:16px;padding:6px 4px}
+.h.done{border-color:var(--green)}
+
+/* 4 video */
+.vid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start}
+.vf{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000}.vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vw{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.vq{display:grid;gap:10px}.pk{padding:12px 18px}.pk .q{font-weight:700;line-height:1.35;margin-bottom:8px;display:flex;gap:10px;align-items:baseline}.pk .q i{font-style:normal;font-size:15px;font-weight:800;color:var(--red);background:var(--blush);border-radius:8px;padding:2px 8px;flex:none}
+.pk .os{display:flex;flex-wrap:wrap;gap:7px}.pk .o{font-size:17px;padding:6px 12px;text-align:left}
+
+/* 5 risk */
+.risk{display:grid;grid-template-columns:2fr 1fr;gap:22px}
+.rt{display:grid;gap:8px}.rh,.rr{display:grid;grid-template-columns:1fr 250px 250px 100px;gap:10px;align-items:center}
+.rh{font-weight:800;color:var(--mute);font-size:16px;padding:0 12px;text-transform:uppercase;letter-spacing:.06em}
+.rr{padding:7px 10px 7px 18px}.rr>span{font-weight:700;line-height:1.25}.rr .g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.rr .o{font-size:16px;padding:7px 2px}
+.rr .o.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.lv{border-radius:10px;padding:8px 4px;text-align:center;font-weight:800;font-size:16px;background:var(--bg);color:var(--mute)}
+.lv.l0{background:var(--mint);color:var(--green)}.lv.l1{background:var(--cream);color:#8A5A00}.lv.l2{background:var(--red);color:#fff}
+.pro{background:var(--cream);border-radius:22px;padding:24px 26px;display:flex;flex-direction:column;gap:10px}.pro h3{font-size:28px;margin-bottom:4px}
+.pro li{background:#fff;border-radius:12px;padding:9px 15px;font-weight:700;line-height:1.3}.pro ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pro li small{display:block;font-weight:500;color:var(--mute);font-size:17px}
+
+/* 6 controls */
+.ctl{display:grid;gap:10px;justify-items:center}
+.c{border:0;border-radius:18px;padding:16px 26px;display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:center;text-align:left;color:#fff;min-height:92px}
+.c .d{font-size:30px}.c small{display:block;font:600 17px/1.3 Figtree;opacity:.85;margin-top:4px}
+.c .x{font-size:20px;font-weight:600;line-height:1.35}.c .x i{font-style:normal;opacity:.7}
+.c:nth-child(1){width:100%;background:var(--green)}.c:nth-child(2){width:93%;background:#2F7A63}.c:nth-child(3){width:86%;background:#C98F14}.c:nth-child(4){width:79%;background:var(--red)}.c:nth-child(5){width:72%;background:var(--deep)}
+.ends{display:flex;justify-content:space-between;font-weight:800;color:var(--mute);font-size:17px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.06em}
+
+/* 7 grammar */
+.gr{display:grid;grid-template-columns:420px 1fr;gap:22px}
+.rule{background:var(--cream);border-radius:22px;padding:24px;display:grid;gap:10px;align-content:start}.rule h3{font-size:28px}
+.rule div{background:#fff;border-radius:12px;padding:10px 15px;line-height:1.3}.rule b{display:block}.rule span{color:var(--mute);font-size:17px}
+.gq{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gq .pk{padding:14px 18px}.gq .s{font-weight:600;line-height:1.4;margin-bottom:10px}.gq .s u{text-decoration:none;display:inline-block;min-width:120px;border-bottom:3px solid var(--gold);text-align:center;color:var(--green);font-weight:800}
+
+/* 8 five whys */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.chain{display:grid;gap:8px;align-content:start}
+.ev{background:var(--red);color:#fff;border-radius:18px;padding:18px 22px;font:400 27px/1.2 Caprasimo}
+.lk{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;border-radius:14px;padding:10px 16px;background:#fff;border:2px dashed var(--line);min-height:62px;color:var(--mute)}
+.lk b{font:400 20px/1 Caprasimo;color:var(--red)}.lk.on{border:2px solid var(--green);background:var(--mint);color:var(--ink);font-weight:700}
+.pool{display:grid;gap:9px;align-content:start}.pool .o{text-align:left;font-size:19px;padding:12px 16px;background:#fff}
+.root{background:var(--ice);border-radius:18px;padding:18px 22px;display:grid;gap:8px}.root h3{font-size:25px}.root p{line-height:1.4}
+
+/* 9 liability */
+.law{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.art{padding:26px 30px}.art .k{font-weight:800;color:var(--red);font-size:16px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}.art h3{font-size:32px;margin-bottom:12px}.art p{font-size:21px;line-height:1.6;margin-bottom:12px}
+.w{border:0;background:var(--cream);border-bottom:3px solid var(--gold);border-radius:6px 6px 0 0;padding:0 6px;font-weight:800;line-height:1.3}.w:hover,.w.on{background:var(--gold)}
+.side{display:grid;grid-template-rows:auto auto 1fr;gap:16px}.side .im{height:250px}
+.gl{background:var(--cream);border-radius:20px;padding:18px 24px;min-height:120px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:6px}.gl b{font:400 26px/1.15 Caprasimo}.gl span{font-size:19px;line-height:1.4}
+.hot{background:var(--green);color:#fff;border-radius:20px;padding:18px 22px;display:grid;grid-template-columns:110px 1fr 110px;gap:16px;align-items:center;text-align:center;min-height:150px}
+.hot small{display:block;font:600 16px/1.2 Figtree;color:#CDE8DA;margin-bottom:8px}.hot span{font:400 26px/1.2 Caprasimo;text-wrap:balance}.hot .btn{border-color:#fff;background:#fff;color:var(--green);padding:9px 6px}.hot .btn:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+
+/* 10 year */
+.yr{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.y{border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}.y h3{font-size:27px}.y p{background:#fff;border-radius:12px;padding:10px 14px;font-weight:600;line-height:1.35}
+.y:nth-child(1){background:var(--mint)}.y:nth-child(2){background:var(--cream)}.y:nth-child(3){background:var(--ice)}.y:nth-child(4){background:var(--blush)}
+.yrw{display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:stretch}.yrw .im{height:100%;min-height:300px}
+
+@media(max-width:1200px){.rh,.rr{grid-template-columns:1fr 230px 230px 100px}.risk{grid-template-columns:1fr}}
+@media(max-width:1000px){.hero .wrap,.two,.vid,.gr,.why,.law,.qs4,.yrw{grid-template-columns:1fr}.plot,.hz,.yr,.gq{grid-template-columns:1fr 1fr}.rh{display:none}.rr{grid-template-columns:1fr 1fr;padding:12px}.rr>span{grid-column:1/-1}.c{grid-template-columns:1fr;gap:6px;width:100%!important}.hero .im{height:340px}.yrw .im{height:300px}}
+@media(max-width:600px){.plot,.hz,.yr,.gq{grid-template-columns:1fr}.rr{grid-template-columns:1fr}.hot{grid-template-columns:1fr 1fr}.hot>div{grid-column:1/-1;order:-1}.art{padding:20px}.tape span{font-size:13px}}
+@media(min-width:1001px){body{zoom:.84}section{padding:36px 0}.hero .wrap{padding-top:36px;padding-bottom:36px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><div><h1>Home Alone: <em>The Safety Audit</em></h1><p>Kevin's house has some serious safety issues. Time for an inspection, and then a look back at your own year.</p></div><span class="im"><span class="ph"><b>Картинка 1</b>Кевин хлопает себя по щекам (постер)</span></span></div></header>
+<div class="tape"><span>CAUTION · SAFETY INSPECTION IN PROGRESS · CAUTION</span></div>
+
+<section><div class="wrap"><h2>Is it even a Christmas movie?</h2><p class="lead">Let's start with the movie itself. Tell me what you think.</p>
+<div class="qs4">
+<div class="card"><span class="d">Did you grow up with it?</span><span>When did you first see it? In Russian or in English?</span></div>
+<div class="card"><span class="d">Why every New Year's?</span><span>Back home, it's on TV every year. Why do you think it became a tradition?</span></div>
+<div class="card"><span class="d">Christmas or action?</span><span>Is it a Christmas movie, a comedy, or an action movie?</span></div>
+<div class="card"><span class="d">Does it hold up?</span><span>Would you watch it today? What would feel old or strange now?</span></div>
+<div class="card"><span class="d">Whose side are you on?</span><span>Kevin, his mom, or the burglars? Who's the real problem here?</span></div>
+<div class="card"><span class="d">Home alone at eight</span><span>Were you ever left alone as a kid? How old were you?</span></div>
+</div>
+<div class="say"><b>You can say:</b><span class="tg">It's a classic.</span><span class="tg">It brings back memories.</span><span class="tg">It hasn't aged well.</span><span class="tg">It still cracks me up.</span><span class="tg">It's just not Christmas without it.</span></div></div></section>
+
+<section><div class="wrap"><h2>The plot in 60 seconds</h2><p class="lead">What happens first? Tap the pictures in the right order. Then tell me the whole story in your own words.</p>
+<div class="plot" id="plot">
+<button class="card pl" data-i="0"><span class="im"><span class="ph"><b>Картинка 2</b>Семья бежит по аэропорту</span></span><span class="cap"><i>?</i><span>The family <em>oversleeps</em> and <em>rushes</em> to the airport.</span></span></button>
+<button class="card pl" data-i="1"><span class="im"><span class="ph"><b>Картинка 3</b>Кевин один в пустом доме</span></span><span class="cap"><i>?</i><span>Kevin wakes up and realizes he's been <em>left behind</em>.</span></span></button>
+<button class="card pl" data-i="2"><span class="im"><span class="ph"><b>Картинка 4</b>Кевин в магазине</span></span><span class="cap"><i>?</i><span>He learns to <em>fend for himself</em>. He even does the grocery shopping.</span></span></button>
+<button class="card pl" data-i="3"><span class="im"><span class="ph"><b>Картинка 5</b>Грабители в фургоне</span></span><span class="cap"><i>?</i><span>Two burglars are <em>casing</em> the houses on his street.</span></span></button>
+<button class="card pl" data-i="4"><span class="im"><span class="ph"><b>Картинка 6</b>Кевин расставляет ловушки</span></span><span class="cap"><i>?</i><span>Kevin <em>booby-traps</em> the whole house.</span></span></button>
+<button class="card pl" data-i="5"><span class="im"><span class="ph"><b>Картинка 7</b>Семья снова вместе</span></span><span class="cap"><i>?</i><span>His mom finally <em>makes it</em> home, and the family is back together.</span></span></button>
+</div>
+<div class="say" id="plotw" hidden><b>Now retell it:</b><span class="tg">oversleep</span><span class="tg">rush</span><span class="tg">leave someone behind</span><span class="tg">fend for yourself</span><span class="tg">case a house</span><span class="tg">booby-trap</span><span class="tg">make it home</span></div></div></section>
+
+<section><div class="wrap"><h2>Walk-through: name the hazard</h2><p class="lead">You're doing the inspection. What kind of hazard is each trap? Then tell me what would happen in real life.</p>
+<div class="hz" id="hz"></div>
+<div class="ask"><span>Which trap is the most dangerous?</span><span>Have you seen any of these hazards at work?</span><span>Which one would you write up first?</span></div></div></section>
+
+<section><div class="wrap"><h2>Ask the doctor</h2><p class="lead">A real doctor watches the traps. Watch until 6:00 and answer the questions. The times will help you.</p>
+<div class="vid"><div><div class="vf"><iframe src="https://www.youtube-nocookie.com/embed/PTHPxaql_Ws?start=0&amp;end=360&amp;rel=0" title="Doctor Reacts To Home Alone Injuries" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="vw"><span class="tg">a sprain</span><span class="tg">a laceration</span><span class="tg">a puncture wound</span><span class="tg">a fracture</span><span class="tg">a third-degree burn</span><span class="tg">a concussion</span><span class="tg">to get the wind knocked out of you</span><span class="tg">a tetanus shot</span></div></div>
+<div class="vq" id="vq"></div></div></div></section>
+
+<section><div class="wrap"><h2>Rate the risk</h2><p class="lead">How likely is it, and how bad would it be? Rate each trap and explain your choice like you would at work.</p>
+<div class="risk"><div class="rt" id="rt"><div class="rh"><span>Trap</span><span>Likelihood</span><span>Severity</span><span>Risk</span></div></div>
+<div class="pro"><h3>Say it like a pro</h3><ul>
+<li>a hazard vs. a risk<small>The ice is the hazard. The chance that someone falls and gets hurt is the risk.</small></li>
+<li>This poses a serious risk of…<small>The open stairs pose a serious risk of falls.</small></li>
+<li>It's unlikely, but the consequences would be severe.</li>
+<li>That's an accident waiting to happen.</li>
+<li>This needs to be addressed right away.</li>
+<li>a near miss<small>Nobody got hurt this time, but somebody almost did.</small></li>
+</ul></div></div></div></section>
+
+<section><div class="wrap"><h2>Fix it: the hierarchy of controls</h2><p class="lead">Kevin's family is back, and the house needs to be safe again. Tap each level to see an example. Then suggest a fix for every trap.</p>
+<div class="ends" style="justify-content:center"><span>Most effective</span></div>
+<div class="ctl" id="ctl">
+<button class="c"><span><span class="d">Elimination</span><small>Get rid of the hazard.</small></span><span class="x"><i>Tap to see an example</i></span></button>
+<button class="c"><span><span class="d">Substitution</span><small>Use something safer instead.</small></span><span class="x"><i>Tap to see an example</i></span></button>
+<button class="c"><span><span class="d">Engineering controls</span><small>Put something between people and the hazard.</small></span><span class="x"><i>Tap to see an example</i></span></button>
+<button class="c"><span><span class="d">Administrative controls</span><small>Change the rules and the way people work.</small></span><span class="x"><i>Tap to see an example</i></span></button>
+<button class="c"><span><span class="d">PPE</span><small>Protect the person.</small></span><span class="x"><i>Tap to see an example</i></span></button>
+</div>
+<div class="ends" style="justify-content:center;margin-top:10px"><span>Least effective</span></div>
+<div class="ask"><span>Why is PPE the last line of defense?</span><span>Which level do companies use most? Why?</span><span>What's the hardest hazard to fix at your job?</span></div></div></section>
+
+<section><div class="wrap"><h2>What should have happened</h2><p class="lead">Talk about the past like an investigator. Choose the right form.</p>
+<div class="gr"><div class="rule"><span class="im"><span class="ph"><b>Картинка 16</b>Мама в самолёте понимает, что Кевина забыли</span></span><h3>Looking back</h3>
+<div><b>should have + V3</b><span>It was the right thing to do, but it didn't happen.</span></div>
+<div><b>must have + V3</b><span>I'm almost sure it happened.</span></div>
+<div><b>could have + V3</b><span>It was possible, but it didn't happen.</span></div>
+<div><b>can't have + V3</b><span>I'm almost sure it didn't happen.</span></div>
+<div><b>If + had + V3, … would have + V3</b><span>An imagined past with a different result.</span></div></div>
+<div><div class="gq" id="gq"></div>
+<div class="ask"><span>Now you: three things the McCallisters should have done differently.</span><span>What could have gone wrong for Kevin?</span></div></div></div></div></section>
+
+<section><div class="wrap"><h2>Five whys</h2><p class="lead">How do you leave a child behind? Find the root cause. Tap the answers in order, starting from the top.</p>
+<div class="why"><div class="chain" id="chain"><div class="ev">An eight-year-old was left home alone for three days.</div></div>
+<div class="pool" id="pool"></div></div>
+<div class="root" id="root" hidden style="margin-top:18px"><h3>So what's the root cause?</h3><p>The storm started it, but storms happen. Is the real problem the weather, or the fact that there was no backup plan and nobody checked? And one contributing factor: Kevin was sleeping alone in the attic that night as a punishment.</p></div>
+<div class="two" style="margin-top:18px"><span class="im"><span class="ph"><b>Картинка 17</b>Утренний хаос в доме</span></span><div class="now"><h3>Your findings</h3><p>On the morning of the trip, …</p><p>The root cause was…</p><p>Contributing factors included…</p><p>To prevent this from happening again, we recommend…</p></div></div></div></section>
+
+<section><div class="wrap"><h2>Who's liable?</h2><p class="lead">Could the burglars sue? Read about a real case. Tap the yellow words to check them.</p>
+<div class="law"><div class="card art"><div class="k">A real case · Iowa, 1971</div><h3>The farmhouse and the shotgun</h3>
+<p>Edward Briney owned an empty farmhouse. People kept breaking in, so he set up a <button class="w" data-g="0">spring gun</button>: a shotgun connected to a bedroom door.</p>
+<p>One night, Marvin Katko broke in to steal old bottles. He opened the door, and the gun shot him in the leg. He <button class="w" data-g="1">sued</button> Briney.</p>
+<p>Katko was a <button class="w" data-g="2">trespasser</button> and a thief, but he won. The court said you can't use <button class="w" data-g="3">deadly force</button> to protect property, only people. Briney was found <button class="w" data-g="4">liable</button> and had to pay $30,000 in <button class="w" data-g="5">damages</button>.</p>
+<p>The case is still taught in American law schools. In the US, you generally can't set traps like this, even in your own home.</p></div>
+<div class="side"><span class="im"><span class="ph"><b>Картинка 18</b>Дом снаружи, зимой</span></span><div class="gl" id="gl"><span>Tap a yellow word.</span></div>
+<div class="hot"><button class="btn" id="hp">Back</button><div><small id="hn"></small><span id="ht"></span></div><button class="btn" id="hx">Next</button></div></div></div>
+<div class="say"><b>You can say:</b><span class="tg">They had it coming.</span><span class="tg">That's taking it too far.</span><span class="tg">Legally speaking, …</span><span class="tg">I can see both sides.</span><span class="tg">Where do you draw the line?</span></div></div></section>
+
+<section><div class="wrap"><h2>My 2026 incident report</h2><p class="lead">The year is almost over. Let's write your report, but this time it's about you.</p>
+<div class="yrw"><span class="im"><span class="ph"><b>Картинка 19</b>Кевин один у ёлки / уютная ёлка</span></span><div class="yr">
+<div class="y"><h3>Wins</h3><p>What are you most proud of this year?</p><p>What went better than you expected?</p></div>
+<div class="y"><h3>Near misses</h3><p>What almost went wrong?</p><p>When did you get lucky?</p></div>
+<div class="y"><h3>Lessons learned</h3><p>What would you do differently?</p><p>What did this year teach you?</p></div>
+<div class="y"><h3>Action plan for 2027</h3><p>What will you start, stop, or keep doing?</p><p>Who will hold you accountable?</p></div>
+</div></div>
+<div class="say"><b>You can say:</b><span class="tg">In hindsight, …</span><span class="tg">It was a turning point.</span><span class="tg">I'm proud that I…</span><span class="tg">I should have… sooner.</span><span class="tg">Going forward, I'm going to…</span><span class="tg">Overall, I'd call it a win.</span></div></div></section>
+<div class="tape"><span>CAUTION · HAPPY HOLIDAYS · STAY SAFE · CAUTION</span></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],el=(c,h='',t='div')=>{const e=document.createElement(t);e.className=c;e.innerHTML=h;return e};
+const mix=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const shake=e=>{e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')};
+$$('section h2').forEach((h,i)=>h.prepend(el('',i+1,'b')));
+
+/* plot */
+let pi=0;const plot=$('#plot');mix($$('#plot .pl')).forEach(c=>plot.append(c));
+$$('#plot .pl').forEach(c=>c.onclick=()=>{if(c.classList.contains('on'))return;if(+c.dataset.i!==pi)return shake(c);c.classList.add('on');c.querySelector('i').textContent=++pi;if(pi===6)$('#plotw').hidden=false});
+
+/* hazards */
+const TYPES=['Slip or trip','Burn','Struck by','Cut or puncture'];
+const TRAPS=[["Icy front steps",8,0],["A red-hot doorknob",9,1],["An iron down the laundry chute",10,2],["Paint cans on a rope",11,2],["A nail on the basement stairs",12,3],["Broken ornaments under the window",13,3],["A blowtorch behind the door",14,1],["Toy cars all over the floor",15,0]];
+const IMGS={8:`<span class="im"><span class="ph"><b>Картинка 8</b>Ледяные ступеньки</span></span>`,9:`<span class="im"><span class="ph"><b>Картинка 9</b>Раскалённая ручка двери</span></span>`,10:`<span class="im"><span class="ph"><b>Картинка 10</b>Утюг падает на голову</span></span>`,11:`<span class="im"><span class="ph"><b>Картинка 11</b>Банки с краской на верёвке</span></span>`,12:`<span class="im"><span class="ph"><b>Картинка 12</b>Гвоздь в ступеньке</span></span>`,13:`<span class="im"><span class="ph"><b>Картинка 13</b>Ёлочные игрушки под окном</span></span>`,14:`<span class="im"><span class="ph"><b>Картинка 14</b>Паяльная лампа</span></span>`,15:`<span class="im"><span class="ph"><b>Картинка 15</b>Игрушечные машинки на полу</span></span>`};
+TRAPS.forEach(([t,n,k])=>{const c=el('card h',IMGS[n]+`<div class="t">${t}</div>`),r=el('os');TYPES.forEach((y,j)=>{const b=el('o',y,'button');b.onclick=()=>{if(c.classList.contains('done'))return;if(j===k){b.classList.add('ok');c.classList.add('done')}else{b.classList.add('bad');shake(b);setTimeout(()=>b.classList.remove('bad'),700)}};r.append(b)});c.append(r);$('#hz').append(c)});
+
+/* video */
+[["0:09","When did the doctor first watch the movie?",["On VHS, when he moved to the US in 1995","In a movie theater in 1990","On TV last Christmas"]],
+["0:35","Why does aftershave burn after you shave?",["Alcohol gets into tiny tears in the skin","The skin is too dry","It has too much perfume in it"]],
+["1:17","The shelves fall on Kevin. What's the extra danger?",["Sharp wooden edges can cause a bad laceration","The paint on them is toxic","Nobody can hear him call for help"]],
+["2:20","Why does Harry squeak after he falls on the steps?",["The wind was knocked out of him","He broke his nose","He's trying not to laugh"]],
+["2:52","The iron hits Harry in the face. What could break?",["The bone around the eye","His jaw","His neck"]],
+["3:23","What should you do right after a burn?",["Run it under room-temperature water","Put ice on it right away","Cover it with butter"]],
+["4:43","You step on a nail. Why shouldn't you rush to pull it out yourself?",["It could be pressing on an artery, so you might start bleeding badly","It will hurt less tomorrow","It's easier to pull out after it gets infected"]],
+["5:12","How do doctors decide how serious a burn is?",["By the degree and the percentage of the body that's burned","Only by how much it hurts","By the color of the skin a week later"]],
+["6:08","A paint can knocks a burglar down. Why is the brain hurt on both sides?",["It hits the back of the skull, then bounces into the front","He hits his head twice on the stairs","The paint can hits him twice"]]
+].forEach(([tm,q,o])=>{const c=el('card pk',`<div class="q"><i>${tm}</i><span>${q}</span></div>`),r=el('os');mix(o).forEach(t=>{const b=el('o',t,'button');b.onclick=()=>{if(r.querySelector('.ok'))return;if(t===o[0])b.classList.add('ok');else{b.classList.add('bad');shake(b)}};r.append(b)});c.append(r);$('#vq').append(c)});
+
+/* risk */
+const LV=['Low','Medium','High'],SV=['Minor','Serious','Fatal'];
+TRAPS.forEach(([t])=>{const r=el('card rr',`<span>${t}</span>`),st=[-1,-1],lv=el('lv','—');[LV,SV].forEach((L,a)=>{const g=el('g');L.forEach((x,j)=>{const b=el('o',x,'button');b.onclick=()=>{st[a]=j;g.querySelectorAll('.o').forEach(y=>y.classList.toggle('on',y===b));if(st[0]>=0&&st[1]>=0){const s=(st[0]+1)*(st[1]+1),k=s<=2?0:s<=4?1:2;lv.className='lv l'+k;lv.textContent=LV[k]}};g.append(b)});r.append(g)});r.append(lv);$('#rt').append(r)});
+
+/* controls */
+const CX=["Chip the ice off the steps and keep the paint cans in the basement.","Swap the glass ornaments for shatterproof ones.","Install a handrail on the basement stairs and a guard at the top.","A headcount before anybody leaves. And a “Wet floor” sign.","Marv should have worn safety boots. And gloves would have saved Harry's hand."];
+$$('#ctl .c').forEach((c,i)=>c.onclick=()=>{c.querySelector('.x').textContent=CX[i]});
+
+/* grammar */
+[["Nobody noticed that Kevin was missing. Someone ___ the kids at the airport.",["should have counted","must have counted","can't have counted"]],
+["Harry screamed when he grabbed the doorknob. It ___ really hot.",["must have been","should have been","could be"]],
+["The iron hit Marv right in the face. It ___ his eye socket.",["could have broken","should have broken","must break"]],
+["The alarm didn't go off because of the storm. If the power hadn't gone out, they ___.",["wouldn't have overslept","didn't oversleep","won't oversleep"]],
+["Marv lost his shoes on the stairs and kept walking barefoot. He ___ more careful.",["should have been","must have been","can't have been"]],
+["Kevin was only eight. He ___ terrified when he heard the burglars.",["must have been","should have been","would be"]],
+["Marv walked right into the trap. He ___ the wire in the dark.",["can't have seen","shouldn't have seen","must have seen"]],
+["Harry and Marv kept coming back for more. If they had given up, they ___ hurt.",["wouldn't have gotten","won't get","didn't get"]]
+].forEach(([q,o])=>{const c=el('card pk',`<div class="s">${q.replace('___','<u>&nbsp;</u>')}</div>`),r=el('os');mix(o).forEach(t=>{const b=el('o',t,'button');b.onclick=()=>{if(r.querySelector('.ok'))return;if(t===o[0]){b.classList.add('ok');c.querySelector('u').textContent=t}else{b.classList.add('bad');shake(b)}};r.append(b)});c.append(r);$('#gq').append(c)});
+
+/* five whys */
+const WH=["Nobody noticed he was missing when they left.","The headcount was wrong: they counted a neighbor's kid by mistake.","Everybody was rushing, and nobody double-checked.","The whole family overslept.","A storm knocked out the power, and the alarm clocks reset."];let wi=0;
+const slots=WH.map((_,i)=>{const s=el('lk',`<b>Why? ${i+1}</b><span></span>`);$('#chain').append(s);return s});
+mix(WH.map((w,i)=>[w,i])).forEach(([w,i])=>{const b=el('o',w,'button');b.onclick=()=>{if(i!==wi)return shake(b);slots[wi].classList.add('on');slots[wi].querySelector('span').textContent=w;b.remove();if(++wi===WH.length){$('#pool').innerHTML='<div class="now"><h3>Root cause found?</h3><p>Read the chain from the top. Where could someone have stopped it?</p><p>Which “why” would you fix first?</p></div>';$('#root').hidden=false}};$('#pool').append(b)});
+
+/* liability */
+const G=[["a spring gun","A gun that fires by itself when someone opens a door or steps on a wire."],["to sue","To take someone to court to get money from them."],["a trespasser","Someone who goes onto your property without permission."],["deadly force","Force that can kill or seriously hurt someone."],["liable","Legally responsible. “The company was found liable for the accident.”"],["damages","Money a court tells you to pay to someone you hurt."]];
+$$('.w').forEach(w=>w.onclick=()=>{$$('.w').forEach(x=>x.classList.toggle('on',x===w));const g=G[w.dataset.g];$('#gl').innerHTML=`<b>${g[0]}</b><span>${g[1]}</span>`});
+const HT=["Harry and Marv got exactly what they deserved.","In real life, Kevin's parents could be held liable.","You should be allowed to protect your home any way you want.","A burglar should never be able to sue a homeowner.","Leaving a kid alone for a few hours is no big deal.","Home Alone is basically a safety training video."];let hi=0;
+const hot=d=>{hi=(hi+d+HT.length)%HT.length;$('#ht').textContent=HT[hi];$('#hn').textContent=`Agree or disagree? ${hi+1} of ${HT.length}`};$('#hp').onclick=()=>hot(-1);$('#hx').onclick=()=>hot(1);hot(0);
+</script>
+</body></html>
