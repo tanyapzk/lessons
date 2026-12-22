@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Nunito+Sans:wght@500;600;700;800&display=swap">
 <style>
-/* New Year's Eve mystery: a dark plum room, a flashlight, champagne gold. Shared in Google Meet: normal long page, one task per screen, nothing in the bottom right corner. */
+/* New Year's Eve mystery: a plum room, a fallen tree, champagne gold. Shared in Google Meet: normal long page, one task per screen, nothing fixed on the screen. */
 :root{--plum:#3B1833;--plum2:#54264A;--ink:#331A2E;--gold:#F4CF84;--goldsoft:#FFF1D2;--rasp:#B92C55;--raspsoft:#FBE1E8;--pine:#1D6A58;--pinesoft:#DCF0E8;--line:#E4CBD6;--bg:#FFF7F8;
 --ok:#1D6A58;--oksoft:#DCF0E8;--bad:#B3261E;--badsoft:#FBE0DD;
 --head:"Yeseva One",Georgia,serif;--body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
@@ -59,7 +59,7 @@ h3{font:400 1.2em/1.15 var(--head);margin:0;color:var(--rasp)}
 .big{background:var(--goldsoft);color:var(--ink);border-radius:12px;min-height:7.2em;padding:1em 1.3em;display:grid;align-items:center;font:400 1.5em/1.3 var(--head)}
 
 /* ornaments */
-.orn{display:grid;grid-template-columns:repeat(6,1fr);position:relative;padding-top:26px;margin-bottom:18px}
+.orn{display:grid;grid-template-columns:repeat(6,1fr);position:relative;padding-top:14px;margin-bottom:18px}
 .orn:before{content:"";position:absolute;left:0;right:0;top:12px;border-top:4px solid var(--pine);border-radius:4px}
 .orn button{background:none;border:0;padding:0;cursor:pointer;justify-self:center;width:min(100%,128px)}
 .orn svg{display:block;width:100%;transform-origin:50% 0;transition:transform .3s}
@@ -94,9 +94,8 @@ h3{font:400 1.2em/1.15 var(--head);margin:0;color:var(--rasp)}
 .flat{display:grid;grid-template-columns:1.35fr 1fr;gap:22px}
 .plan{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;border:7px solid var(--gold);border-radius:6px;min-height:430px}
 .room{background:var(--plum2);border:0;box-shadow:0 0 0 2px var(--gold);cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;font-weight:800}
-.room svg{width:104px;height:104px;filter:brightness(.72)}
+.room svg{width:min(100%,206px);height:150px}
 .room:hover,.room.on{background:var(--goldsoft);color:var(--ink)}
-.room:hover svg,.room.on svg{filter:none}
 .note{background:#fff;color:var(--ink);border-radius:12px;padding:1.1em 1.3em;display:flex;flex-direction:column;gap:.7em;justify-content:center;font-size:1.1em}
 .note h3{font-size:1.4em}
 
@@ -111,30 +110,26 @@ h3{font:400 1.2em/1.15 var(--head);margin:0;color:var(--rasp)}
 .go{background:var(--rasp);color:#fff;border:0;border-radius:10px;padding:.42em 1.8em;font-weight:800;cursor:pointer;display:block;margin:14px auto 0}
 .go:disabled{opacity:.6}
 
-.score{position:fixed;left:8px;bottom:16px;width:46px;background:var(--gold);color:var(--ink);border-radius:10px;padding:8px 0;text-align:center;z-index:5;box-shadow:0 0 0 2px var(--plum)}
-.score small{display:block;font-size:11px;font-weight:800;letter-spacing:.05em}
-.score b{display:block;font:400 24px/1.1 var(--head);margin-bottom:5px}
 :focus-visible{outline:3px solid var(--rasp);outline-offset:2px}.d :focus-visible{outline-color:#fff}
 [hidden]{display:none!important}
 @media (max-width:1000px){.grid{grid-template-columns:repeat(min(var(--n,3),2),1fr)}.flat,.spinbox,.time{grid-template-columns:1fr}.rule>div{grid-template-columns:1fr;gap:2px}}
-@media (max-width:640px){.grid,.hero>div{grid-template-columns:1fr}.hero h1{padding-top:10vh}.score{display:none}.orn{grid-template-columns:repeat(3,1fr)}.orn:before{display:none}.mt{--g:10px}.col{width:50%}.m{height:7.6em;font-size:.9em}.plan{grid-template-columns:1fr 1fr;grid-template-rows:none}.wheel{width:290px;height:290px;margin:auto}}
+@media (max-width:640px){.grid,.hero>div{grid-template-columns:1fr}.hero h1{padding-top:10vh}.orn{grid-template-columns:repeat(3,1fr)}.orn:before{display:none}.mt{--g:10px}.col{width:50%}.m{height:7.6em;font-size:.9em}.plan{grid-template-columns:1fr 1fr;grid-template-rows:none}.wheel{width:290px;height:290px;margin:auto}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wheel .spin{transition-duration:.01s}}
 </style>
 </head>
 <body>
-<aside class="score" aria-label="Score"><small>YOU</small><b id="sy">0</b><small>ME</small><b id="sm" style="margin:0">0</b></aside>
-<header class="hero"><div><h1>Who Ruined the Party?</h1><svg id="scene" viewBox="0 0 740 560" role="img" aria-label="A flashlight shines on a Christmas tree lying on the floor. The star is missing."></svg></div></header>
+<header class="hero"><div><h1>Who Ruined the Party?</h1><svg id="scene" viewBox="0 0 740 560" role="img" aria-label="A Christmas tree is lying on the floor. The star is missing, and an orange cat is sitting next to it."></svg></div></header>
 
 <section class="sec g" id="w1"><div>
   <h2>Vera's party rules</h2>
-  <p class="task">Vera is having a New Year's Eve party, and this is her message to the guests. Choose the right word. Right the first time: a point for you. Wrong: a point for me.</p>
+  <p class="task">Vera is having a New Year's Eve party, and this is her message to the guests. Choose the right word and say the whole sentence.</p>
   <div class="chips"><span><b>whatever</b> anything, it doesn't matter what</span><span><b>whoever</b> any person, the person who</span><span><b>whenever</b> any time, every time</span><span><b>wherever</b> any place</span></div>
   <div class="grid" style="--n:4" id="q1"></div>
 </div></section>
 
 <section class="sec g" id="w2" style="padding-top:2vh"><div>
   <h2>Finish my sentence</h2>
-  <p class="task">Choose an ornament. Finish the sentence about you and add one more detail.</p>
+  <p class="task">Choose a number. Finish the sentence about you and add one more detail.</p>
   <div class="orn" id="orn"></div>
   <div class="big" id="ornq" aria-live="polite">Which one first?</div>
 </div></section>
@@ -185,7 +180,7 @@ h3{font:400 1.2em/1.15 var(--head);margin:0;color:var(--rasp)}
 
 <section class="sec g" id="g2" style="padding-top:2vh"><div>
   <h2>Must have, might have, can't have, should have</h2>
-  <p class="task">First try right: a point for you. Wrong: a point for me.</p>
+  <p class="task">Choose the right words. Then tell me why the other two don't work.</p>
   <div class="grid" style="--n:4" id="q4"></div>
 </div></section>
 
@@ -239,15 +234,14 @@ h3{font:400 1.2em/1.15 var(--head);margin:0;color:var(--rasp)}
 const $=i=>document.getElementById(i),fill=(id,a,f)=>$(id).innerHTML=a.map(f).join('');
 const bold=s=>s.replace(/\*(.+?)\*/g,'<b>$1</b>'),num=i=>`<span class="num">${i+1}</span>`;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const S={y:0,m:0},point=k=>$('s'+k).textContent=++S[k];
 const reveal=(t,l='Check')=>`<button class="show" type="button" data-l="${l}">${l}</button><p class="ans" hidden>${t}</p>`;
 
 /* quiz: the first option is right */
-function quiz(id,items){items.forEach((it,i)=>{let tried=false;const c=document.createElement('div');c.className='card';
+function quiz(id,items){items.forEach((it,i)=>{const c=document.createElement('div');c.className='card';
   c.innerHTML=`<p>${num(i)}${bold(it[0]).replace('___','<span class="gap">?</span>')}</p><div class="row"></div><p class="ans" hidden>${it[2]||''}</p>`;
   const r=c.querySelector('.row');
   shuffle(it[1]).forEach(t=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=t;
-    b.onclick=()=>{const ok=t===it[1][0];if(!tried){tried=true;point(ok?'y':'m')}b.disabled=true;if(!ok){b.classList.add('wrong');return}
+    b.onclick=()=>{const ok=t===it[1][0];b.disabled=true;if(!ok){b.classList.add('wrong');return}
       b.classList.add('right');r.querySelectorAll('button').forEach(x=>x.disabled=true);const g=c.querySelector('.gap');if(g)g.textContent=t;if(it[2])c.querySelector('.ans').hidden=false};r.append(b)});
   $(id).append(c)})}
 quiz('q1',[
@@ -261,8 +255,8 @@ quiz('q1',[
  ["“Pizza or sushi after midnight?” “___. I'm happy with both.”",["Whatever","Whoever","Wherever"],"“I don't mind.” Careful: just “Whatever!” can sound rude."]]);
 
 const col=['#B92C55','#1D6A58','#D99A2B','#54264A','#D4607F','#2F7F93'];
-fill('orn',["Whenever I feel stressed, I…","Whoever invented … is a genius!","Wherever I go, I always take…","On January 1, I can do whatever I want, so…","Whatever people say, I still think…","Whoever wants to be my friend has to…"],(q,i)=>`<button type="button" data-q="${q}" aria-label="Ornament ${i+1}"><svg viewBox="0 0 100 150"><path d="M50 0V${28+(i%2)*18}" stroke="#1D6A58" stroke-width="2.5"/><g transform="translate(0 ${(i%2)*18})"><rect x="41" y="26" width="18" height="13" rx="3" fill="#F4CF84"/><circle cx="50" cy="76" r="39" fill="${col[i]}"/>${['<path d="M12 68Q50 90 88 68M13 82Q50 104 87 82" fill="none" stroke="#fff" stroke-width="4" opacity=".75"/>','<path d="M50 52l6 17 18 1-14 11 5 18-15-10-15 10 5-18-14-11 18-1z" fill="#F4CF84"/>','<path d="M13 72l12-10 12 10 13-10 13 10 12-10 12 10" fill="none" stroke="#fff" stroke-width="5"/><path d="M15 90l11-8 12 8 12-8 12 8 12-8 11 8" fill="none" stroke="#fff" stroke-width="3"/>'][i%3]}</g></svg></button>`);
-$('orn').onclick=e=>{const b=e.target.closest('button');if(b){b.classList.add('seen');$('ornq').textContent=b.dataset.q}};
+fill('orn',["Whenever I feel stressed, I…","Whoever invented … is a genius!","Wherever I go, I always take…","On January 1, I can do whatever I want, so…","Whatever people say, I still think…","Whoever wants to be my friend has to…"],(q,i)=>`<button type="button" data-q="${q}" aria-label="Ornament ${i+1}"><svg viewBox="0 0 100 150"><path d="M50 0V${28+(i%2)*18}" stroke="#1D6A58" stroke-width="2.5"/><g transform="translate(0 ${(i%2)*18})"><rect x="41" y="26" width="18" height="13" rx="3" fill="#F4CF84"/><circle cx="50" cy="76" r="39" fill="${col[i]}"/><path d="M19 53Q50 66 81 53M19 99Q50 112 81 99" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/><text x="50" y="79" text-anchor="middle" dominant-baseline="central" fill="#fff" style="font:400 38px var(--head)">${i+1}</text></g></svg></button>`);
+$('orn').onclick=e=>{const b=e.target.closest('button');if(b){b.classList.add('seen');$('ornq').innerHTML='<p>'+num([...$('orn').children].indexOf(b))+b.dataset.q+'</p>'}};
 
 /* faces */
 const face=(skin,hair,shirt,x='')=>`<svg viewBox="0 0 120 120" aria-hidden="true"><clipPath id="f${hair.length}${x.length}"><circle cx="60" cy="60" r="58"/></clipPath><circle cx="60" cy="60" r="58" fill="#FBE1E8"/><g clip-path="url(#f${hair.length}${x.length})">${hair}<path d="M18 122q4-32 42-32t42 32z" fill="${shirt}"/><path d="M50 78h20v14q-10 9-20 0z" fill="${skin}"/><ellipse cx="60" cy="60" rx="24" ry="27" fill="${skin}"/><circle cx="51" cy="59" r="2.8" fill="#331A2E"/><circle cx="69" cy="59" r="2.8" fill="#331A2E"/>${x}</g></svg>`;
@@ -315,20 +309,22 @@ quiz('q4',[
  ["Where's my phone? I ___ it in the taxi, or maybe it's in my other bag.",["might have left","can't have left","should have left"],"Two possible places, so you aren't sure."]]);
 
 /* apartment */
+const spark=(x,y,r,c)=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="${c}"/>`;
+const plugAt=(x,c)=>`<path d="M${x} 104V78" stroke="${c}" stroke-width="7"/><rect x="${x-15}" y="96" width="30" height="24" rx="7" fill="${c}"/>`;
 const I={
- phone:'<rect x="28" y="8" width="44" height="84" rx="7" fill="#331A2E"/><rect x="32" y="15" width="36" height="66" fill="#9CC3DC"/><path d="M50 30l13 30H37z" fill="#1D6A58"/><rect x="47" y="60" width="6" height="7" fill="#7A3B26"/><path d="M50 18l2.500 6 6 .5-4.500 4 1.500 6-5.500-3.500-5.500 3.500 1.500-6-4.500-4 6-.5z" fill="none" stroke="#B92C55" stroke-width="1.6" stroke-dasharray="3 2"/>',
- plug:'<rect x="8" y="56" width="84" height="26" rx="6" fill="#fff" stroke="#331A2E" stroke-width="2"/><g fill="#331A2E"><rect x="16" y="46" width="16" height="18" rx="3"/><rect x="42" y="46" width="16" height="18" rx="3"/><rect x="68" y="46" width="16" height="18" rx="3" fill="#B92C55"/></g><path d="M24 46V28M50 46V24M76 46V30" stroke="#331A2E" stroke-width="4"/><path d="M60 38q-8-9 0-16t0-15" fill="none" stroke="#D99A2B" stroke-width="4" stroke-linecap="round"/><path d="M84 38q-7-8 0-14t0-12" fill="none" stroke="#D99A2B" stroke-width="3" stroke-linecap="round"/>',
- gift:'<rect x="16" y="40" width="68" height="48" fill="#D4607F"/><rect x="12" y="30" width="76" height="14" fill="#B92C55"/><rect x="44" y="30" width="11" height="58" fill="#F4CF84"/><path d="M50 30q-24-22-22-4 6 7 22 4 16 3 22-4 2-18-22 4z" fill="#F4CF84"/><path d="M60 88l5-14 6 7 5-15 8 6v16z" fill="#fff" stroke="#331A2E" stroke-width="1.5"/>',
- glue:'<path d="M10 58h80q-2 32-40 32T10 58z" fill="#fff" stroke="#331A2E" stroke-width="2"/><path d="M50 58V36q0-10 14-8" fill="none" stroke="#7b8b95" stroke-width="7"/><g fill="#D99A2B"><circle cx="24" cy="66" r="3"/><circle cx="36" cy="74" r="2.500"/><circle cx="44" cy="66" r="2"/><circle cx="58" cy="78" r="3"/><circle cx="68" cy="66" r="2.500"/><circle cx="78" cy="68" r="3"/></g><path d="M8 48l5-26h12l5 26z" fill="#F4CF84"/><path d="M16 22l3-14 3 14z" fill="#B92C55"/>',
- cat:'<ellipse cx="50" cy="66" rx="40" ry="22" fill="#E79A4E"/><path d="M86 66q8-26-16-22" fill="none" stroke="#E79A4E" stroke-width="10" stroke-linecap="round"/><path d="M12 58l2-22 12 10h10l12-10 2 22q-4 17-19 17T12 58z" fill="#F0AE66"/><path d="M20 58q4 4 8 0M34 58q4 4 8 0" fill="none" stroke="#331A2E" stroke-width="2.200" stroke-linecap="round"/><path d="M29 64h4l-2 3z" fill="#B92C55"/><path d="M58 50v12M68 49v12" stroke="#B9692A" stroke-width="4" stroke-linecap="round"/>',
- shoe:'<path d="M10 30q8-4 14 4 14 24 38 28 18 2 26 14H58Q36 74 24 54l-4 34h-6z" fill="#B92C55"/><path d="M66 32l22 5-3 13-21-5z" fill="#331A2E"/><path d="M50 26l17 5-3 14-17-5z" fill="#D99A2B"/><path d="M89 37l6-2-4 14-6 1z" fill="#C22047"/>'};
+ phone:`<rect x="62" y="4" width="96" height="152" rx="14" fill="#2A1425"/><clipPath id="scr"><rect x="69" y="14" width="82" height="126" rx="5"/></clipPath><g clip-path="url(#scr)"><rect x="69" y="14" width="82" height="126" fill="#F6D9A0"/><path d="M69 32q20 12 41 0t41 0" fill="none" stroke="#1D6A58" stroke-width="3"/><circle cx="80" cy="37" r="3.500" fill="#B92C55"/><circle cx="100" cy="37" r="3.500" fill="#fff"/><circle cx="121" cy="30" r="3.500" fill="#B92C55"/><circle cx="140" cy="36" r="3.500" fill="#fff"/><rect x="128" y="102" width="7" height="14" fill="#8A5136"/><path d="M131 46l12 22h-6l10 18h-7l11 19h-40l11-19h-7l10-18h-6z" fill="#1D6A58"/><circle cx="131" cy="64" r="3" fill="#F4CF84"/><circle cx="125" cy="80" r="3" fill="#D4607F"/><circle cx="137" cy="92" r="3" fill="#F4CF84"/><path d="M76 118V88q0-22 20-22t20 22v30z" fill="#7A3B26"/><path d="M66 146q2-28 30-28t30 28z" fill="#B92C55"/><rect x="90" y="106" width="12" height="16" fill="#E5B08C"/><ellipse cx="96" cy="94" rx="15" ry="18" fill="#F2C4A2"/><path d="M80 92q2-19 16-19t16 19q-9-2-14-10-6 9-18 10z" fill="#7A3B26"/><circle cx="90" cy="94" r="2" fill="#2A1425"/><circle cx="102" cy="94" r="2" fill="#2A1425"/><path d="M89 101q7 7 14 0z" fill="#fff" stroke="#2A1425" stroke-width="1.500"/></g><circle cx="110" cy="148" r="4" fill="#8E6A86"/>`,
+ plug:`<g fill="#C9BCC7"><circle cx="152" cy="62" r="11"/><circle cx="166" cy="50" r="14"/><circle cx="156" cy="34" r="12"/><circle cx="171" cy="24" r="9"/></g><path d="M52 80V56q0-22-22-22H12M106 80V20" fill="none" stroke="#6E7F8C" stroke-width="7"/><path d="M158 80Q158 60 128 58T88 36" fill="none" stroke="#B92C55" stroke-width="7"/><g transform="rotate(-48 74 24)"><path d="M66 26h16l-3 38H69z" fill="#4A3A55"/><circle cx="74" cy="16" r="15" fill="#D9D3DC"/><path d="M61 10h26M60 17h28M63 24h22M68 3v26M74 1v30M80 3v26" stroke="#8E8296" stroke-width="1.500"/><rect x="62" y="26" width="24" height="6" rx="3" fill="#F4CF84"/></g>${plugAt(52,'#6E7F8C')+plugAt(106,'#6E7F8C')+plugAt(158,'#B92C55')}<rect x="14" y="112" width="192" height="36" rx="12" fill="#fff"/><rect x="14" y="136" width="192" height="12" rx="6" fill="#DCCFD9"/><circle cx="191" cy="126" r="5" fill="#B92C55"/>${spark(134,100,14,'#F2A81D')+spark(180,96,10,'#F2A81D')}`,
+ gift:`<rect x="42" y="66" width="136" height="84" rx="4" fill="#D4607F"/><rect x="42" y="66" width="136" height="12" fill="#A9486A"/><rect x="34" y="46" width="152" height="26" rx="4" fill="#E0758F"/><rect x="98" y="46" width="24" height="104" fill="#F4CF84"/><path d="M110 46Q70 50 62 28 60 6 82 12q20 8 28 34zM110 46q40 4 48-18 2-22-20-16-20 8-28 34z" fill="#F4CF84"/><path d="M106 42Q82 40 76 27q0-8 9-4 13 7 21 19zM114 42q24-2 30-15 0-8-9-4-13 7-21 19z" fill="#D9A84B"/><path d="M178 92l-14 5 3 9-15 4 5 10-13 6 9 9-9 15h34z" fill="#C89A6B"/><path d="M178 92l-14 5 3 9-15 4 5 10-13 6 9 9-9 15" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><g stroke="#1D8A6E" stroke-width="4" stroke-linecap="round"><path d="M14 144l14-7M24 152l12 1M194 148l14-6M58 58l12-5M150 56l13 5M66 108l12 5M202 130l-9-8M12 128l8 9"/></g>`,
+ glue:`<path d="M96 66V34q0-20 22-20 20 0 20 18v6" fill="none" stroke="#9FB0BB" stroke-width="12" stroke-linecap="round"/><rect x="74" y="58" width="14" height="14" rx="4" fill="#9FB0BB"/><rect x="106" y="58" width="14" height="14" rx="4" fill="#9FB0BB"/><path d="M34 80h140q-4 48-44 52v24H78v-24Q38 128 34 80z" fill="#fff"/><path d="M104 132h26v24h-26z" fill="#E4DAE2"/><rect x="24" y="68" width="160" height="16" rx="8" fill="#fff" stroke="#DCCFD9" stroke-width="2"/>${spark(58,100,11,'#F2A81D')+spark(84,112,9,'#F2A81D')+spark(108,98,12,'#F2A81D')+spark(134,110,10,'#F2A81D')+spark(154,96,8,'#F2A81D')+spark(48,58,9,'#F2A81D')+spark(158,54,10,'#F2A81D')}<g transform="rotate(-14 176 40)"><path d="M150 28h44l8 4v18l-8 4h-44z" fill="#B92C55"/><path d="M144 26h7v30h-7z" fill="#8F1F40"/><path d="M202 36l14 3v4l-14 3z" fill="#F4CF84"/><text x="172" y="46" text-anchor="middle" fill="#fff" style="font:800 13px var(--body)">GLUE</text></g>`,
+ cat:`<path d="M14 150q-4-24 24-26l150-4q22 6 18 30z" fill="#2F7F93"/><path d="M26 134q40-14 84-4t84-8l8 14q-46 18-90 8t-84 6z" fill="#B92C55"/><path d="M40 122q-10-60 60-64 78-2 82 46 0 26-32 28H62q-18 0-22-10z" fill="#E9964A"/><g fill="none" stroke="#C06F2B" stroke-width="7" stroke-linecap="round"><path d="M112 62q8 10 6 22M134 64q8 10 6 22M155 73q6 9 4 19"/></g><path d="M176 108q4 26-28 26h-38" fill="none" stroke="#D17F35" stroke-width="15" stroke-linecap="round"/><path d="M32 70l4-28 22 16h20l22-16 4 28q8 48-36 50-44-2-36-50z" fill="#F2AC66"/><path d="M41 56l1-7 8 6zM95 56l-1-7-8 6z" fill="#D4607F"/><g fill="none" stroke="#3B1833" stroke-width="3.500" stroke-linecap="round"><path d="M44 82q7 7 14 0M78 82q7 7 14 0M61 98q4 5 7 0 3 5 7 0"/></g><path d="M63 90h10l-5 6z" fill="#B92C55"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M40 94l-18-4M40 100l-17 3M96 94l18-4M96 100l17 3"/></g><g fill="#F4CF84" style="font:400 26px var(--head)"><text x="112" y="44">z</text><text x="132" y="30" style="font-size:34px">z</text></g>`,
+ shoe:`<ellipse cx="110" cy="148" rx="100" ry="8" fill="#000" opacity=".16"/><path d="M22 48Q46 54 78 88 98 104 118 104L112 92Q84 82 58 54 42 38 26 36z" fill="#7D1636"/><path d="M22 48Q24 38 30 36 40 62 74 90 96 108 118 102 146 108 156 134 158 146 148 146H108Q84 144 66 122 52 106 42 102L36 146H28L22 104Q14 74 22 48z" fill="#D22F57"/><path d="M156 138q1 8-8 8H108q-12-1-22-8 12 4 24 4h34q8 0 12-4z" fill="#7D1636"/><path d="M128 112q14 6 18 18" fill="none" stroke="#F58FA8" stroke-width="5" stroke-linecap="round"/><path d="M178 78V54q0-8 22-22v46z" fill="#D22F57"/><path d="M178 78V54q0-8 22-22-8 12-8 24v22z" fill="#F0607F"/><rect x="175" y="76" width="28" height="24" fill="#F4CF84"/><rect x="175" y="76" width="8" height="24" fill="#FFE9B8"/><rect x="170" y="98" width="38" height="48" rx="4" fill="#4A2F55"/><rect x="176" y="98" width="7" height="48" fill="#6E4E7A"/>`};
 const R=[["Living room","phone","Vera's selfie, 11:20","Everyone is smiling, and the tree is standing behind them. But look: there's already no star on it.","Someone must have taken the star before the lights went out. So it can't have disappeared in the dark."],
  ["Behind the couch","plug","One power strip","A heater, a kettle, and a karaoke machine are all plugged in together. There's a smell of smoke.","That must have been too much electricity. The lights can't have gone out by magic."],
  ["Under the table","gift","A present with Theo's name on it","The paper is torn on one side, and there are pine needles all over it.","Someone must have tried to open it. They might have hit the table in the dark."],
  ["Bathroom","glue","A sink full of glitter","There's gold glitter in the sink and an open tube of glue next to it.","Someone must have brought the star here. They might have been fixing it."],
  ["Bedroom","cat","A locked door","The door has been locked since eight. Persik is sleeping on the guests' coats.","Persik can't have done it. Not this time! We can rule him out."],
  ["Hallway","shoe","The neighbor's outfit","Zoe is in pajamas. She's also wearing red high heels and lipstick.","She can't have been asleep. She might have been waiting outside the door."]];
-fill('plan',R,(r,i)=>`<button class="room" type="button" data-i="${i}"><svg viewBox="0 0 100 100" aria-hidden="true">${I[r[1]]}</svg>${r[0]}</button>`);
+fill('plan',R,(r,i)=>`<button class="room" type="button" data-i="${i}"><svg viewBox="0 0 220 160" aria-hidden="true">${I[r[1]]}</svg>${r[0]}</button>`);
 $('plan').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.room').forEach(x=>x.classList.toggle('on',x===b));const r=R[b.dataset.i];$('note').innerHTML=`<h3>${r[2]}</h3><p>${r[3]}</p>${reveal(r[4],'One idea')}`};
 
 fill('ask',[
@@ -358,16 +354,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  const g=$('wheel').querySelector('.spin');
  $('spin').onclick=e=>{const b=e.target;b.disabled=true;if(!left.length)left=shuffle(Q.map((_,i)=>i));const k=left.pop();rot+=1440+((360-(k+.5)*seg-rot%360)%360+360)%360;g.style.transform=`rotate(${rot}deg)`;setTimeout(()=>{b.disabled=false;$('question').textContent=Q[k]},3700)}})();
 
-/* hero: flashlight on a fallen tree, the star is missing */
-(()=>{const ball=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
- $('scene').innerHTML=`<path d="M0 470H700" stroke="#7A4569" stroke-width="4"/>
- <rect x="70" y="40" width="170" height="190" fill="#24102A" stroke="#7A4569" stroke-width="8"/><path d="M155 40V230M70 135H240" stroke="#7A4569" stroke-width="6"/>${[[100,75],[130,110],[190,70],[215,105],[95,170],[135,200],[185,165],[220,200]].map(p=>ball(p[0],p[1],4,'#fff')).join('')}
- <path d="M676 40L82 468A290 52 0 0 0 659 484L694 50Z" fill="#F4CF84" opacity=".2"/><ellipse cx="370" cy="478" rx="290" ry="52" fill="#F4CF84" opacity=".3"/><g transform="rotate(-54 688 38)"><rect x="668" y="-4" width="40" height="44" rx="5" fill="#E4CBD6"/><rect x="674" y="-60" width="28" height="60" rx="5" fill="#B92C55"/></g>
- <g transform="rotate(-82 400 400) translate(400 390)"><rect x="-13" y="92" width="26" height="52" fill="#8A5136"/><path d="M-44 144H44L34 182H-34Z" fill="#B92C55"/><path d="M0-190L62-88H30L92 0H48L112 96H-112L-48 0H-92L-30-88H-62Z" fill="#1D6A58"/><path d="M0-190L62-88H30L92 0H48L112 96H0Z" fill="#268069"/>
- <path d="M-40-88Q0-62 46-96M-70 0Q0 34 74-12M-92 84Q0 100 92 70" fill="none" stroke="#F4CF84" stroke-width="5"/>${ball(-18,-40,11,'#F4CF84')+ball(26,-52,10,'#D4607F')+ball(-44,52,13,'#D4607F')+ball(20,44,12,'#F4CF84')+ball(62,66,11,'#fff')+ball(4,-120,9,'#fff')}
- <path d="M0-246l10 27 29 1-23 18 8 28-24-16-24 16 8-28-23-18 29-1z" fill="none" stroke="#F4CF84" stroke-width="4" stroke-dasharray="9 7"/></g>
- ${ball(300,506,15,'#B92C55')+ball(498,512,12,'#F4CF84')+ball(180,500,10,'#268069')}
- <path d="M385 505l14 6-9 13-15-5zM408 519l16-3 3 13-14 4z" fill="#D4607F"/>`})();
+/* hero: the tree is on the floor, the star is missing, and the cat is watching */
+(()=>{const ball=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><path d="M${x-r*.5} ${y-r*.25}Q${x-r*.4} ${y-r*.65} ${x} ${y-r*.65}" fill="none" stroke="#fff" stroke-width="${r*.18}" stroke-linecap="round" opacity=".7"/>`;
+ const bc=['#F4CF84','#D4607F','#4FA58E'];
+ $('scene').innerHTML=` <path d="M0 40Q200 150 360 52Q520 150 740 40" fill="none" stroke="#8E5F80" stroke-width="4"/>${[[50,64],[110,85],[170,96],[232,93],[296,76],[424,76],[488,93],[552,96],[616,84],[680,63]].map((p,i)=>`<rect x="${p[0]-5}" y="${p[1]-4}" width="10" height="10" fill="#8E5F80"/><ellipse cx="${p[0]}" cy="${p[1]+17}" rx="10" ry="14" fill="${bc[i%3]}"/>`).join('')}
+ <rect x="470" y="150" width="190" height="200" rx="6" fill="#1D2B52" stroke="#8E5F80" stroke-width="10"/><circle cx="610" cy="200" r="22" fill="#FFF1D2"/><circle cx="600" cy="194" r="20" fill="#1D2B52"/><path d="M475 322q50-34 95-10t85-8v41H475z" fill="#fff" opacity=".9"/><path d="M565 150V350M470 246H660" stroke="#8E5F80" stroke-width="7"/><rect x="452" y="346" width="226" height="15" rx="5" fill="#8E5F80"/>${[[500,190],[535,215],[505,275],[545,285],[590,270],[635,290],[530,175],[640,232]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff"/>`).join('')}
+ <ellipse cx="370" cy="494" rx="340" ry="56" fill="#B92C55"/><ellipse cx="370" cy="494" rx="312" ry="46" fill="none" stroke="#F4CF84" stroke-width="4" stroke-dasharray="14 10"/>
+ <ellipse cx="330" cy="500" rx="215" ry="17" fill="#3B1833" opacity=".35"/>
+ <g transform="translate(330 412) rotate(-86)"><rect x="-13" y="112" width="26" height="46" fill="#8A5136"/><path d="M-46 154H46L36 204H-36Z" fill="#F4CF84"/><rect x="-52" y="148" width="104" height="16" rx="6" fill="#D9A84B"/>
+ <path d="M0-20Q50 76 96 114Q0 140-96 114Q-50 76 0-20Z" fill="#1D6A58"/><path d="M0-94Q40-6 78 32Q0 56-78 32Q-40-6 0-94Z" fill="#257C67"/><path d="M0-174Q28-86 58-50Q0-28-58-50Q-28-86 0-174Z" fill="#2F917A"/>
+ <path d="M-40-66Q0-44 46-72M-56 8Q0 36 62 2M-72 90Q0 118 76 84" fill="none" stroke="#F4CF84" stroke-width="6" stroke-linecap="round"/>${ball(-14,-86,10,'#D4607F')+ball(16,-24,12,'#F4CF84')+ball(-30,-14,11,'#fff')+ball(34,56,13,'#D4607F')+ball(-20,60,13,'#F4CF84')+ball(-62,64,9,'#D4607F')}</g>
+ <g transform="translate(586 372)"><path d="M46 112Q104 118 92 70 86 48 72 58" fill="none" stroke="#D17F35" stroke-width="16" stroke-linecap="round"/><path d="M-44 126Q-52 40 0 34 52 40 44 126Z" fill="#E9964A"/><path d="M-17 126Q-24 64 0 60 24 64 17 126Z" fill="#FBE3C6"/><ellipse cx="-23" cy="124" rx="19" ry="10" fill="#F2AC66"/><ellipse cx="23" cy="124" rx="19" ry="10" fill="#F2AC66"/><path d="M-44 0L-42-48-18-30H18L42-48 44 0Q46 46 0 48-46 46-44 0Z" fill="#F2AC66"/><path d="M-35-22L-35-36-24-28ZM35-22L35-36 24-28Z" fill="#D4607F"/><path d="M0-30V-14M-11-29L-8-17M11-29L8-17" stroke="#C06F2B" stroke-width="5" stroke-linecap="round"/><ellipse cx="-18" cy="4" rx="11" ry="12" fill="#fff"/><ellipse cx="18" cy="4" rx="11" ry="12" fill="#fff"/><circle cx="-23" cy="5" r="6.500" fill="#2A1425"/><circle cx="13" cy="5" r="6.500" fill="#2A1425"/><path d="M-5 19H5L0 25Z" fill="#B92C55"/><path d="M0 25V29M-8 31Q-4 35 0 29 4 35 8 31" fill="none" stroke="#2A1425" stroke-width="2.600" stroke-linecap="round"/><path d="M-30 22L-56 17M-30 28L-55 31M30 22L56 17M30 28L55 31" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/></g>
+ <g transform="translate(110 398)"><path d="M0-40l12 26 28 3-21 19 6 28L0 22l-25 14 6-28-21-19 28-3z" fill="none" stroke="#F4CF84" stroke-width="4.500" stroke-dasharray="9 7" stroke-linejoin="round"/><text x="0" y="3" text-anchor="middle" dominant-baseline="central" fill="#F4CF84" style="font:400 30px var(--head)">?</text></g>
+ ${ball(212,520,15,'#4FA58E')+ball(470,528,13,'#F4CF84')+ball(120,508,11,'#fff')}<path d="M286 520l16-8 8 14-15 7zM314 534l14-6 4 12-13 3zM300 540l8 1-3 8-9-1z" fill="#F4CF84"/>`})();
 </script>
 </body>
 </html>
