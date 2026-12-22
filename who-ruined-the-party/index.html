@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who Ruined the Party?</title>
+<link rel="icon" type="image/png" href="../icons/favicon.png">
+<link rel="apple-touch-icon" href="../icons/touch.png">
+<meta property="og:title" content="Who Ruined the Party?">
+<meta property="og:description" content="A New Year's Eve mystery. You're the detective.">
+<meta property="og:image" content="https://tanyapzk.github.io/vocabulary-app/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Nunito+Sans:wght@500;600;700;800&display=swap">
+<style>
+/* New Year's Eve mystery: a dark plum room, a flashlight, champagne gold. Shared in Google Meet: normal long page, one task per screen, nothing in the bottom right corner. */
+:root{--plum:#3B1833;--plum2:#54264A;--ink:#331A2E;--gold:#F4CF84;--goldsoft:#FFF1D2;--rasp:#B92C55;--raspsoft:#FBE1E8;--pine:#1D6A58;--pinesoft:#DCF0E8;--line:#E4CBD6;--bg:#FFF7F8;
+--ok:#1D6A58;--oksoft:#DCF0E8;--bad:#B3261E;--badsoft:#FBE0DD;
+--head:"Yeseva One",Georgia,serif;--body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 clamp(17px,1.27vw,23px)/1.4 var(--body)}
+p,figure{margin:0}button{font:inherit;color:inherit}b{font-weight:800}
+
+.hero{background:var(--plum);color:#fff;overflow:hidden}
+.hero>div{max-width:1500px;margin:auto;padding:0 clamp(20px,5vw,78px);min-height:86vh;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:10px}
+.hero h1{font:400 clamp(3.4rem,8.2vw,8rem)/.98 var(--head);margin:0;color:var(--gold)}
+.hero svg{width:100%;display:block}
+
+.sec{--c:var(--rasp);--s:var(--raspsoft);padding:6.5vh 0 7vh}
+.sec>div{max-width:1500px;margin:auto;padding:0 clamp(18px,5.2vw,78px)}
+.sec.g{--c:var(--pine);--s:var(--pinesoft);background:#fff}
+.sec.d{--c:var(--gold);--s:var(--goldsoft);background:var(--plum);color:#fff}
+h2{font:400 clamp(1.9rem,3.2vw,3rem)/1.1 var(--head);margin:0 0 .2em;color:var(--c)}
+h3{font:400 1.2em/1.15 var(--head);margin:0;color:var(--rasp)}
+.task{max-width:66em;margin-bottom:.9em;font-size:1.05em}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(var(--n,3),1fr)}
+.card{background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:.65em .85em;display:flex;flex-direction:column;gap:.42em}
+.g .card{border-color:#C6DFD6}
+.d .card{border:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 6px var(--gold);padding:.85em 1em}
+.num{font:400 1.1em var(--head);color:var(--rasp);margin-right:.35em}
+.g .num{color:var(--pine)}
+.gap{display:inline-block;min-width:4em;border-bottom:3px solid var(--rasp);color:var(--rasp);font-weight:800;text-align:center}
+.g .gap{color:var(--pine);border-color:var(--pine)}
+.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.btn{background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:8px;padding:.14em .75em;font-weight:700;font-size:.92em;cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--ink)}.btn:disabled{cursor:default}
+.btn.right{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}
+.btn.wrong{background:var(--badsoft);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.btn.on{background:var(--rasp);border-color:var(--rasp);color:#fff}
+.ans{font-size:.92em;color:var(--ok);font-weight:700}
+.show{align-self:flex-start;background:var(--goldsoft);color:var(--ink);border:0;border-radius:8px;padding:.18em .85em;font-weight:700;font-size:.87em;cursor:pointer}
+.show:hover{background:var(--gold)}
+.help{margin-top:.9em;background:var(--goldsoft);color:var(--ink);border-radius:10px;padding:.6em 1em}
+.help b{margin-right:.4em}
+.help span{display:inline-block;background:#fff;border-radius:7px;padding:.08em .6em;margin:.14em .2em .14em 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:.9em}
+.chips span{background:var(--s);border-radius:8px;padding:.2em .75em}.chips b{color:var(--c)}
+.big{background:var(--goldsoft);color:var(--ink);border-radius:12px;min-height:7.2em;padding:1em 1.3em;display:grid;align-items:center;font:400 1.5em/1.3 var(--head)}
+
+/* ornaments */
+.orn{display:grid;grid-template-columns:repeat(6,1fr);position:relative;padding-top:26px;margin-bottom:18px}
+.orn:before{content:"";position:absolute;left:0;right:0;top:12px;border-top:4px solid var(--pine);border-radius:4px}
+.orn button{background:none;border:0;padding:0;cursor:pointer;justify-self:center;width:min(100%,128px)}
+.orn svg{display:block;width:100%;transform-origin:50% 0;transition:transform .3s}
+.orn button:hover svg{transform:rotate(5deg)}.orn button.seen{opacity:.4}
+
+/* timeline */
+.time{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.time div{border-top:4px solid var(--gold);padding-top:.5em}
+.time b{display:block;font:400 1.75em/1.2 var(--head);color:var(--gold)}
+
+.guest{align-items:center;text-align:center}
+.guest svg{width:118px;height:118px;display:block}
+.guest .row{justify-content:center;margin-top:auto}
+
+/* matching */
+.mt{display:flex;justify-content:center;gap:var(--g,34px)}
+.col{display:flex;flex-direction:column;gap:9px;width:min(46%,560px)}
+.m{background:#fff;border:2px solid var(--line);border-radius:10px;height:3.5em;padding:0 .8em;font-weight:700;cursor:pointer;line-height:1.2;text-align:left}
+.m.sel{border-color:var(--rasp);background:var(--raspsoft)}
+.m.no{border-color:var(--bad);background:var(--badsoft)}
+.m.ok{background:var(--oksoft);border-color:var(--ok);cursor:default}
+.m.join{position:relative}
+.col:first-child .m.join{border-right:0;border-radius:10px 0 0 10px}
+.col:last-child .m.join{border-left:0;border-radius:0 10px 10px 0;margin-left:calc(-1*var(--g,34px));color:var(--pine)}
+
+/* sure scale */
+.rule{display:grid;gap:9px;margin-top:.8em}
+.rule>div{display:grid;grid-template-columns:15em 1fr 1.35fr;gap:16px;background:var(--s);border-radius:10px;padding:.4em 1em;align-items:center}
+.rule b{color:var(--pine)}
+
+/* apartment */
+.flat{display:grid;grid-template-columns:1.35fr 1fr;gap:22px}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;border:7px solid var(--gold);border-radius:6px;min-height:430px}
+.room{background:var(--plum2);border:0;box-shadow:0 0 0 2px var(--gold);cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;font-weight:800}
+.room svg{width:104px;height:104px;filter:brightness(.72)}
+.room:hover,.room.on{background:var(--goldsoft);color:var(--ink)}
+.room:hover svg,.room.on svg{filter:none}
+.note{background:#fff;color:var(--ink);border-radius:12px;padding:1.1em 1.3em;display:flex;flex-direction:column;gap:.7em;justify-content:center;font-size:1.1em}
+.note h3{font-size:1.4em}
+
+.ask{border-top:2px solid var(--line);padding-top:.45em;display:flex;flex-direction:column;gap:.35em}
+.ask .p{font-weight:800;color:var(--rasp)}
+.who{display:flex;align-items:center;gap:10px}.who svg{width:56px;height:56px;flex:none}
+
+.spinbox{display:grid;grid-template-columns:360px 1fr;gap:44px;align-items:center}
+.wheel{position:relative;width:360px;height:360px}.wheel svg{width:100%;height:100%;display:block}
+.wheel .spin{transform-origin:180px 180px;transition:transform 3.6s cubic-bezier(.12,.75,.12,1)}
+.wheel text{font:400 34px var(--head);fill:#fff;text-anchor:middle;dominant-baseline:central}
+.go{background:var(--rasp);color:#fff;border:0;border-radius:10px;padding:.42em 1.8em;font-weight:800;cursor:pointer;display:block;margin:14px auto 0}
+.go:disabled{opacity:.6}
+
+.score{position:fixed;left:8px;bottom:16px;width:46px;background:var(--gold);color:var(--ink);border-radius:10px;padding:8px 0;text-align:center;z-index:5;box-shadow:0 0 0 2px var(--plum)}
+.score small{display:block;font-size:11px;font-weight:800;letter-spacing:.05em}
+.score b{display:block;font:400 24px/1.1 var(--head);margin-bottom:5px}
+:focus-visible{outline:3px solid var(--rasp);outline-offset:2px}.d :focus-visible{outline-color:#fff}
+[hidden]{display:none!important}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(min(var(--n,3),2),1fr)}.flat,.spinbox,.time{grid-template-columns:1fr}.rule>div{grid-template-columns:1fr;gap:2px}}
+@media (max-width:640px){.grid,.hero>div{grid-template-columns:1fr}.hero h1{padding-top:10vh}.score{display:none}.orn{grid-template-columns:repeat(3,1fr)}.orn:before{display:none}.mt{--g:10px}.col{width:50%}.m{height:7.6em;font-size:.9em}.plan{grid-template-columns:1fr 1fr;grid-template-rows:none}.wheel{width:290px;height:290px;margin:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wheel .spin{transition-duration:.01s}}
+</style>
+</head>
+<body>
+<aside class="score" aria-label="Score"><small>YOU</small><b id="sy">0</b><small>ME</small><b id="sm" style="margin:0">0</b></aside>
+<header class="hero"><div><h1>Who Ruined the Party?</h1><svg id="scene" viewBox="0 0 740 560" role="img" aria-label="A flashlight shines on a Christmas tree lying on the floor. The star is missing."></svg></div></header>
+
+<section class="sec g" id="w1"><div>
+  <h2>Vera's party rules</h2>
+  <p class="task">Vera is having a New Year's Eve party, and this is her message to the guests. Choose the right word. Right the first time: a point for you. Wrong: a point for me.</p>
+  <div class="chips"><span><b>whatever</b> anything, it doesn't matter what</span><span><b>whoever</b> any person, the person who</span><span><b>whenever</b> any time, every time</span><span><b>wherever</b> any place</span></div>
+  <div class="grid" style="--n:4" id="q1"></div>
+</div></section>
+
+<section class="sec g" id="w2" style="padding-top:2vh"><div>
+  <h2>Finish my sentence</h2>
+  <p class="task">Choose an ornament. Finish the sentence about you and add one more detail.</p>
+  <div class="orn" id="orn"></div>
+  <div class="big" id="ornq" aria-live="polite">Which one first?</div>
+</div></section>
+
+<section class="sec d" id="p1"><div>
+  <h2>December 31, one small apartment</h2>
+  <p class="task">Read what happened. Then close your eyes and tell me the story in your own words.</p>
+  <div class="time">
+    <div><b>11:00</b>Everyone is eating, talking, and laughing. A small Christmas tree is standing on the table with an old gold star on top.</div>
+    <div><b>11:30</b>Suddenly, all the lights go out.</div>
+    <div><b>11:31</b>There's a loud crash in the dark.</div>
+    <div><b>11:35</b>Someone knocks on the front door.</div>
+    <div><b>11:36</b>The lights come back on. The tree is on the floor, and the gold star is gone!</div>
+  </div>
+  <p class="help" style="margin-top:1.6em"><b>Now guess:</b><span>Maybe someone…</span><span>I have a feeling that…</span><span>What if…?</span><span>There are really three mysteries here: …</span></p>
+</div></section>
+
+<section class="sec d" id="p2" style="padding-top:2vh"><div>
+  <h2>Meet the guests</h2>
+  <p class="task">You're the detective tonight. This is what everyone says first. Who do you believe, and who is hiding something? Explain why.</p>
+  <div class="grid" style="--n:5" id="guests"></div>
+</div></section>
+
+<section class="sec" id="v1"><div>
+  <h2>Talk like a detective</h2>
+  <p class="task">What do the words in bold mean? Say it in your own words, then we'll check.</p>
+  <div class="grid" style="--n:4" id="words"></div>
+</div></section>
+
+<section class="sec" id="v2" style="padding-top:2vh"><div>
+  <h2>What would you say?</h2>
+  <p class="task">Find the best answer to each sentence. Click one on the left, then one on the right.</p>
+  <div class="mt" id="mt"><div class="col"></div><div class="col"></div></div>
+</div></section>
+
+<section class="sec g" id="g1"><div>
+  <h2>Where's Dan?</h2>
+  <p class="task">The party starts at seven. It's eight, and Dan isn't here. Four people talk about him. What does each person mean?</p>
+  <div class="grid" style="--n:2" id="q3"></div>
+  <button class="show" id="rb" type="button" style="margin-top:.9em">Show the rule</button>
+  <div class="rule" id="rule" hidden>
+    <div><b>must have done</b><span>I'm almost sure it happened</span><span>He <b>must have missed</b> the train.</span></div>
+    <div><b>might / could have done</b><span>maybe it happened, maybe not</span><span>He <b>might have gone</b> to the old address.</span></div>
+    <div><b>can't have done</b><span>I'm almost sure it didn't happen</span><span>He <b>can't have forgotten</b>. (not “mustn't have”)</span></div>
+    <div><b>should have done</b><span>it was a good idea, but it didn't happen</span><span>He <b>should have left</b> earlier.</span></div>
+  </div>
+</div></section>
+
+<section class="sec g" id="g2" style="padding-top:2vh"><div>
+  <h2>Must have, might have, can't have, should have</h2>
+  <p class="task">First try right: a point for you. Wrong: a point for me.</p>
+  <div class="grid" style="--n:4" id="q4"></div>
+</div></section>
+
+<section class="sec d" id="c1"><div>
+  <h2>Look around the apartment</h2>
+  <p class="task">Choose a room and look at the clue. What must have happened? What can't have happened?</p>
+  <div class="flat"><div class="plan" id="plan"></div><div class="note" id="note" aria-live="polite"><h3>Six clues</h3><p>Where do you want to start?</p></div></div>
+  <p class="help"><b>Think out loud:</b><span>Someone must have…</span><span>He or she might have…, because…</span><span>It can't have been…</span><span>This doesn't add up, because…</span></p>
+</div></section>
+
+<section class="sec d" id="c2" style="padding-top:2vh"><div>
+  <h2>Ask the guests</h2>
+  <p class="task">Make a full question from the words and ask me. I'm playing all five guests. Then we'll open the answer.</p>
+  <div class="grid" style="--n:5" id="ask"></div>
+</div></section>
+
+<section class="sec d" id="c3" style="padding-top:2vh"><div>
+  <h2>So, who did it?</h2>
+  <p class="task">Choose a guest for each mystery. Tell me how you know. When you're ready, open the envelope.</p>
+  <div class="grid" id="solve"></div>
+  <p class="help"><b>Tell me your theory:</b><span>First of all, …</span><span>The dead giveaway was…</span><span>We can rule out…, because…</span><span>So it must have been…</span></p>
+</div></section>
+
+<section class="sec" id="s1"><div>
+  <h2>They should have thought about it</h2>
+  <p class="task">What should each person have done? What shouldn't they have done? Say your idea first, then look at mine.</p>
+  <div class="grid" id="should"></div>
+</div></section>
+
+<section class="sec g" id="s2"><div>
+  <h2>What on earth happened?</h2>
+  <p class="task">Spin the wheel. Give me three ideas: one with <b>must have</b>, one with <b>might have</b>, and one with <b>can't have</b>. The funnier, the better.</p>
+  <div class="spinbox"><div><div class="wheel" id="wheel"></div><button class="go" id="spin" type="button">Spin</button></div><div class="big" id="question" aria-live="polite">Ready?</div></div>
+</div></section>
+
+<section class="sec" id="s3"><div>
+  <h2>Case closed. Now, real life</h2>
+  <p class="task">Detectives aren't the only people who look for clues. Choose three questions and talk about them.</p>
+  <div class="grid" style="--n:2">
+    <div class="card"><p><span class="num">1</span>Why do people jump to conclusions so easily? Can we learn not to?</p></div>
+    <div class="card"><p><span class="num">2</span>A friend reads your message and doesn't answer for two days. What might have happened? What do most people think first?</p></div>
+    <div class="card"><p><span class="num">3</span>What's a dead giveaway that someone isn't telling the truth? Or is that a myth?</p></div>
+    <div class="card"><p><span class="num">4</span>Is it ever OK to cover for a friend? Where's the line?</p></div>
+    <div class="card"><p><span class="num">5</span>Has a holiday party ever gone wrong for you? What happened?</p></div>
+    <div class="card"><p><span class="num">6</span>What's one thing you should have done in 2026, and it's still not too late?</p></div>
+  </div>
+  <p class="help"><b>Build your idea:</b><span>From my experience, …</span><span>It depends on…</span><span>What usually happens is…</span><span>That's why I think…</span></p>
+</div></section>
+
+<script>
+const $=i=>document.getElementById(i),fill=(id,a,f)=>$(id).innerHTML=a.map(f).join('');
+const bold=s=>s.replace(/\*(.+?)\*/g,'<b>$1</b>'),num=i=>`<span class="num">${i+1}</span>`;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const S={y:0,m:0},point=k=>$('s'+k).textContent=++S[k];
+const reveal=(t,l='Check')=>`<button class="show" type="button" data-l="${l}">${l}</button><p class="ans" hidden>${t}</p>`;
+
+/* quiz: the first option is right */
+function quiz(id,items){items.forEach((it,i)=>{let tried=false;const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<p>${num(i)}${bold(it[0]).replace('___','<span class="gap">?</span>')}</p><div class="row"></div><p class="ans" hidden>${it[2]||''}</p>`;
+  const r=c.querySelector('.row');
+  shuffle(it[1]).forEach(t=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=t;
+    b.onclick=()=>{const ok=t===it[1][0];if(!tried){tried=true;point(ok?'y':'m')}b.disabled=true;if(!ok){b.classList.add('wrong');return}
+      b.classList.add('right');r.querySelectorAll('button').forEach(x=>x.disabled=true);const g=c.querySelector('.gap');if(g)g.textContent=t;if(it[2])c.querySelector('.ans').hidden=false};r.append(b)});
+  $(id).append(c)})}
+quiz('q1',[
+ ["Wear ___ you want. Pajamas are fine too!",["whatever","whoever","wherever"],"Any clothes, it doesn't matter what."],
+ ["Come ___ you're ready. We start at seven, but nobody is ever on time.",["whenever","whatever","whoever"],"Any time."],
+ ["___ gets here first has to help me with the salad.",["Whoever","Whatever","Whenever"],"The person who gets here first."],
+ ["Sit ___ you like, but not on the cat.",["wherever","whatever","whoever"],"Any place."],
+ ["Hide your presents! ___ my nephew sees a box, he shakes it.",["Whenever","Whatever","Whoever"],"Every time he sees a box."],
+ ["___ brought the karaoke machine last year, please don't do it again.",["Whoever","Whatever","Wherever"],"The person who brought it."],
+ ["___ you do, don't open the bedroom door. Persik is asleep in there.",["Whatever","Whenever","Whoever"],"“Whatever you do, don't…” = this is very important."],
+ ["“Pizza or sushi after midnight?” “___. I'm happy with both.”",["Whatever","Whoever","Wherever"],"“I don't mind.” Careful: just “Whatever!” can sound rude."]]);
+
+const col=['#B92C55','#1D6A58','#D99A2B','#54264A','#D4607F','#2F7F93'];
+fill('orn',["Whenever I feel stressed, I…","Whoever invented … is a genius!","Wherever I go, I always take…","On January 1, I can do whatever I want, so…","Whatever people say, I still think…","Whoever wants to be my friend has to…"],(q,i)=>`<button type="button" data-q="${q}" aria-label="Ornament ${i+1}"><svg viewBox="0 0 100 150"><path d="M50 0V${28+(i%2)*18}" stroke="#1D6A58" stroke-width="2.5"/><g transform="translate(0 ${(i%2)*18})"><rect x="41" y="26" width="18" height="13" rx="3" fill="#F4CF84"/><circle cx="50" cy="76" r="39" fill="${col[i]}"/>${['<path d="M12 68Q50 90 88 68M13 82Q50 104 87 82" fill="none" stroke="#fff" stroke-width="4" opacity=".75"/>','<path d="M50 52l6 17 18 1-14 11 5 18-15-10-15 10 5-18-14-11 18-1z" fill="#F4CF84"/>','<path d="M13 72l12-10 12 10 13-10 13 10 12-10 12 10" fill="none" stroke="#fff" stroke-width="5"/><path d="M15 90l11-8 12 8 12-8 12 8 12-8 11 8" fill="none" stroke="#fff" stroke-width="3"/>'][i%3]}</g></svg></button>`);
+$('orn').onclick=e=>{const b=e.target.closest('button');if(b){b.classList.add('seen');$('ornq').textContent=b.dataset.q}};
+
+/* faces */
+const face=(skin,hair,shirt,x='')=>`<svg viewBox="0 0 120 120" aria-hidden="true"><clipPath id="f${hair.length}${x.length}"><circle cx="60" cy="60" r="58"/></clipPath><circle cx="60" cy="60" r="58" fill="#FBE1E8"/><g clip-path="url(#f${hair.length}${x.length})">${hair}<path d="M18 122q4-32 42-32t42 32z" fill="${shirt}"/><path d="M50 78h20v14q-10 9-20 0z" fill="${skin}"/><ellipse cx="60" cy="60" rx="24" ry="27" fill="${skin}"/><circle cx="51" cy="59" r="2.8" fill="#331A2E"/><circle cx="69" cy="59" r="2.8" fill="#331A2E"/>${x}</g></svg>`;
+const smile='<path d="M51 71q9 8 18 0" fill="none" stroke="#331A2E" stroke-width="2.6" stroke-linecap="round"/>',flat='<path d="M53 73q7-4 14 0" fill="none" stroke="#331A2E" stroke-width="2.6" stroke-linecap="round"/>';
+const F={
+ Vera:face('#F2C4A2','<path d="M30 100V56q0-34 30-34t30 34v44z" fill="#7A3B26"/>','#B92C55','<path d="M35 56q2-24 25-24t25 24q-14-2-22-14-8 13-28 14z" fill="#7A3B26"/>'+flat),
+ Rose:face('#F0CDB4','<circle cx="60" cy="20" r="14" fill="#D9D3DC"/><circle cx="60" cy="52" r="31" fill="#D9D3DC"/>','#8C6BB1','<path d="M35 52q4-20 25-20t25 20q-12-8-25-8t-25 8z" fill="#D9D3DC"/><g fill="none" stroke="#331A2E" stroke-width="2.2"><circle cx="50" cy="59" r="8.5"/><circle cx="70" cy="59" r="8.5"/><path d="M58.500 59h3"/></g>'+smile),
+ Dan:face('#D9A27C','<path d="M34 60V44q4-20 26-20t26 20v16z" fill="#2B2024"/>','#1D6A58','<path d="M36 52q0-22 24-22t24 22q-10-10-24-10t-24 10z" fill="#2B2024"/><path d="M37 66q3 24 23 24t23-24q-6 8-13 5-10-4-20 0-7 3-13-5z" fill="#2B2024"/><path d="M52 77q8 6 16 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'),
+ Theo:face('#F6CFAF','<path d="M31 58q-4-34 29-36 33 2 29 36z" fill="#D9862B"/>','#D99A2B','<path d="M35 52l4-17 9 9 6-13 8 12 8-11 6 11 9-8 1 17q-26-10-51 0z" fill="#D9862B"/><g fill="#C67A4E"><circle cx="46" cy="67" r="1.500"/><circle cx="51" cy="69" r="1.500"/><circle cx="69" cy="69" r="1.500"/><circle cx="74" cy="67" r="1.500"/></g><path d="M50 74q10 6 20-3" fill="none" stroke="#331A2E" stroke-width="2.6" stroke-linecap="round"/>'),
+ Zoe:face('#C98E69','<path d="M27 92q-3-70 33-70t33 70q-10 5-18 2H45q-9 3-18-2z" fill="#331A2E"/>','#9CC3DC','<path d="M35 54q1-23 25-23t25 23q-26 0-34-13-3 11-16 13z" fill="#331A2E"/><path d="M51 72q5-4 9-1 4-3 9 1-9 9-18 0z" fill="#C22047"/><g fill="#fff"><circle cx="40" cy="106" r="3"/><circle cx="60" cy="112" r="3"/><circle cx="80" cy="106" r="3"/></g>')};
+fill('guests',[["Vera","the host","That star was my great-grandmother's! I'm not crying. It's the onions."],["Rose","Vera's grandma, 78","I was in the bathroom, dear. At my age, everything takes time."],["Dan","Vera's cousin","I only wanted to sing one song! OK, maybe ten."],["Theo","Vera's nephew, 9","I didn't touch anything. And I never go near presents."],["Zoe","the neighbor","I was fast asleep. The noise woke me up. Is that champagne?"]],
+ x=>`<div class="card guest">${F[x[0]]}<div><h3>${x[0]}</h3><small>${x[1]}</small></div><p>“${x[2]}”</p><div class="row pair"><button class="btn" type="button">I believe it</button><button class="btn" type="button">Hmm…</button></div></div>`);
+
+fill('words',[
+ ["He never helps in the kitchen, and tonight he washed all the dishes. Something's *fishy*.","Strange, maybe not honest."],
+ ["She says she was home, but her car wasn't there. It doesn't *add up*.","To make sense. If a story doesn't add up, something in it is wrong."],
+ ["He said he hated my cookies, but the crumbs on his sweater were *a dead giveaway*.","Something that shows the truth at once."],
+ ["I caught my brother *red-handed*: he was reading my diary!","At the exact moment when he was doing something wrong."],
+ ["I was late again, but my friend *covered for* me and said I was in traffic.","To hide the truth to help someone."],
+ ["He isn't here yet? Don't *jump to conclusions*. Maybe he's parking.","To decide something too fast, before you know the facts."],
+ ["Anna was on a plane at that time, so we can *rule her out*.","To decide that it's not her, or that something isn't possible."],
+ ["After two days, he *came clean*: he was the one who broke the window.","To tell the truth about something you were hiding."]],
+ (x,i)=>`<div class="card"><p>${num(i)}${bold(x[0])}</p>${reveal(x[1])}</div>`);
+
+/* matching: a correct pair slides down and joins into one plate */
+(()=>{const P=[["There's chocolate all over his face.","That's a dead giveaway!"],["He says he was asleep at ten, but he texted me at eleven.","That doesn't add up."],["I opened the fridge, and there she was with my cheesecake.","You caught her red-handed!"],["She didn't say hi this morning. She must hate me!","Don't jump to conclusions."],["Kate was in Spain all week.","OK, we can rule her out."],["If Mom asks, say I was with you. Please!","I'm not going to cover for you."],["I can't keep it a secret any longer. It was me.","Thanks for coming clean."]];
+ const [A,B]=$('mt').children;let s={};
+ const join=(a,b)=>{const all=[...document.querySelectorAll('.m')],was=all.map(e=>e.getBoundingClientRect());A.append(a);B.append(b);a.classList.add('join');b.classList.add('join');
+  all.forEach((e,i)=>{const n=e.getBoundingClientRect();e.animate([{transform:`translate(${was[i].left-n.left}px,${was[i].top-n.top}px)`},{transform:'none'}],{duration:650,easing:'ease-in-out'})})};
+ const add=(c,t,i,k)=>{const b=document.createElement('button');b.type='button';b.className='m';b.textContent=t;b.dataset.i=i;c.append(b);
+  b.onclick=()=>{if(b.classList.contains('ok'))return;if(s[k])s[k].classList.remove('sel');s[k]=b;b.classList.add('sel');if(!s.a||!s.b)return;const x=s.a,y=s.b;s={};x.classList.remove('sel');y.classList.remove('sel');
+   const ok=x.dataset.i===y.dataset.i;[x,y].forEach(e=>{e.classList.add(ok?'ok':'no');if(!ok)setTimeout(()=>e.classList.remove('no'),500)});if(ok)setTimeout(join,250,x,y)}};
+ shuffle(P.map((_,i)=>i)).forEach(i=>add(A,P[i][0],i,'a'));shuffle(P.map((_,i)=>i)).forEach(i=>add(B,P[i][1],i,'b'))})();
+
+const M=["I'm almost sure it happened.","Maybe it happened, maybe not.","I'm almost sure it didn't happen.","It was a good idea, but he didn't do it."],mean=k=>[M[k],...M.filter((_,i)=>i!==k)];
+quiz('q3',[
+ ["“He *must have missed* the train. He's always the last one to leave the house.”",mean(0)],
+ ["“We moved in October. He *might have gone* to the old address.”",mean(1)],
+ ["“He *can't have forgotten*. I called him an hour ago!”",mean(2)],
+ ["“It's snowing, and the roads are terrible. He *should have left* earlier.”",mean(3)]]);
+$('rb').onclick=e=>{const r=$('rule');r.hidden=!r.hidden;e.target.textContent=r.hidden?'Show the rule':'Hide the rule'};
+quiz('q4',[
+ ["Her coat and bag aren't here. She ___ home.",["must have gone","can't have gone","shouldn't have gone"],"The coat and bag tell us."],
+ ["The door was locked all night, so they ___ in through it.",["can't have come","must have come","should have come"],"It's not possible with a locked door."],
+ ["I don't know who called. It ___ my sister, or maybe my mom.",["might have been","must have been","can't have been"],"“Or maybe” = you aren't sure."],
+ ["You ___ me! I was so worried.",["should have called","must have called","might have called"],"It was a good idea, but you didn't do it."],
+ ["Look at his eyes. He ___ much last night.",["can't have slept","must have slept","should have slept"],"You're almost sure he didn't."],
+ ["There's paint on the floor and on the cat. Somebody ___ a poster.",["must have made","can't have made","should have made"],"The paint tells us."],
+ ["I ___ that third plate of salad. Now I can't move.",["shouldn't have eaten","can't have eaten","must have eaten"],"You did it, and it was a bad idea."],
+ ["Where's my phone? I ___ it in the taxi, or maybe it's in my other bag.",["might have left","can't have left","should have left"],"Two possible places, so you aren't sure."]]);
+
+/* apartment */
+const I={
+ phone:'<rect x="28" y="8" width="44" height="84" rx="7" fill="#331A2E"/><rect x="32" y="15" width="36" height="66" fill="#9CC3DC"/><path d="M50 30l13 30H37z" fill="#1D6A58"/><rect x="47" y="60" width="6" height="7" fill="#7A3B26"/><path d="M50 18l2.500 6 6 .5-4.500 4 1.500 6-5.500-3.500-5.500 3.500 1.500-6-4.500-4 6-.5z" fill="none" stroke="#B92C55" stroke-width="1.6" stroke-dasharray="3 2"/>',
+ plug:'<rect x="8" y="56" width="84" height="26" rx="6" fill="#fff" stroke="#331A2E" stroke-width="2"/><g fill="#331A2E"><rect x="16" y="46" width="16" height="18" rx="3"/><rect x="42" y="46" width="16" height="18" rx="3"/><rect x="68" y="46" width="16" height="18" rx="3" fill="#B92C55"/></g><path d="M24 46V28M50 46V24M76 46V30" stroke="#331A2E" stroke-width="4"/><path d="M60 38q-8-9 0-16t0-15" fill="none" stroke="#D99A2B" stroke-width="4" stroke-linecap="round"/><path d="M84 38q-7-8 0-14t0-12" fill="none" stroke="#D99A2B" stroke-width="3" stroke-linecap="round"/>',
+ gift:'<rect x="16" y="40" width="68" height="48" fill="#D4607F"/><rect x="12" y="30" width="76" height="14" fill="#B92C55"/><rect x="44" y="30" width="11" height="58" fill="#F4CF84"/><path d="M50 30q-24-22-22-4 6 7 22 4 16 3 22-4 2-18-22 4z" fill="#F4CF84"/><path d="M60 88l5-14 6 7 5-15 8 6v16z" fill="#fff" stroke="#331A2E" stroke-width="1.5"/>',
+ glue:'<path d="M10 58h80q-2 32-40 32T10 58z" fill="#fff" stroke="#331A2E" stroke-width="2"/><path d="M50 58V36q0-10 14-8" fill="none" stroke="#7b8b95" stroke-width="7"/><g fill="#D99A2B"><circle cx="24" cy="66" r="3"/><circle cx="36" cy="74" r="2.500"/><circle cx="44" cy="66" r="2"/><circle cx="58" cy="78" r="3"/><circle cx="68" cy="66" r="2.500"/><circle cx="78" cy="68" r="3"/></g><path d="M8 48l5-26h12l5 26z" fill="#F4CF84"/><path d="M16 22l3-14 3 14z" fill="#B92C55"/>',
+ cat:'<ellipse cx="50" cy="66" rx="40" ry="22" fill="#E79A4E"/><path d="M86 66q8-26-16-22" fill="none" stroke="#E79A4E" stroke-width="10" stroke-linecap="round"/><path d="M12 58l2-22 12 10h10l12-10 2 22q-4 17-19 17T12 58z" fill="#F0AE66"/><path d="M20 58q4 4 8 0M34 58q4 4 8 0" fill="none" stroke="#331A2E" stroke-width="2.200" stroke-linecap="round"/><path d="M29 64h4l-2 3z" fill="#B92C55"/><path d="M58 50v12M68 49v12" stroke="#B9692A" stroke-width="4" stroke-linecap="round"/>',
+ shoe:'<path d="M10 30q8-4 14 4 14 24 38 28 18 2 26 14H58Q36 74 24 54l-4 34h-6z" fill="#B92C55"/><path d="M66 32l22 5-3 13-21-5z" fill="#331A2E"/><path d="M50 26l17 5-3 14-17-5z" fill="#D99A2B"/><path d="M89 37l6-2-4 14-6 1z" fill="#C22047"/>'};
+const R=[["Living room","phone","Vera's selfie, 11:20","Everyone is smiling, and the tree is standing behind them. But look: there's already no star on it.","Someone must have taken the star before the lights went out. So it can't have disappeared in the dark."],
+ ["Behind the couch","plug","One power strip","A heater, a kettle, and a karaoke machine are all plugged in together. There's a smell of smoke.","That must have been too much electricity. The lights can't have gone out by magic."],
+ ["Under the table","gift","A present with Theo's name on it","The paper is torn on one side, and there are pine needles all over it.","Someone must have tried to open it. They might have hit the table in the dark."],
+ ["Bathroom","glue","A sink full of glitter","There's gold glitter in the sink and an open tube of glue next to it.","Someone must have brought the star here. They might have been fixing it."],
+ ["Bedroom","cat","A locked door","The door has been locked since eight. Persik is sleeping on the guests' coats.","Persik can't have done it. Not this time! We can rule him out."],
+ ["Hallway","shoe","The neighbor's outfit","Zoe is in pajamas. She's also wearing red high heels and lipstick.","She can't have been asleep. She might have been waiting outside the door."]];
+fill('plan',R,(r,i)=>`<button class="room" type="button" data-i="${i}"><svg viewBox="0 0 100 100" aria-hidden="true">${I[r[1]]}</svg>${r[0]}</button>`);
+$('plan').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.room').forEach(x=>x.classList.toggle('on',x===b));const r=R[b.dataset.i];$('note').innerHTML=`<h3>${r[2]}</h3><p>${r[3]}</p>${reveal(r[4],'One idea')}`};
+
+fill('ask',[
+ ["Vera",["when / you / last / see / the star?","When did you last see the star?","At eleven. One of its points was broken, and I was so sad about it."],["who / know / it was broken?","Who knew it was broken?","Only Grandma. She said, ‘Leave it to me.’"]],
+ ["Rose",["how long / you / be / in the bathroom?","How long were you in the bathroom?","Since ten past eleven. And I won't tell you why."],["what / that / on your sleeves?","What's that on your sleeves?","Oh! Gold glitter. Well, it's a party, dear."]],
+ ["Dan",["what / you / do / when the lights went out?","What were you doing when the lights went out?","I'd just plugged in my karaoke machine."],["anyone / ask you / to bring it?","Did anyone ask you to bring it?","No. They asked me not to."]],
+ ["Theo",["where / you / be / when the tree fell?","Where were you when the tree fell?","Near the table. OK, under the table."],["how / the paper / get torn?","How did the paper get torn?","It was dark! I just wanted to feel what was inside."]],
+ ["Zoe",["why / you / wear / lipstick?","Why are you wearing lipstick?","OK, fine. I was hoping someone would invite me in."],["what time / you / knock?","What time did you knock?","At 11:35. I heard a crash and got worried."]]],
+ g=>`<div class="card"><div class="who">${F[g[0]]}<h3>${g[0]}</h3></div>${g.slice(1).map(q=>`<div class="ask"><p class="p">${q[0]}</p><button class="show" type="button" data-l="Open">Open</button><div hidden><p class="ans">${q[1]}</p><p>“${q[2]}”</p></div></div>`).join('')}</div>`);
+
+fill('solve',[["Who turned off the lights?","It was Dan. He plugged in his karaoke machine next to the heater and the kettle, and the power went out."],["Who knocked over the tree?","It was Theo. He was looking for his present in the dark and hit the table. The tree fell down, and he hid."],["Who took the gold star?","It was Rose! She took it to the bathroom at ten past eleven to fix it. At 11:58, the star was back on the tree, as good as new."]],
+ x=>`<div class="card"><h3>${x[0]}</h3><div class="row pair">${Object.keys(F).map(n=>`<button class="btn" type="button">${n}</button>`).join('')}</div>${reveal(x[1],'Open the envelope')}</div>`);
+
+fill('should',[["Dan","He brought the karaoke machine again.","He shouldn't have brought it. He should have read Vera's message!"],["Theo","He wanted to see his present an hour early.","He should have waited until midnight. And he shouldn't have hidden."],["Rose","She took the star and didn't tell anyone.","She should have told Vera. But then it wouldn't have been a surprise!"],["Zoe","She stood outside the door in high heels.","She should have knocked and said hello."],["Vera","She heard her neighbor was alone on New Year's Eve.","She should have invited Zoe."]],
+ x=>`<div class="card"><div class="who">${F[x[0]]}<h3>${x[0]}</h3></div><p>${x[1]}</p>${reveal(x[2],'My idea')}</div>`);
+$('should').insertAdjacentHTML('beforeend','<div class="card" style="background:var(--raspsoft);justify-content:center"><h3>And you?</h3><p>What\'s something you shouldn\'t have bought this year? What\'s something you should have said no to?</p></div>');
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.matches('.show')&&b.dataset.l){const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?b.dataset.l:'Hide'}
+ if(b.closest('.pair')){const on=b.classList.contains('on');b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));if(!on)b.classList.add('on')}});
+
+/* wheel */
+(()=>{const Q=["Your neighbor is carrying a mattress up the stairs at two in the morning.","You open your suitcase at the hotel. All the clothes in it are for a baby.","A stranger on the bus smiles at you and says, “Thank you for yesterday.”","You come home, and there's a pineapple in front of your door.","Your friend came back from vacation with completely white hair.","Your phone shows 47 missed calls from your dentist.","There's a snowman on your balcony. You live on the ninth floor.","Everyone at the café is wearing a Santa hat, except one very sad man."];
+ const n=Q.length,seg=360/n,cs=['#B92C55','#1D6A58','#54264A','#B8791A'];let rot=0,left=[];
+ const pt=(a,r)=>{a*=Math.PI/180;return (180+r*Math.sin(a))+' '+(180-r*Math.cos(a))};
+ $('wheel').innerHTML='<svg viewBox="0 0 360 360" aria-hidden="true"><g class="spin">'+Q.map((_,i)=>`<path d="M180 180L${pt(i*seg,168)}A168 168 0 0 1 ${pt((i+1)*seg,168)}Z" fill="${cs[i%4]}" stroke="#fff" stroke-width="3"/><g transform="translate(${pt((i+.5)*seg,118)})"><text>${i+1}</text></g>`).join('')+'</g><circle cx="180" cy="180" r="18" fill="#fff"/><path d="M180 32L164 2H196Z" fill="#F4CF84" stroke="#3B1833" stroke-width="3"/></svg>';
+ const g=$('wheel').querySelector('.spin');
+ $('spin').onclick=e=>{const b=e.target;b.disabled=true;if(!left.length)left=shuffle(Q.map((_,i)=>i));const k=left.pop();rot+=1440+((360-(k+.5)*seg-rot%360)%360+360)%360;g.style.transform=`rotate(${rot}deg)`;setTimeout(()=>{b.disabled=false;$('question').textContent=Q[k]},3700)}})();
+
+/* hero: flashlight on a fallen tree, the star is missing */
+(()=>{const ball=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+ $('scene').innerHTML=`<path d="M0 470H700" stroke="#7A4569" stroke-width="4"/>
+ <rect x="70" y="40" width="170" height="190" fill="#24102A" stroke="#7A4569" stroke-width="8"/><path d="M155 40V230M70 135H240" stroke="#7A4569" stroke-width="6"/>${[[100,75],[130,110],[190,70],[215,105],[95,170],[135,200],[185,165],[220,200]].map(p=>ball(p[0],p[1],4,'#fff')).join('')}
+ <path d="M676 40L82 468A290 52 0 0 0 659 484L694 50Z" fill="#F4CF84" opacity=".2"/><ellipse cx="370" cy="478" rx="290" ry="52" fill="#F4CF84" opacity=".3"/><g transform="rotate(-54 688 38)"><rect x="668" y="-4" width="40" height="44" rx="5" fill="#E4CBD6"/><rect x="674" y="-60" width="28" height="60" rx="5" fill="#B92C55"/></g>
+ <g transform="rotate(-82 400 400) translate(400 390)"><rect x="-13" y="92" width="26" height="52" fill="#8A5136"/><path d="M-44 144H44L34 182H-34Z" fill="#B92C55"/><path d="M0-190L62-88H30L92 0H48L112 96H-112L-48 0H-92L-30-88H-62Z" fill="#1D6A58"/><path d="M0-190L62-88H30L92 0H48L112 96H0Z" fill="#268069"/>
+ <path d="M-40-88Q0-62 46-96M-70 0Q0 34 74-12M-92 84Q0 100 92 70" fill="none" stroke="#F4CF84" stroke-width="5"/>${ball(-18,-40,11,'#F4CF84')+ball(26,-52,10,'#D4607F')+ball(-44,52,13,'#D4607F')+ball(20,44,12,'#F4CF84')+ball(62,66,11,'#fff')+ball(4,-120,9,'#fff')}
+ <path d="M0-246l10 27 29 1-23 18 8 28-24-16-24 16 8-28-23-18 29-1z" fill="none" stroke="#F4CF84" stroke-width="4" stroke-dasharray="9 7"/></g>
+ ${ball(300,506,15,'#B92C55')+ball(498,512,12,'#F4CF84')+ball(180,500,10,'#268069')}
+ <path d="M385 505l14 6-9 13-15-5zM408 519l16-3 3 13-14 4z" fill="#D4607F"/>`})();
+</script>
+</body>
+</html>
