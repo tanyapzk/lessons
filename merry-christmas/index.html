@@ -21,11 +21,12 @@ p,.in2,.sw span,h2,h3{text-wrap:pretty}
 body{margin:0;background:var(--ice);color:var(--ink);font:500 clamp(17px,1.27vw,23px)/1.4 var(--body)}
 p{margin:0}button{font:inherit;color:inherit}b{font-weight:700}
 .in{max-width:1480px;margin:auto;padding:0 clamp(18px,5vw,74px)}
-.hero{background:var(--sky);color:#fff;position:relative;height:86vh;min-height:520px;overflow:hidden;text-align:center}
-.hero h1{position:relative;z-index:1;font:400 clamp(3.4rem,10vw,10rem)/1 var(--head);margin:0;padding-top:9vh;color:var(--cream)}
-.hero svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.hero{background:var(--sky);color:#fff;position:relative;height:88vh;min-height:380px;overflow:hidden;text-align:center}
+.hero{display:flex;flex-direction:column}
+.hero h1{position:relative;z-index:1;font:400 min(11vw,21vh)/1.15 var(--head);margin:0;padding-top:3vh;color:var(--cream);-webkit-text-stroke:.09em var(--sky2);paint-order:stroke fill}
+.hero #street{flex:1;min-height:0;width:100%;overflow:visible;display:block}
 section{padding:5.5vh 0 6vh}
-h2{font:400 clamp(2rem,3.5vw,3.3rem)/1.1 var(--head);margin:0 0 .18em;color:var(--brick)}
+h2{font:400 clamp(1.9rem,min(3.7vw,6.6vh),3.5rem)/1.1 var(--head);margin:0 0 .18em;color:var(--brick)}
 h3{font:400 1.3em/1.15 var(--head);margin:0;color:var(--brick)}
 .task{max-width:62em;margin-bottom:.9em;font-size:1.05em}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(var(--n,3),1fr)}
@@ -48,63 +49,68 @@ h3{font:400 1.3em/1.15 var(--head);margin:0;color:var(--brick)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:.9em}.chips span{background:var(--greensoft);border-radius:10px;padding:.22em .75em}.chips b{color:var(--ok)}
 
 /* the house */
-#cal{background:var(--sky);color:#fff;padding-bottom:0;overflow:hidden}
+#cal{background:var(--sky);color:#fff;padding:3vh 0 0;overflow:hidden}
 #cal h2{color:var(--gold)}
-.house{width:min(100%,980px);margin:0 auto;position:relative}
+.house{--d:clamp(74px,14.2vh,138px);width:min(100%,calc(var(--d)*7.1));margin:0 auto;position:relative}
 .roof{display:block;width:112%;margin:0 -6% -2px}
-.wall{background:var(--brick);background-image:linear-gradient(var(--brick2) 2px,transparent 2px),linear-gradient(90deg,var(--brick2) 2px,transparent 2px);background-size:46px 23px;border:solid var(--cream);border-width:0 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 20px;padding:16px 34px 0;justify-items:center;align-items:end}
-.door{position:relative;width:100%;max-width:172px;height:138px;border:7px solid var(--cream);border-radius:60px 60px 6px 6px;background:var(--gold);padding:0;cursor:pointer;overflow:hidden;color:var(--ink)}
+.wall{background:var(--brick);background-image:linear-gradient(var(--brick2) 2px,transparent 2px),linear-gradient(90deg,var(--brick2) 2px,transparent 2px);background-size:46px 23px;border:solid var(--cream);border-width:0 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--d)*.1) 20px;padding:calc(var(--d)*.1) calc(var(--d)*.24) 0;justify-items:center;align-items:end}
+.door{position:relative;width:100%;max-width:calc(var(--d)*1.25);height:var(--d);border:calc(var(--d)*.05) solid var(--cream);border-radius:60px 60px 6px 6px;background:var(--gold);padding:0;cursor:pointer;overflow:hidden;color:var(--ink)}
 .door:after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background:#fff}
-.door svg{position:absolute;inset:8px 0 0;margin:auto;height:92px;width:100%}
+.door svg{position:absolute;inset:6% 0 0;margin:auto;height:68%;width:100%}
 .door i{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(#1F6A4D 0 9px,#185640 9px 12px);transition:transform .7s ease}
 .door i:nth-of-type(1){left:0;transform-origin:0 0;border-right:1px solid #0F3B2B}.door i:nth-of-type(2){right:0;transform-origin:100% 0;border-left:1px solid #0F3B2B}
-.door em{position:absolute;left:50%;top:50%;translate:-50% -50%;width:62px;height:62px;border-radius:50%;background:var(--cream);color:var(--brick);font:700 32px/62px var(--body);z-index:1;transition:.5s}
+.door em{position:absolute;left:50%;top:50%;translate:-50% -50%;width:calc(var(--d)*.48);height:calc(var(--d)*.48);border-radius:50%;background:var(--cream);color:var(--brick);font:700 calc(var(--d)*.25)/calc(var(--d)*.48) var(--body);z-index:1;transition:.5s}
 .door.open i{transform:scaleX(.09)}
-.door.open em{top:calc(100% - 29px);left:33px;width:36px;height:36px;font-size:21px;line-height:36px}
+.door.open em{top:calc(100% - var(--d)*.22);left:calc(var(--d)*.25);width:calc(var(--d)*.28);height:calc(var(--d)*.28);font-size:calc(var(--d)*.16);line-height:calc(var(--d)*.28)}
 .door:hover em{background:var(--gold)}
-.door.main{height:176px;border-radius:14px 14px 0 0;max-width:150px}
+.door.main{height:calc(var(--d)*1.26);border-radius:14px 14px 0 0;max-width:calc(var(--d)*1.08)}
 .door.main i{background:#174A66}.door.main:after{height:0}
-.door.main svg{top:26px;height:104px;bottom:auto}
+.door.main svg{top:14%;height:62%;bottom:auto}
 .snow{display:block;width:100%;height:46px;margin-top:-14px;position:relative}
 
-.panel{display:none}.panel.open{display:block;min-height:100vh}
+.panel{display:none}.panel.open{display:block}
+.fit{padding:0}.fit>.in{font-size:var(--fs,20px);min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:2.6vh;padding-bottom:2.6vh}
+.fit.m>.in{min-height:0}.fit.m .ans[hidden]{display:block!important}
+.fit>.in>.grid,.fit>.in>.big,.fit>.in>.toast{flex:1 1 auto}.fit>.in>.grid{grid-auto-rows:1fr}.fit>.in>.two{flex:none}
+.fit .task{margin-bottom:.7em;font-size:1em;max-width:none}.fit .help{margin-top:.7em;font-size:.92em}
+.fit .card.c{justify-content:center}
+.pager{display:flex;gap:10px;align-items:center;margin-top:.6em}
 .top{display:flex;justify-content:space-between;gap:20px;align-items:center}
 .back{background:var(--green);color:#fff;border:0;border-radius:12px;padding:.32em 1em;cursor:pointer;white-space:nowrap}
 .back:hover{background:#174F39}
-.big{text-align:center;background:#fff;border:3px solid var(--gold);border-radius:22px;padding:1.1em 1.4em;min-height:7em;display:grid;align-items:center;font:400 1.65em/1.3 var(--head)}
-.box{border:0;background:none;padding:0;cursor:pointer;min-height:225px;border-radius:18px}
-.box .front{display:grid;justify-items:center;gap:2px}.box .front svg{width:170px;height:165px}
+.big{text-align:center;background:#fff;border:3px solid var(--gold);border-radius:22px;padding:.6em 1em;min-height:4.4em;display:grid;align-items:center;font:400 1.65em/1.3 var(--head)}
+.box{border:0;background:none;padding:0;cursor:pointer;min-height:8em;border-radius:18px}
+.box .front{display:grid;justify-items:center;gap:2px}.box .front svg{width:6.6em;height:6.2em}
 .box .front span{font:700 1.5em/1 var(--body);color:var(--brick)}
 .box .in2{display:none;background:#fff;border:3px solid var(--gold);border-radius:18px;height:100%;padding:.8em 1em;place-items:center;text-align:center;font:400 1.4em/1.25 var(--head)}
 .box.open .front{display:none}.box.open .in2{display:grid}
 .letter{background:#fff;border-radius:6px;padding:1em 1.2em;box-shadow:0 3px 14px rgba(20,50,65,.13);border-top:8px solid var(--brick);display:flex;flex-direction:column;gap:.5em}
 .letter:nth-child(2){border-color:var(--green)}.letter:nth-child(3){border-color:var(--gold)}
-.sw{min-height:112px;border:2px solid var(--line);border-radius:16px;background:var(--brick);color:#fff;cursor:pointer;padding:.5em .7em;display:grid;place-items:center;text-align:center;line-height:1.25}
+.sw{min-height:4.6em;border:2px solid var(--line);border-radius:16px;background:var(--brick);color:#fff;cursor:pointer;padding:.5em .7em;display:grid;place-items:center;text-align:center;line-height:1.25}
 .sw .n{font:700 2em/1 var(--body)}.sw.y,.sw.m{color:var(--ink);background:var(--greensoft);border-color:var(--green)}.sw.m{background:var(--goldsoft);border-color:var(--gold)}
 .sw small{font-weight:700;letter-spacing:.03em}.sw:disabled{cursor:default}
 .turn{font:400 1.5em/1.2 var(--head);color:var(--green);margin-bottom:.5em;min-height:1.2em}
-.steps .card{flex-direction:row;align-items:center;gap:1em}.steps .num{font-size:1.9em;width:1em;text-align:center;margin:0}
+.steps .card{flex-direction:row;align-items:center;gap:1em}.steps .card>div{display:grid;grid-template-columns:12.5em 1fr;gap:.6em;align-items:center;flex:1}.steps .card p{font-size:1.25em}.steps .num{font-size:1.9em;width:1em;text-align:center;margin:0}
 .toast{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center}
-.toast svg{width:100%;max-height:360px;display:block}
+.toast svg{width:100%;max-height:46vh;display:block}
 #gl{transform-box:fill-box;transform-origin:50% 100%}#gr{transform-box:fill-box;transform-origin:50% 100%}
 .cl #gl{animation:l .9s ease}.cl #gr{animation:r .9s ease}
 @keyframes l{45%{transform:translateX(17px) rotate(7deg)}}@keyframes r{45%{transform:translateX(-17px) rotate(-7deg)}}
 :focus-visible{outline:3px solid var(--brick);outline-offset:3px}#cal :focus-visible{outline-color:#fff}
 [hidden]{display:none!important}
 @media (max-width:1000px){.grid{grid-template-columns:repeat(min(var(--n,3),2),1fr)}.toast{grid-template-columns:1fr}}
-@media (max-width:640px){.grid{grid-template-columns:1fr}.grid.keep{grid-template-columns:1fr 1fr}.wall{gap:10px 8px;padding:12px 8px 0;border-width:0 5px}.door{height:98px;border-width:4px}.door.main{height:120px}.door em{width:42px;height:42px;font-size:24px;line-height:42px}.door svg{height:62px}.door.main svg{height:70px}.door.open em{width:26px;height:26px;font-size:15px;line-height:26px;top:calc(100% - 21px);left:20px}.top{flex-direction:column;align-items:flex-start;gap:6px}}
+@media (max-width:640px){.steps .card>div{grid-template-columns:1fr;gap:0}.grid{grid-template-columns:1fr}.grid.keep{grid-template-columns:1fr 1fr}.house{--d:86px;width:100%}.wall{gap:10px 8px;padding:12px 8px 0;border-width:0 5px}.door{border-radius:34px 34px 5px 5px}.top{flex-direction:column;align-items:flex-start;gap:6px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.door i,.door em{transition:none}.cl #gl,.cl #gr{animation:none}}
 </style>
 </head>
 <body>
-<header class="hero"><h1>Merry Christmas!</h1><svg id="street" viewBox="0 0 1440 740" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A snowy street with colorful houses and an orange cat on a roof"></svg></header>
+<header class="hero"><h1>Merry Christmas!</h1><svg id="street" viewBox="0 228 1440 512" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A snowy street with colorful houses and an orange cat on a roof"></svg></header>
 
-<section id="w"><div class="in">
+<section id="w" class="fit"><div class="in">
   <h2>Another cookie?</h2>
   <p class="task">Let's warm up before we open the doors. Choose the right word and say the whole sentence.</p>
   <div class="chips"><span><b>another</b> cookie: one more, or a different one</span><span><b>the other</b> cookie: the second of two</span><span><b>other</b> cookies: different ones</span><span><b>others</b> other people or things</span><span><b>the others</b> all the rest</span></div>
-  <div class="grid" style="--n:4" id="q0"></div>
-  <p class="help"><b>And you?</b><span>What's <b style="margin:0">another</b> holiday you love?</span><span>What do <b style="margin:0">other</b> families do at Christmas, but yours doesn't?</span></p>
+  <div class="grid" style="--n:2" data-pg="4" id="q0"></div>
 </div></section>
 
 <section id="cal"><div class="in">
@@ -115,69 +121,68 @@ h3{font:400 1.3em/1.15 var(--head);margin:0;color:var(--brick)}
 </section>
 
 <main id="panels">
-<section class="panel" data-t="What do you say?">
+<section class="panel fit" data-t="What do you say?">
   <p class="task">Choose the answer that sounds natural.</p>
-  <div class="grid" id="q1"></div>
+  <div class="grid" data-pg="3" id="q1"></div>
   <p class="help"><b>Now say “Merry Christmas!” to me like…</b><span>1. a very tired cashier</span><span>2. a grandma who hasn't seen me for a year</span><span>3. the Grinch</span></p>
 </section>
-<section class="panel" data-t="Which one is you?">
+<section class="panel fit" data-t="Which one is you?">
   <p class="task">Which one are you in December? Who in your family is each of the others?</p>
-  <div class="grid" style="--n:4" id="types"></div>
-  <div class="grid" style="margin-top:12px">
+  <div class="grid" style="--n:2" id="types"></div>
+  <div class="grid two" style="margin-top:12px">
     <div class="card soft"><p><span class="num">1</span>Which two of them should never plan a party together? Why?</p></div>
     <div class="card soft"><p><span class="num">2</span>Which one were you as a child? When did you change?</p></div>
     <div class="card soft"><p><span class="num">3</span>What do you think? Which one am I?</p></div></div>
   <p class="help"><b>You can say:</b><span>I'm definitely…</span><span>I'm somewhere between … and …</span><span>I used to…, but now…</span></p>
 </section>
-<section class="panel" data-t="Real or made up?">
+<section class="panel fit" data-t="Real or made up?">
   <p class="task">Some of these traditions are real, and I invented the others. What do you think? Explain why, then choose.</p>
-  <div class="grid" style="--n:4" id="real"></div>
+  <div class="grid" style="--n:2" data-pg="4" id="real"></div>
   <p class="help"><b>You can say:</b><span>No way that's real!</span><span>It sounds crazy, but…</span><span>I bet you made that up.</span><span>I'd love to try that!</span></p>
 </section>
-<section class="panel" data-t="Guess the movie">
+<section class="panel fit" data-t="Guess the movie">
   <p class="task">These are the worst movie descriptions ever. Which Christmas movies are they?</p>
-  <div class="grid" style="--n:4" id="movies"></div>
+  <div class="grid" style="--n:2" data-pg="4" id="movies"></div>
   <p class="help"><b>Your turn! Describe any movie badly, and I'll guess:</b><span>It's about someone who…</span><span>Everything goes wrong when…</span><span>In the end, …</span></p>
 </section>
-<section class="panel" data-t="Oh, you shouldn't have!">
+<section class="panel fit" data-t="Oh, you shouldn't have!">
   <p class="task">I got you a present! Say a number, look inside, and be very, very polite. Then tell me what you really think.</p>
   <div class="grid keep" id="gifts"></div>
   <p class="help"><b>Be nice:</b><span>Oh, you shouldn't have!</span><span>Wow, I've never seen anything like it!</span><span>How did you know?</span><span>It's so… unusual!</span><span>I know exactly where I'll put it.</span></p>
 </section>
-<section class="panel" data-t="Dinner with Aunt Linda">
+<section class="panel fit" data-t="Dinner with Aunt Linda">
   <p class="task">It's Christmas dinner, and I'm your aunt. I ask a lot of questions! Get out of each one politely, then change the topic.</p>
   <div class="big" id="aunt" aria-live="polite">“Sit next to me, honey! We have so much to talk about.”</div>
   <div class="row" style="margin-top:12px"><button class="go" type="button" id="auntb">Next question</button><span id="auntn"></span></div>
-  <div class="grid" style="--n:2;margin-top:4px">
+  <div class="grid two" style="--n:2;margin-top:4px">
   <p class="help"><b>Get out of it:</b><span>That's a long story!</span><span>I'd rather not talk about work today.</span><span>Ask me again next year!</span><span>Why do you ask?</span></p>
   <p class="help"><b>Change the topic:</b><span>Speaking of…, how's your…?</span><span>Anyway, have you tried the…?</span><span>That reminds me! Did you…?</span></p></div>
 </section>
-<section class="panel" data-t="What I love about Christmas is…">
+<section class="panel fit" data-t="What I love about Christmas is…">
   <p class="task">Put the important part at the end, and it sounds much more alive. Say each sentence in a new way.</p>
-  <div class="grid" style="--n:2"><div class="grid" style="--n:1" id="cleft"></div>
-  <div class="card soft" style="justify-content:space-evenly;font-size:1.12em"><h3>Now finish them about you</h3><p><span class="num">1</span>What I love about Christmas is…</p><p><span class="num">2</span>What drives me crazy about the holidays is…</p><p><span class="num">3</span>All I want this week is…</p><p><span class="num">4</span>The thing that surprised me most this year was…</p><p><span class="num">5</span>What nobody knows about me is…</p></div></div>
+  <div class="grid" style="--n:2" data-pg="4" id="cleft"></div>
 </section>
-<section class="panel" data-t="Two Christmases">
+<section class="panel fit" data-t="Two Christmases">
   <p class="task">Some people celebrate on December 25, and others on January 7. And some lucky people do both! Choose three questions.</p>
   <div class="grid" id="two"></div>
   <p class="help"><b>Compare them:</b><span>It's a much bigger deal than…</span><span>It's not as … as…</span><span>Some people…, while others…</span><span>The main difference is that…</span></p>
 </section>
-<section class="panel" data-t="Dear Santa">
+<section class="panel fit" data-t="Dear Santa">
   <p class="task">Today you're Santa, and you're also a psychologist. Choose a letter and answer it out loud.</p>
   <div class="grid" id="letters"></div>
   <p class="help"><b>Dear…,</b><span>It sounds like you…</span><span>I can't bring you…, but…</span><span>Have you ever thought about…?</span><span>Let's make a deal: …</span></p>
 </section>
-<section class="panel" data-t="Gift swap">
+<section class="panel fit" data-t="Gift swap">
   <p class="task">On your turn, open a new gift or steal one of mine. Always tell me why! Each gift can be stolen only once.</p>
   <p class="turn" id="turn" aria-live="polite"></p>
   <div class="grid keep" style="--n:4" id="swap"></div>
   <p class="help"><b>Play:</b><span>I'm stealing your…, because…</span><span>Sorry, not sorry!</span><span>You can keep it!</span><span>I was hoping for…</span><span>I'd trade it for…</span></p>
 </section>
-<section class="panel" data-t="A Christmas memory">
+<section class="panel fit" data-t="A Christmas memory">
   <p class="task">Close your eyes and find one winter memory. Tell me the story step by step, and then I'll ask you two questions.</p>
   <div class="grid steps" style="--n:1" id="steps"></div>
 </section>
-<section class="panel" data-t="Raise your glass!">
+<section class="panel fit" data-t="Raise your glass!">
   <div class="toast"><div><p class="task">Tea, juice, champagne, anything! Make a toast to this year. Use two or three of these.</p>
   <div class="grid" style="--n:1">
    <div class="card"><p><span class="num">1</span><b>Here's to</b> everyone who…</p></div>
@@ -207,6 +212,7 @@ quiz('q0',[
  ["Some people love Christmas music in November. ___ turn off the radio.",["Others","Other","Another"],"Other people."],
  ["One of my gloves is here. Where's ___ one?",["the other","another","others"],"There are only two."],
  ["This movie is boring. Let's watch ___ one.",["another","other","others"],"A different one."]]);
+$('q0').insertAdjacentHTML('beforeend',["What's <b>another</b> holiday you love as much as Christmas?","What do <b>other</b> families do at Christmas, but yours doesn't?"].map((t,i)=>`<div class="card soft c"><p>${num(i+8)}${t}</p></div>`).join(''));
 quiz('q1',[
  ["Your client is leaving and says, “Merry Christmas!”",["Merry Christmas to you too!","Congratulations!","Thank you, I know."],"“Congratulations” is for a wedding, a baby, or a new job."],
  ["You're writing to someone in New York. You don't know what she celebrates.",["Happy Holidays!","Happy winter to you!","I congratulate you with the holidays!"],"“Happy Holidays” works for everyone."],
@@ -214,7 +220,7 @@ quiz('q1',[
  ["Your friend is sick on Christmas Day.",["Feel better soon! We'll celebrate later.","Be healthy!","It's a pity. Bye!"],"“Feel better soon” or “Get well soon.”"],
  ["A stranger holds the door for you and says, “Have a good one!”",["Thanks, you too!","A good what?","I already have one."],"“Have a good one” = have a nice day."],
  ["It's December 30. You won't see your neighbor until January.",["Happy New Year! See you next year!","Merry New Year!","Good New Year to you!"],"We say “merry” with Christmas and “happy” with New Year."]]);
-fill('types',[["The Elf","I go all out! Lights, music, matching pajamas. My cat has pajamas too."],["The Grinch","I'm not big on Christmas. Please wake me up in January."],["The Guest","I'm just here for the food. Is anyone going to eat that?"],["The Last-Minute Shopper","It sneaks up on me every year. Wait, it's today?!"]],(x,i)=>`<div class="card"><h3>${num(i)}${x[0]}</h3><p>“${x[1]}”</p></div>`);
+fill('types',[["The Elf","I go all out! Lights, music, matching pajamas. My cat has pajamas too."],["The Grinch","I'm not big on Christmas. Please wake me up in January."],["The Guest","I'm just here for the food. Is anyone going to eat that?"],["The Last-Minute Shopper","It sneaks up on me every year. Wait, it's today?!"]],(x,i)=>`<div class="card c"><h3>${num(i)}${x[0]}</h3><p>“${x[1]}”</p></div>`);
 fill('real',[["Japan","Families order fried chicken for Christmas, weeks before.",1,"KFC started it with an ad in the 1970s."],["Switzerland","People whisper a wish to a piece of cheese and eat it at midnight.",0,"I just like cheese."],["Venezuela","In Caracas, people go to church on roller skates.",1,"They even close some streets to cars."],["Norway","People hide their brooms on Christmas Eve, so witches can't take them.",1,"It's a very old tradition."],["Canada","The first snowman of the year gets a name and a birthday cake.",0,"But it's a great idea!"],["Catalonia, Spain","Kids hit a wooden log with a smile until it “poops” presents.",1,"His name is Tió. He wears a red hat."],["Finland","On Christmas Day, you have to sing before you can leave the sauna.",0,"The Christmas sauna is real, but the singing isn't."],["Iceland","A giant cat eats people who didn't get new clothes for Christmas.",1,"It's an old legend about the Yule Cat."]],
  (x,i)=>`<div class="card" data-r="${x[2]}"><p>${num(i)}<b>${x[0]}.</b> ${x[1]}</p><div class="row" style="margin-top:auto"><button class="btn rb" type="button" data-v="1">Real</button><button class="btn rb" type="button" data-v="0">Made up</button></div><p class="ans" hidden>${x[2]?'Real!':'Made up!'} ${x[3]}</p></div>`);
 fill('movies',[["A family forgets one small thing at home. He's eight.","Home Alone"],["A green neighbor hates noise, so he steals everyone's presents.","How the Grinch Stole Christmas"],["Lots of people are in love in London. One of them is the prime minister, and he can dance.","Love Actually"],["A very tall man in yellow tights goes to New York to meet his dad.","Elf"],["A boy in pajamas gets on a train with strangers in the middle of the night.","The Polar Express"],["Two women hate their lives, so they swap houses. One gets Jude Law.","The Holiday"],["A police officer goes to his wife's office party and loses his shoes.","Die Hard"],["A rich old man can't sleep because of three guests. None of them are alive.","A Christmas Carol"]],(x,i)=>`<div class="card"><p>${num(i)}${x[0]}</p>${reveal('<b>'+x[1]+'</b>','Check')}</div>`);
@@ -224,8 +230,8 @@ fill('gifts',["A book: “How to Be Less Annoying”","A sweater for a small dog
 $('gifts').onclick=e=>{const b=e.target.closest('.box');if(b)b.classList.toggle('open')};
 (()=>{const Q=["So people just talk to you, and they pay you for that?","You're a psychologist. Tell me, what's wrong with your uncle?","How much money do you make, honey?","Why don't you ever call me? Are you angry with me?","When are you going to get a nice dog instead of that cat?","You don't like my salad, do you? You didn't finish it!","Is that what you're wearing tonight?","Can you fix my phone? You're young, you know these things."];let k=-1;
  $('auntb').onclick=()=>{k=(k+1)%Q.length;$('aunt').textContent='“'+Q[k]+'”';$('auntn').textContent=`${k+1} of ${Q.length}`}})();
-fill('cleft',[["I love the smell of a real tree.","What I love…","What I love is the smell of a real tree."],["The same five songs drive me crazy.","What drives me crazy…","What drives me crazy is the same five songs."],["I just want one quiet day.","All I want…","All I want is one quiet day."],["The price of the tree surprised me.","What surprised me…","What surprised me was the price of the tree."],["Everyone is so happy at six in the morning. I don't understand it.","What I don't understand…","What I don't understand is why everyone is so happy at six in the morning."]],(x,i)=>`<div class="card" style="gap:.25em"><p>${num(i)}${x[0]}</p><div class="row"><b style="color:var(--brick)">${x[1]}</b><button class="show" type="button" data-l="Check">Check</button><p class="ans" hidden style="width:100%">${x[2]}</p></div></div>`);
-fill('two',["Which day feels like the real Christmas to you? Why?","What do people around you do on January 6 and 7?","What's a bigger deal in your family: Christmas or New Year's?","What Christmas food could you eat all year? And what could you live without?","Is Christmas still about traditions, or is it mostly about shopping?","You can invent a third Christmas. When is it, and what are the rules?"],(t,i)=>`<div class="card"><p>${num(i)}${t}</p></div>`);
+fill('cleft',[["I love the smell of a real tree.","What I love…","What I love is the smell of a real tree."],["The same five songs drive me crazy.","What drives me crazy…","What drives me crazy is the same five songs."],["I just want one quiet day.","All I want…","All I want is one quiet day."],["The price of the tree surprised me.","What surprised me…","What surprised me was the price of the tree."],0,0,0,0],(x,i)=>i>3?`<div class="card soft c"><p>${num(i)}And you? <b>${["What I love about Christmas is…","What drives me crazy about the holidays is…","All I want this week is…","What surprised me most this year was…"][i-4]}</b></p></div>`:`<div class="card"><p>${num(i)}${x[0]}</p><div class="row"><b style="color:var(--brick)">${x[1]}</b><button class="show" type="button" data-l="Check">Check</button><p class="ans" hidden style="width:100%">${x[2]}</p></div></div>`);
+fill('two',["Which day feels like the real Christmas to you? Why?","What do people around you do on January 6 and 7?","What's a bigger deal in your family: Christmas or New Year's?","What Christmas food could you eat all year? And what could you live without?","Is Christmas still about traditions, or is it mostly about shopping?","You can invent a third Christmas. When is it, and what are the rules?"],(t,i)=>`<div class="card c"><p>${num(i)}${t}</p></div>`);
 fill('letters',[["From Leo, 7","Dear Santa, I was good this year. Well, not on Monday. And there was the thing with the goldfish. So maybe a small bike and not a big one? I'm ready to talk."],["From Emma, 34","Dear Santa, I don't need anything. I just want everyone to stop asking me what I want. I bought presents for fourteen people, and I cried in the toy store. Can you bring me a week of sleep?"],["From Persik, cat","Santa, I don't believe in you, but I can smell you. Leave the fish and take the vacuum cleaner. If the tree falls down tonight, I wasn't there."]],(x,i)=>`<div class="letter"><h3>${num(i)}${x[0]}</h3><p>${x[1]}</p></div>`);
 (()=>{const G=shuffle(["a weekend in the mountains","a robot that only makes pancakes","30 cans of beans","free coffee for a year","a portrait of a man you don't know","a ticket to any concert in the world","a dance lesson with your neighbor","a box that says “Don't open!”"]);let me=false,st;
  const start=()=>{me=false;st=G.map(g=>({g,o:null,s:0}));draw()};
@@ -252,23 +258,35 @@ const P={
 fill('wall',[1,2,3,4,5,6,7,8,9,10,12,11],n=>`<button class="door${n===12?' main':''}" type="button" data-n="${n}" aria-label="Door ${n}"><svg viewBox="0 0 100 100" aria-hidden="true">${P[n]}</svg><i></i><i></i><em>${n}</em></button>`);
 const panels=[...document.querySelectorAll('.panel')];
 panels.forEach((p,i)=>{const w=document.createElement('div');w.className='in';w.innerHTML=`<div class="top"><h2><span class="num" style="font-size:.86em;margin-right:.45em">${i+1}</span>${p.dataset.t}</h2><button class="back" type="button">Back to the house</button></div>`;w.append(...p.childNodes);p.append(w);p.id='d'+(i+1)});
-$('wall').onclick=e=>{const b=e.target.closest('.door');if(!b)return;const was=b.classList.contains('open');b.classList.add('open');panels.forEach(p=>p.classList.toggle('open',p.id==='d'+b.dataset.n));setTimeout(()=>$('d'+b.dataset.n).scrollIntoView(),was?0:1000)};
+$('wall').onclick=e=>{const b=e.target.closest('.door');if(!b)return;setTimeout(()=>fit($('d'+b.dataset.n)));const was=b.classList.contains('open');b.classList.add('open');panels.forEach(p=>p.classList.toggle('open',p.id==='d'+b.dataset.n));setTimeout(()=>$('d'+b.dataset.n).scrollIntoView(),was?0:1000)};
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.matches('.back'))$('cal').scrollIntoView();
  if(b.matches('.show')&&b.dataset.l){const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?b.dataset.l:'Hide'}
  if(b.matches('.rb')){const c=b.closest('.card'),ok=b.dataset.v===c.dataset.r;b.classList.add(ok?'right':'wrong');c.querySelectorAll('.rb').forEach(x=>{x.disabled=true;if(x.dataset.v===c.dataset.r)x.classList.add('right')});c.querySelector('.ans').hidden=false}});
 
+/* pages: a few cards at a time */
+document.querySelectorAll('[data-pg]').forEach(g=>{const k=+g.dataset.pg,c=[...g.children],n=Math.ceil(c.length/k),r=document.createElement('div');r.className='pager';
+ r.innerHTML='<button class="go" type="button"></button>';g.after(r);let at=0;
+ g.page=x=>{at=x;c.forEach((e,i)=>e.hidden=Math.floor(i/k)!==x);r.firstChild.textContent=x<n-1?`Show ${(x+1)*k+1}–${Math.min(c.length,(x+2)*k)}`:`Back to 1–${k}`};g.pages=n;g.at=()=>at;
+ r.firstChild.onclick=()=>g.page((at+1)%n);g.page(0)});
+/* the biggest text that still fits the screen, with all the answers open */
+function fit(sec){if(innerWidth<700){sec.style.removeProperty('--fs');return}const g=sec.querySelector('[data-pg]'),was=g?g.at():0;sec.classList.add('m');let f=36;
+ for(let p=0;p<(g?g.pages:1);p++){if(g)g.page(p);for(;f>16;f-=.5){sec.style.setProperty('--fs',f+'px');if(sec.firstElementChild.offsetHeight<=innerHeight)break}}
+ if(g)g.page(was);sec.classList.remove('m')}
+const fitAll=()=>document.querySelectorAll('#w,.panel.open').forEach(fit);
+document.fonts.ready.then(fitAll);addEventListener('load',fitAll);let ft;addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fitAll,150)});
+
 /* pictures */
 const cat=`<path d="M46 112Q104 118 92 70 86 48 72 58" fill="none" stroke="#D17F35" stroke-width="16" stroke-linecap="round"/><path d="M-44 126Q-52 40 0 34 52 40 44 126Z" fill="#E9964A"/><path d="M-17 126Q-24 64 0 60 24 64 17 126Z" fill="#FBE3C6"/><path d="M-44 0L-42-48-18-30H18L42-48 44 0Q46 46 0 48-46 46-44 0Z" fill="#F2AC66"/><path d="M-35-22L-35-36-24-28ZM35-22L35-36 24-28Z" fill="#D4607F"/><g fill="none" stroke="#2A1425" stroke-width="3.500" stroke-linecap="round"><path d="M-26 4q8 8 16 0M10 4q8 8 16 0M-8 28q4 5 8 0 4 5 8 0"/></g><path d="M-5 17H5L0 23Z" fill="#B5412F"/><path d="M-34 44Q0 62 34 44L36 58Q0 76-36 58Z" fill="#1F6A4D"/><path d="M14 58l16-5 4 40-16 3z" fill="#1F6A4D"/>`;
-(()=>{let s='';[[90,90],[210,250],[330,60],[480,280],[640,240],[760,300],[900,250],[1010,80],[1130,230],[1290,110],[1390,280],[60,330],[1230,340],[400,170],[1080,320],[560,60],[850,40]].forEach((p,i)=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${3+i%3}" fill="#fff" opacity=".85"/>`);
+(()=>{let sky='',s='';[[90,90],[210,250],[330,60],[480,280],[640,240],[760,300],[900,250],[1010,80],[1130,230],[1290,110],[1390,280],[60,330],[1230,340],[400,170],[1080,320],[560,60],[850,40]].forEach((p,i)=>sky+=[-1440,0,1440].map(d=>`<circle cx="${p[0]+d}" cy="${p[1]}" r="${3+i%3}" fill="#fff" opacity=".85"/>`).join(''));
  const H=(x,w,h,c,o={})=>{const y=700-h,win=(a,b,f=1)=>`<rect x="${a}" y="${b}" width="40" height="54" rx="4" fill="${f?'#FFD67E':'#0F3447'}" stroke="#FFF9EE" stroke-width="6"/><path d="M${a+20} ${b}v54M${a} ${b+26}h40" stroke="#FFF9EE" stroke-width="3.500"/><rect x="${a-8}" y="${b+54}" width="56" height="9" rx="4" fill="#fff"/>`;
   let r=`<rect x="${x+w*.68}" y="${y-92}" width="32" height="70" fill="${c}"/><rect x="${x+w*.68-6}" y="${y-100}" width="44" height="15" rx="7" fill="#fff"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/><path d="M${x-20} ${y+8}L${x+w/2} ${y-96}L${x+w+20} ${y+8}Z" fill="#fff"/><path d="M${x+6} ${y+8}L${x+w/2} ${y-66}L${x+w-6} ${y+8}Z" fill="${c}"/><circle cx="${x+w/2}" cy="${y-18}" r="15" fill="#FFD67E" stroke="#FFF9EE" stroke-width="5"/>`;
   const n=Math.floor(w/82),g=w/n;let k=0;for(let v=y+34;v<700-150;v+=98)for(let i=0;i<n;i++)r+=win(x+g*i+g/2-20,v,(k++*5+x)%4>0);
   const d=x+w/2;r+=`<path d="M${d-27} 700v-74q0-28 27-28t27 28v74z" fill="${o.d||'#174A66'}" stroke="#FFF9EE" stroke-width="6"/><circle cx="${d}" cy="642" r="13" fill="none" stroke="#1F6A4D" stroke-width="8"/><circle cx="${d}" cy="655" r="4.500" fill="#E5533D"/>`;return r};
  const T=(x,k=1)=>`<g transform="translate(${x} 704) scale(${k})"><rect x="-9" y="-30" width="18" height="32" fill="#7A4A2E"/><path d="M0-190L38-120H22L56-70H34L70-24H-70L-34-70H-56L-22-120H-38Z" fill="#1F6A4D"/><path d="M0-190L22-150Q0-138-22-150ZM22-120L42-91Q0-74-42-91L-22-120Q0-108 22-120Z" fill="#fff"/><circle cx="-16" cy="-52" r="6" fill="#F5C45E"/><circle cx="20" cy="-46" r="6" fill="#E5533D"/><circle cx="3" cy="-98" r="6" fill="#F5C45E"/></g>`;
  s+=H(30,210,330,'#C9654B',{d:'#1F6A4D'})+H(268,170,240,'#2E7C9A',{d:'#B5412F'})+H(466,240,300,'#E0A24A',{d:'#B5412F'})+H(752,180,360,'#7FA58F')+H(960,220,250,'#B5412F',{d:'#1F6A4D'})+H(1208,205,340,'#6F8FA8',{d:'#B5412F'});
- s+=`<g transform="translate(353 306) scale(.62)">${cat}</g>`+T(254,.8)+T(728,.95)+T(946,.7)+T(1194,.9)+`<path d="M0 700Q200 670 460 696T960 690T1440 696V740H0Z" fill="#E4F1F5"/>`;$('street').innerHTML=s})();
+ s+=T(254,.8)+T(728,.95)+T(946,.7)+T(1194,.9)+T(10,.75)+`<path d="M0 700Q200 670 460 696T960 690T1440 700V760H0Z" fill="#E4F1F5"/>`;$('street').innerHTML=sky+`<g id="st">${s}</g><use href="#st" x="-1440"/><use href="#st" x="1440"/><g transform="translate(353 306) scale(.62)">${cat}</g>`})();
 $('roof').innerHTML=`<rect x="800" y="8" width="62" height="86" fill="#963324"/><rect x="790" y="2" width="82" height="20" rx="10" fill="#fff"/><path d="M10 124L150 40H950L1090 124Z" fill="#7A2A1E"/><path d="M0 128Q-6 108 24 100L136 34Q146 26 160 26H940Q954 26 964 34L1076 100Q1106 108 1100 128 1066 134 1046 112 1022 92 996 100 970 116 946 88 900 62 860 78 820 96 780 74 730 58 690 76 650 94 606 74 560 56 516 76 470 96 426 74 380 58 336 78 290 96 250 76 190 68 154 90 130 116 102 102 74 92 54 114 34 134 0 128Z" fill="#fff"/><path d="M52 128Q170 106 300 122T560 118T820 122T1048 128" fill="none" stroke="#143241" stroke-width="3"/>${[90,170,250,330,410,490,570,650,730,810,890,970].map((x,i)=>`<circle cx="${x}" cy="119" r="7.500" fill="${['#F5C45E','#7DBE8E','#F08A73'][i%3]}"/>`).join('')}`;
 const glass=`<path d="M-34-120H34L28-20Q24 14 0 14T-28-20Z" fill="#fff" stroke="#9CC3D0" stroke-width="4"/><path d="M-31-78H31L27-20Q23 9 0 9T-27-20Z" fill="#F5C45E"/><path d="M0 14V94" stroke="#9CC3D0" stroke-width="7"/><path d="M-34 98H34" stroke="#9CC3D0" stroke-width="8" stroke-linecap="round"/><g fill="#fff"><circle cx="-10" cy="-50" r="4"/><circle cx="8" cy="-32" r="3"/><circle cx="-4" cy="-12" r="3"/><circle cx="14" cy="-60" r="3"/></g>`;
 $('glasses').innerHTML=`<g id="gl"><g transform="translate(140 170) rotate(9)">${glass}</g></g><g id="gr"><g transform="translate(260 170) rotate(-9)">${glass}</g></g><g id="sp" stroke="#B5412F" stroke-width="6" stroke-linecap="round" visibility="hidden"><path d="M200 28V6M172 34L160 16M228 34L240 16"/></g>`;
