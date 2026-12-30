@@ -19,7 +19,7 @@
 *{box-sizing:border-box}
 html{font-size:clamp(16px,min(2.95vh,1.62vw),25px)}
 body{margin:0;background:#1B120E;color:var(--ink);font:500 1rem/1.38 var(--b)}
-.bg{position:fixed;inset:0;background:url(img/cover-feast.webp) 50% 100%/cover}
+.bg{position:fixed;inset:0;background:url(img/hall-feast.webp) 50% 100%/cover}
 .bg::after{content:"";position:absolute;inset:0;background:rgba(24,13,8,.42);opacity:var(--dim,0)}
 main{position:relative;display:flex;flex-direction:column;align-items:center;gap:3.4rem;padding:0 1.4rem 4rem}
 h1,h2{font-family:var(--h);font-weight:400;margin:0;line-height:1.05;text-wrap:balance}
@@ -175,7 +175,7 @@ ol li::marker{font-weight:800;color:var(--wine)}
     <iframe src="https://www.youtube-nocookie.com/embed/5wUzpKCAD6k?rel=0&hl=en" title="Harry Potter and the Sorcerer’s Stone, official final trailer" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
     <div class="qs">
       <h3>Before the trailer</h3>
-      <div class="qa"><span class="n">1</span><div><p>What is the first story about? Remind me!</p><p class="f"><b>It’s about a boy who</b> <i>finds out that he’s a wizard.</i></p></div></div>
+      <div class="qa"><span class="n">1</span><div><p>What is the first story about, in&nbsp;a&nbsp;nutshell? Remind me!</p><p class="f"><b>It’s about a boy who…</b></p><p class="f"><b>One day, he finds out that…</b></p><p class="f"><b>In the end,…</b></p></div></div>
       <h3>After the trailer</h3>
       <div class="qa"><span class="n">2</span><div><p>What looks better than in the movies?</p><p class="f"><b>I love the way they’ve done</b> <i>the Great Hall.</i></p></div></div>
       <div class="qa"><span class="n">3</span><div><p>What looks worse, or just strange?</p><p class="f"><b>I’m not sure about</b> <i>the new Hagrid.</i></p></div></div>
@@ -311,6 +311,7 @@ ol li::marker{font-weight:800;color:var(--wine)}
   <h2 style="color:inherit;font-size:min(5.4rem,7.6vw);text-shadow:0 0 .5em rgba(20,8,2,.95)">Happy New Year!</h2>
   <p>May your 2027 be full of magic.</p>
 </header>
+<p style="font-size:.85rem;color:#FFF6E2;opacity:.8;text-align:center;margin:0">Picture of the hall: SOWS631, ArtStation</p>
 </main>
 <script>
 (()=>{
@@ -371,7 +372,7 @@ $('#res').style.gridTemplateColumns='1fr 1fr';cards('#res',[['“I’m going to 
 document.querySelectorAll('[data-pg]').forEach(g=>{const k=+g.dataset.pg,c=[...g.children],n=Math.ceil(c.length/k),b=document.createElement('button');b.className='btn more';g.append(b);b.style.justifySelf='start';
  g.pages=n;g.at=0;g.page=x=>{g.at=x;c.forEach((e,i)=>e.style.display=Math.floor(i/k)===x?'':'none');b.textContent=x<n-1?`Show ${(x+1)*k+1}–${Math.min(c.length,(x+2)*k)}`:`Back to 1–${k}`};b.onclick=()=>{g.page((g.at+1)%n);g.closest('section').scrollIntoView({block:'center'})};g.page(0)});
 /* the biggest size that still fits one screen */
-const fit=e=>{e.style.zoom='';e.style.width='';e.dataset.z=1;if(innerWidth<=760)return;const W=document.documentElement.clientWidth-44,H=innerHeight-16,g=[...e.querySelectorAll('[data-pg]')].find(x=>!x.hidden),was=g?g.at:0;let z=1.6;
+const fit=e=>{e.style.zoom='';e.style.width='';e.dataset.z=1;if(innerWidth<=760)return;const W=document.documentElement.clientWidth*.93,H=innerHeight*.88,g=[...e.querySelectorAll('[data-pg]')].find(x=>!x.hidden),was=g?g.at:0;let z=1.6;
  for(let p=0;p<(g?g.pages:1);p++){if(g)g.page(p);for(;z>.6;z-=.02){e.style.zoom=z;e.style.width=Math.min(W,1700)/z+'px';if(e.getBoundingClientRect().height<=H&&e.scrollWidth<=e.clientWidth+1)break}}
  if(g)g.page(was);e.dataset.z=z};
 const fitAll=()=>document.querySelectorAll('main>section').forEach(fit);
