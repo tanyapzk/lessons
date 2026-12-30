@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New Year at Hogwarts</title>
+<link rel="icon" type="image/png" href="../icons/favicon.png">
+<link rel="apple-touch-icon" href="../icons/touch.png">
+<meta property="og:title" content="New Year at Hogwarts">
+<meta property="og:description" content="New Year, wishes, presents, and a little magic.">
+<meta property="og:image" content="https://tanyapzk.github.io/vocabulary-app/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,500&display=swap">
+<style>
+/* The hall photo stays behind the whole page; tasks are light sheets on top of it. Sizes are in em from a screen-based root, so each task fits one screen. */
+:root{--paper:#FFFAF0;--ink:#2B1D1A;--soft:#6B5750;--wine:#7C1F2B;--blue:#2D3466;--gold:#E9B44C;--glow:#FCEBC3;--line:#E6D6B8;--green:#2F6B4F;
+--h:"IM Fell English",Georgia,serif;--b:"Alegreya Sans",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{font-size:clamp(16px,min(2.95vh,1.62vw),25px)}
+body{margin:0;background:#1B120E;color:var(--ink);font:500 1rem/1.38 var(--b)}
+.bg{position:fixed;inset:0;background:url(img/cover-feast.webp) 50% 100%/cover}
+.bg::after{content:"";position:absolute;inset:0;background:rgba(24,13,8,.42);opacity:var(--dim,0)}
+main{position:relative;display:flex;flex-direction:column;align-items:center;gap:3.4rem;padding:0 1.4rem 4rem}
+h1,h2{font-family:var(--h);font-weight:400;margin:0;line-height:1.05;text-wrap:balance}
+h2{font-size:2.15rem;color:var(--wine)}
+h3{margin:0;font-size:1rem;font-weight:800;color:var(--blue)}
+p{margin:0;text-wrap:pretty}
+li,.card span{text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[contenteditable]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{width:100%;min-height:min(94vh,60rem);display:flex;flex-direction:column;justify-content:center;padding:0 5vw;color:#FFF6E2;background:radial-gradient(ellipse 48vw 21rem at 20vw 50%,rgba(22,11,5,.68) 20%,rgba(22,11,5,.42) 58%,transparent)}
+main{padding-inline:0!important}main>section{width:calc(100% - 2.8rem);max-width:none}
+.hero h1{font-size:min(5.4rem,7.6vw);max-width:7.5em;text-shadow:0 0 .5em rgba(20,8,2,.95),0 2px 5px rgba(20,8,2,.9)}
+.hero p{font-size:1.4rem;margin-top:1rem;max-width:17em;text-shadow:0 0 .5em #1a0c05,0 1px 4px #1a0c05,0 0 1em #1a0c05}
+section{width:100%;max-width:62rem;background:var(--paper);border-radius:1rem;padding:1.35rem 1.7rem 1.5rem;box-shadow:0 1rem 2.6rem rgba(15,6,2,.5);display:flex;flex-direction:column;gap:.85rem}
+.lead{text-wrap:balance;color:var(--soft);font-size:1.08rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.4rem}
+.pic{display:block;width:100%;height:100%;object-fit:cover;border-radius:.7rem;min-height:0}
+ol,ul{margin:0;padding-left:1.35em;display:flex;flex-direction:column;gap:.35rem;font-size:1.08rem}
+ol li::marker{font-weight:800;color:var(--wine)}
+.box{background:var(--glow);border-radius:.7rem;padding:.75rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.ph{display:grid;gap:.35rem}.ph p{line-height:1.25}.ph b{color:var(--wine)}.ph i{color:var(--soft)}
+.n{display:inline-grid;place-items:center;flex:none;width:1.65em;height:1.65em;border-radius:50%;background:var(--wine);color:#fff;font-weight:800;line-height:1}
+.btn{border:0;border-radius:.6rem;background:var(--blue);color:#fff;font-weight:700;padding:.5rem 1.1rem;text-align:center}
+.btn[disabled]{opacity:.35;cursor:default}
+.row{display:flex;gap:.7rem;align-items:center;justify-content:center}
+.mirror{display:grid;grid-template-columns:1fr 1.15fr;gap:1.6rem}.mirror .pic{height:19rem}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.q{border:2px solid var(--line);background:#fff;border-radius:.7rem;padding:.7rem .9rem;display:flex;flex-direction:column;gap:.5rem;font-size:1.12rem;line-height:1.3}
+.q .f{color:var(--green);font-weight:700;visibility:hidden;font-size:1rem}.q.done .f{visibility:visible}.q.talk{grid-column:1/-1;font-size:1.45rem;padding:1rem 1.2rem;background:var(--glow);border-color:var(--gold);justify-content:center}
+.ans2{display:flex;gap:.9rem;align-items:center;margin-top:auto}.ans2 .opts{flex:none}.ans2 .f{line-height:1.15;text-wrap:balance}
+.q .blank{display:inline-block;min-width:4.6em;border-bottom:2px solid var(--wine);color:var(--wine);font-weight:800;text-align:center}
+.keys{display:flex;flex-wrap:wrap;gap:.5rem}.keys span{background:var(--glow);border-radius:.5rem;padding:.25rem .75rem}.keys b{color:var(--wine)}
+.more{align-self:flex-start;grid-column:1/-1}
+.spin{display:grid;grid-template-columns:19rem 1fr;gap:2rem;align-items:center}.spin svg{width:19rem;display:block}.spin .w{transform-origin:180px 180px;transition:transform 3.4s cubic-bezier(.12,.75,.12,1)}.spin text{font:800 32px var(--b);fill:#fff;text-anchor:middle;dominant-baseline:central}
+.spin .say2{background:var(--glow);border-radius:.8rem;min-height:9rem;display:grid;place-items:center;text-align:center;padding:1rem;font:400 2rem/1.2 var(--h);color:var(--wine)}
+.who{font:400 1.5rem/1.1 var(--h);color:var(--wine)}
+/* 1 scenes */
+.scenes{display:grid;grid-template-columns:.85fr 1.4fr 1.4fr 1fr;gap:.8rem}
+.scene{position:relative;border:0;padding:0;background:none;height:12.6rem;border-radius:.7rem;overflow:hidden;transition:opacity .25s,box-shadow .25s}
+.scene img{width:100%;height:100%;object-fit:cover;display:block}
+.scene .n{position:absolute;left:.5rem;top:.5rem;font-size:1.1rem}
+.scenes.on .scene{opacity:.4}.scenes.on .scene.sel{opacity:1;box-shadow:0 0 0 .28rem var(--gold)}
+/* series */
+.qa{display:flex;gap:.65rem;align-items:flex-start;font-size:1.08rem;line-height:1.25}.qa p{text-wrap:balance}.qa .n{font-size:.95rem}
+.qa .f{margin-top:.2rem;font-size:1rem}.qa .f b{color:var(--wine)}.qa .f i{color:var(--soft)}
+.qs{display:grid;gap:.75rem}
+#ser{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:center}
+#ser .pic{height:23rem;object-position:50% 40%}
+#ser .side{display:flex;flex-direction:column;gap:1rem}
+#ser:not(.on) .pick{grid-template-columns:1fr}
+#ser.on{grid-template-columns:15rem 1fr;gap:1.2rem;align-items:stretch}#ser.on .pic{height:0;min-height:100%}#ser.on .side{gap:.7rem}#ser.on .lead{display:none}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pick button{border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:.7rem;padding:.6rem 1rem;font-weight:800;font-size:1.15rem;text-align:center}
+.pick .sel{background:var(--blue);color:#fff}
+.branch{display:grid;grid-template-columns:1fr;gap:.7rem 1rem}.branch[hidden]{display:none}
+.branch .qa{background:var(--glow);border-radius:.7rem;padding:.65rem .85rem}
+.video{display:grid;grid-template-columns:1.55fr 1fr;gap:1.3rem;align-items:center}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:.7rem;background:#1B120E}
+/* matching */
+#match{position:relative;display:grid;grid-template-columns:16rem 24rem;gap:1.1rem;justify-content:center}
+#match .c{display:flex;flex-direction:column;gap:.42rem}
+.m{height:2.4rem;border:2px solid var(--line);background:#fff;border-radius:.6rem;padding:0 .8rem;text-align:left;line-height:1.1;display:flex;align-items:center}
+.c:first-child .m{font-weight:800;color:var(--wine);justify-content:flex-end;text-align:right}
+.m.sel{border-color:var(--gold);background:var(--glow)}
+.m.no{border-color:var(--wine);background:#F9DEDC}
+.m.ok{border-color:var(--green);background:#E5F1E8;cursor:default}
+.c:first-child .m.join{border-right:0;border-radius:.6rem 0 0 .6rem;margin-right:-.55rem;padding-right:.6rem}
+.c:last-child .m.join{border-left:0;border-radius:0 .6rem .6rem 0;margin-left:-.55rem;padding-left:.6rem}
+#match svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+/* letter */
+.bank{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}
+.bank span{background:var(--glow);border-radius:.5rem;padding:.25rem .75rem;font-weight:700;transition:opacity .3s}
+.bank .used{opacity:.32}
+.letter{display:grid;grid-template-columns:1fr 13.5rem;gap:1.4rem}
+.letter .t{display:flex;flex-direction:column;gap:.5rem;font-size:1.14rem;line-height:1.55}
+.gap{display:inline;border:0;border-bottom:2px solid var(--wine);background:none;padding:0 .1em;font-weight:800;color:var(--wine);line-height:1.2}
+.gap .g{display:inline-block;min-width:6.4em;text-align:left}
+.gap.open{color:var(--green);border-color:var(--green)}
+/* parcels */
+.gifts{display:grid;grid-template-columns:19rem 1fr;gap:1.4rem}
+.right{display:flex;flex-direction:column;gap:.8rem}
+.parcels{display:grid;grid-template-columns:repeat(6,5rem);justify-content:space-between}
+.play{display:grid;grid-template-columns:1fr auto;gap:.8rem}.play .row{flex-direction:column;align-items:stretch}
+.parcel{border:0;background:none;padding:0;border-radius:.6rem;position:relative}
+.parcel svg{display:block;width:100%}
+.parcel.sel{box-shadow:0 0 0 .25rem var(--gold)}.parcel.done{opacity:.45}
+.stage{background:var(--glow);border-radius:.7rem;padding:.7rem 1rem;height:9.3rem;display:flex;flex-direction:column;gap:.35rem;font-size:1.12rem}
+.stage .ans{font:400 1.7rem/1.1 var(--h);color:var(--wine);margin-top:auto}
+/* choose */
+.say{display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem;align-items:center;border-bottom:1px solid var(--line);padding-bottom:.6rem}
+.say q{font:400 1.4rem/1.15 var(--h);quotes:"“" "”"}
+.say .f{grid-column:1/-1;color:var(--green);font-weight:700;visibility:hidden}
+.say.done .f{visibility:visible}
+.opts{display:flex;gap:.4rem}
+.opts button{border:2px solid var(--line);background:#fff;border-radius:.55rem;padding:.3rem .7rem;font-weight:700}
+.opts .ok{background:var(--green);border-color:var(--green);color:#fff}.opts .no{opacity:.35;text-decoration:line-through}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.card{border:2px solid var(--line);background:#fff;border-radius:.7rem;padding:.7rem .85rem;text-align:left;display:flex;flex-direction:column;gap:.35rem;line-height:1.25;font-size:1.05rem}
+.card .top{display:flex;gap:.6rem;align-items:flex-start}
+.card .a{margin-top:auto;color:var(--green);font-weight:800;visibility:hidden}
+.card.open{border-color:var(--green)}.card.open .a{visibility:visible}
+.trad{align-items:center;flex-direction:row;font-weight:700;font-size:1.12rem;min-height:4.3rem}
+.trad.sel{border-color:var(--gold);background:var(--glow)}
+/* book */
+.book{display:grid;grid-template-columns:17rem 1fr;gap:1.8rem;align-items:stretch}
+.cover{background:var(--wine);color:#FFE9BC;border-radius:.3rem .8rem .8rem .3rem;padding:1.5rem 1.2rem 1.2rem 1.7rem;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;box-shadow:inset .8rem 0 0 #5E141F,0 .5rem 1.2rem rgba(43,29,26,.35);font:400 2.1rem/1.1 var(--h);min-height:21rem}
+.cover svg{width:7.5rem}
+.cover .fill{display:block;min-width:7em;max-width:100%;border-bottom:2px dotted #FFE9BC;outline-offset:4px;overflow-wrap:anywhere}
+.cover small{font:700 1rem var(--b)}
+@media(max-width:760px){.grid4,.spin{grid-template-columns:1fr}.spin svg{margin:auto}html{font-size:17px}.hero h1{font-size:3.3rem}.two,.mirror,.branch,.pick,.video,.gifts,.letter,.book{grid-template-columns:1fr}.scenes,.cards{grid-template-columns:1fr 1fr}#ser,#ser.on{grid-template-columns:1fr}#ser .pic,#ser.on .pic{height:15rem;min-height:0}.letter .pic,.gifts .pic{height:13rem}.parcels{grid-template-columns:repeat(3,1fr);gap:.6rem}.play{grid-template-columns:1fr}.play .row{flex-direction:row}.stage{height:auto;min-height:13rem}#match{grid-template-columns:1fr 1.3fr}.m{height:4rem;font-size:.92rem}.say{grid-template-columns:1fr}section{padding:1.1rem}main{padding-inline:.7rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<main>
+<header class="hero">
+  <h1>New Year at Hogwarts</h1>
+  <p>Snow, wishes, and a few strange presents.</p>
+</header>
+
+<section>
+  <h2>Is it midnight yet?</h2>
+  <p class="lead">Let’s warm up! Choose the right word and say the whole sentence.</p>
+  <div class="keys"><span><b>still</b> it continues</span><span><b>yet</b> until now, in questions and with “not”</span><span><b>already</b> before now, sooner than you think</span><span><b>anymore</b> not now, but it was true before</span></div>
+  <div class="grid4" id="warm" data-pg="4"></div>
+</section>
+
+<section>
+  <h2>Step into the picture</h2>
+  <p class="lead">It’s December 31, and you can spend the evening inside one of these pictures. Which one?</p>
+  <div class="scenes" id="scenes"></div>
+  <div class="two">
+    <ol>
+      <li>What can you see, hear, and smell there?</li>
+      <li>Who would you take with you?</li>
+      <li>What would you be doing at midnight?</li>
+      <li>And what will your real New Year’s Eve look like?</li>
+    </ol>
+    <div class="box ph">
+      <p><b>I’d go for number…</b> <i>because it looks so peaceful.</i></p>
+      <p><b>I can almost smell</b> <i>the roast chicken.</i></p>
+      <p><b>It reminds me of</b> <i>my grandparents’ house.</i></p>
+      <p><b>I’d be sitting</b> <i>by the fire with a hot drink.</i></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Let’s talk about the new Harry</h2>
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/5wUzpKCAD6k?rel=0&hl=en" title="Harry Potter and the Sorcerer’s Stone, official final trailer" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+    <div class="qs">
+      <h3>Before the trailer</h3>
+      <div class="qa"><span class="n">1</span><div><p>What is the first story about? Remind me!</p><p class="f"><b>It’s about a boy who</b> <i>finds out that he’s a wizard.</i></p></div></div>
+      <h3>After the trailer</h3>
+      <div class="qa"><span class="n">2</span><div><p>What looks better than in the movies?</p><p class="f"><b>I love the way they’ve done</b> <i>the Great Hall.</i></p></div></div>
+      <div class="qa"><span class="n">3</span><div><p>What looks worse, or just strange?</p><p class="f"><b>I’m not sure about</b> <i>the new Hagrid.</i></p></div></div>
+      <div class="qa"><span class="n">4</span><div><p>What do you expect from the whole series?</p><p class="f"><b>I’m hoping they’ll</b> <i>follow the book more closely.</i></p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="ser">
+  <img class="pic" src="img/new-trio.webp" alt="Ron, Harry, and Hermione from the new series">
+  <div class="side">
+  <h2>Have you seen it yet?</h2>
+  <p class="lead">The first two episodes came out on December&nbsp;25, and the&nbsp;next one is on January&nbsp;3.</p>
+  <div class="pick"><button data-k="yes">I’ve already seen them</button><button data-k="no">I haven’t seen them yet</button></div>
+  <div class="branch" id="yes" data-pg="3" hidden><div class="qa"><span class="n">1</span><div><p>What was your first impression?</p><p class="f"><b>It wasn’t quite what I expected, but</b> <i>I got into it quickly.</i></p></div></div><div class="qa"><span class="n">2</span><div><p>What do you think of the new Dursleys? Are they funnier or scarier than in the movies?</p><p class="f"><b>They come across as</b> <i>more cruel than funny.</i></p></div></div><div class="qa"><span class="n">3</span><div><p>We see a lot more of Harry’s life before Hogwarts. Did you enjoy that, or was it too slow?</p><p class="f"><b>It helped me understand</b> <i>how lonely he was.</i></p></div></div><div class="qa"><span class="n">4</span><div><p>Which new scene or small detail did you like most?</p><p class="f"><b>I was surprised that they showed</b> <i>McGonagall at Hermione’s house.</i></p></div></div><div class="qa"><span class="n">5</span><div><p>Harry has finally arrived at Hogwarts. How did the castle and the Sorting feel?</p><p class="f"><b>It felt just like</b> <i>I’d imagined it in the book.</i></p></div></div><div class="qa"><span class="n">6</span><div><p>Which new actor has won you over? Who can’t you get used to yet?</p><p class="f"><b>I still can’t get used to</b> <i>the new Snape.</i></p></div></div></div>
+  <div class="branch" id="no" data-pg="3" hidden><div class="qa"><span class="n">1</span><div><p>Are you going to watch&nbsp;it? Why, or why not?</p><p class="f"><b>I’ll give it a chance, but</b> <i>I’m not expecting much.</i></p></div></div><div class="qa"><span class="n">2</span><div><p>The series spends much more time on Harry’s life with the Dursleys. Is that a good idea?</p><p class="f"><b>It could be interesting to see</b> <i>how he grew up.</i></p></div></div><div class="qa"><span class="n">3</span><div><p>What did the movies leave out? What would you like to see this time?</p><p class="f"><b>I’d love to see more of</b> <i>the lessons and the ghosts.</i></p></div></div><div class="qa"><span class="n">4</span><div><p>Which actor from the movies is the hardest to replace?</p><p class="f"><b>I can’t picture anyone else as</b> <i>Snape.</i></p></div></div><div class="qa"><span class="n">5</span><div><p>There’s one new episode a&nbsp;week. Do you like that, or would you rather watch it all at once?</p><p class="f"><b>I’d rather wait and</b> <i>binge the whole season.</i></p></div></div><div class="qa"><span class="n">6</span><div><p>What would make you stop watching?</p><p class="f"><b>I’d give up on it if</b> <i>they&nbsp;changed the story too much.</i></p></div></div></div>
+</div>
+</section>
+
+<section>
+  <h2>Talk about New Year</h2>
+  <p class="lead">Which phrase goes with which meaning?</p>
+  <div id="match"><div class="c"></div><div class="c"></div></div>
+</section>
+
+<section>
+  <h2>Your turn</h2>
+  <p class="lead">Use the words in bold in your answers.</p>
+  <div class="two" style="grid-template-columns:1fr 1.5fr">
+    <img class="pic" src="img/hogsmeade.webp" alt="A snowy village street in the evening" style="height:0;min-height:100%">
+    <div class="qs">
+      <div class="qa"><span class="n">1</span><div><p>What helps you <b>get into the holiday spirit</b>?</p><p class="f"><b>For me, it’s all about</b> <i>lights and tangerines.</i></p></div></div>
+      <div class="qa"><span class="n">2</span><div><p>How do you usually <b>ring in the New Year</b>? What do you do <b>on the stroke of midnight</b>?</p><p class="f"><b>We always end up</b> <i>looking for the right TV channel.</i></p></div></div>
+      <div class="qa"><span class="n">3</span><div><p>How are you going to <b>treat yourself</b> over the holidays?</p><p class="f"><b>I’m finally going to</b> <i>sleep until noon.</i></p></div></div>
+      <div class="qa"><span class="n">4</span><div><p>What do you <b>have high hopes for</b> in 2027?</p><p class="f"><b>I have a feeling that</b> <i>it’s going to be a good year for my practice.</i></p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>What’s in the parcel?</h2>
+  <div class="gifts">
+    <img class="pic" src="img/armchair.webp" alt="Harry in an armchair with a big present" style="object-position:62% 50%">
+    <div class="right">
+      <p class="lead">Pick a parcel. I’ll give you the clues one by one, and you guess after each clue.</p>
+      <div class="parcels" id="parcels"></div>
+      <div class="play"><div class="stage" id="stage"></div><div class="row"><button class="btn" id="clue" disabled>Next clue</button><button class="btn" id="open" disabled style="background:var(--wine)">Open it</button></div></div>
+      <div class="ph two" style="gap:.3rem 1rem">
+        <p><b>It might be</b> <i>a book.</i></p><p><b>It can’t be</b> <i>a hat, it’s too small.</i></p>
+        <p><b>It could be</b> <i>something to wear.</i></p><p><b>It must be</b> <i>a map!</i></p>
+      </div>
+    </div>
+  </div>
+  <p class="box" style="display:block"><b>Then tell me:</b> which one would you keep, and what would you do with it over the holidays?</p>
+</section>
+
+<section>
+  <h2>The Mirror of Erised</h2>
+  <p class="lead">This mirror shows what you want most. Ron looked into it three times. What is he talking about each time?</p>
+  <div id="says" style="display:grid;gap:.65rem"></div>
+  <p class="box" style="display:block"><b>What do you notice?</b> Which tense comes after “I wish” when we talk about now? And when it’s too late to change something?</p>
+</section>
+
+<section>
+  <h2>I wish…</h2>
+  <p class="lead">What would you say in each situation? Start with “I wish,” then we’ll check.</p>
+  <div class="cards" id="wish" data-pg="4" style="grid-template-columns:1fr 1fr"></div>
+</section>
+
+<section>
+  <h2>Now you look into the mirror</h2>
+  <p class="lead">Spin the wheel and tell me one true wish about it. Then tell me why.</p>
+  <div class="spin"><div id="wheel"></div><div style="display:flex;flex-direction:column;gap:.9rem"><div class="say2" id="say2" aria-live="polite">I wish…</div>
+    <div class="row"><button class="btn" id="spin">Spin</button></div>
+    <div class="box ph"><p><b>I wish I had / I could…</b> <i>about now</i></p><p><b>I wish I’d… / I hadn’t…</b> <i>about the past</i></p><p><b>I wish he would… / they wouldn’t…</b> <i>when somebody drives you crazy</i></p></div></div></div>
+</section>
+
+<section>
+  <h2>The psychologist of Hogwarts</h2>
+  <p class="lead">You have a new office in the castle, and I’m your clients, one after another. Ask me questions, guess what I really want, and give me some advice.</p>
+  <div class="cards" id="pat" style="grid-template-columns:1fr 1fr"></div>
+  <div class="box ph two"><p><b>It sounds like you</b> <i>feel a little lonely.</i></p><p><b>Maybe what you really want is</b> <i>a day off.</i></p><p><b>Have you ever tried</b> <i>talking to them about it?</i></p><p><b>If I were you, I’d</b> <i>start with something small.</i></p></div>
+</section>
+
+<section>
+  <h2>Explain it to a wizard</h2>
+  <p class="lead">I grew up at Hogwarts, and I know nothing about your New Year. Choose a number and explain it to me. I’ll have a lot of questions!</p>
+  <div class="cards" id="trad"></div>
+  <div class="box ph two">
+    <p><b>It’s a kind of</b> <i>salad with potatoes and peas.</i></p>
+    <p><b>The idea is that</b> <i>your wish will come true.</i></p>
+    <p><b>You’re supposed to</b> <i>do it before the clock stops.</i></p>
+    <p><b>It wouldn’t be New Year without</b> <i>tangerines.</i></p>
+    <p><b>It sounds strange, but</b> <i>everybody does it.</i></p>
+    <p><b>In Serbia, on the other hand,</b> <i>people usually…</i></p>
+  </div>
+</section>
+
+<section>
+  <h2>Whose resolution is it?</h2>
+  <p class="lead">Somebody left these notes in the common room. Who wrote them?</p>
+  <div class="cards" id="res"></div>
+  <div class="box ph two" style="font-size:1.12rem"><p style="grid-column:1/-1"><b>And you?</b> What about your 2027?</p><p><b>I’d like to take up</b> <i>swimming.</i></p><p><b>I want to cut down on</b> <i>scrolling at night.</i></p><p><b>I’m going to give up</b> <i>working on Sundays.</i></p><p><b>I’ll finally get around to</b> <i>sorting my photos.</i></p></div>
+</section>
+
+<section>
+  <h2>The story of your year</h2>
+  <div class="book">
+    <div class="cover">
+      <span>Ksyusha and the <span class="fill" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Book title"></span></span>
+      <svg viewBox="0 0 120 90" fill="none" stroke="#FFE2A0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 84h104M18 84V48h16v36M86 84V48h16v36M34 84V60h52v24M48 60V30h24v30M14 48l12-20 12 20zM82 48l12-20 12 20zM43 30L60 6l17 24z"/><path d="M54 84V72a6 6 0 0 1 12 0v12M60 40v8M26 58v7M94 58v7"/></svg>
+      <small>2026</small>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.9rem;justify-content:center">
+      <p class="lead">Imagine that your 2026 is a book in the&nbsp;series. Give it a title, then tell me the story.</p>
+      <ol style="font-size:1.15rem">
+        <li>How did the story begin in January?</li>
+        <li>Who were the main characters?</li>
+        <li>What was the plot twist?</li>
+        <li>What was the hardest chapter? What do you give yourself credit for?</li>
+        <li>What happens in the next book?</li>
+      </ol>
+      <div class="box ph">
+        <p><b>It all started when</b> <i>I moved into a new apartment.</i></p>
+        <p><b>Out of the blue,</b> <i>an old friend called me.</i></p>
+        <p><b>Looking back on it,</b> <i>I’m glad it happened.</i></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<header class="hero" style="min-height:70vh;text-align:center;align-items:center;background:radial-gradient(ellipse 46vw 17rem at 50% 50%,rgba(22,11,5,.72) 20%,rgba(22,11,5,.42) 58%,transparent)">
+  <h2 style="color:inherit;font-size:min(5.4rem,7.6vw);text-shadow:0 0 .5em rgba(20,8,2,.95)">Happy New Year!</h2>
+  <p>May your 2027 be full of magic.</p>
+</header>
+</main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),mk=(p,t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;p.append(e);return e};
+const num=n=>`<span class="n">${n}</span>`;
+const dim=()=>document.querySelector('.bg').style.setProperty('--dim',Math.min(1,scrollY/(innerHeight*.6)));addEventListener('scroll',dim,{passive:true});dim();
+
+[['great-hall','The Great Hall at Christmas dinner','50% 60%'],['joke-shop','The Weasleys’ joke shop','60% 50%'],['burrow','Christmas dinner with the Weasleys','50% 50%'],['village','A snowy village on the way to Hogwarts','35% 60%']].forEach((a,i)=>{
+ const b=mk($('#scenes'),'button','scene',`<img src="img/${a[0]}.webp" alt="${a[1]}" style="object-position:${a[2]}">${num(i+1)}`);
+ b.onclick=()=>{const on=b.classList.contains('sel');document.querySelectorAll('.scene').forEach(x=>x.classList.remove('sel'));b.classList.toggle('sel',!on);$('#scenes').classList.toggle('on',!on)}});
+
+document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pick button').forEach(x=>{x.classList.toggle('sel',x===b);$('#'+x.dataset.k).hidden=x!==b});$('#ser').classList.add('on')});
+
+/* matching: a correct pair is linked, then slides down and becomes one strip */
+const P=[['get into the holiday spirit','start to feel that the holidays are here'],['ring in the New Year','celebrate when it begins'],['on the stroke of midnight','at exactly twelve o’clock'],['treat yourself to something','buy or do something nice just for you'],['turn over a new leaf','start behaving in a better way'],['have high hopes for something','expect it to go really well']];
+const [A,B]=document.querySelectorAll('#match .c');let s={};
+const join=(a,b)=>{const z=+$('#match').closest('section').dataset.z||1,o=$('#match').getBoundingClientRect(),p=a.getBoundingClientRect(),q=b.getBoundingClientRect();
+ const v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.innerHTML=`<line x1="${(p.right-o.left)/z}" y1="${(p.top+p.height/2-o.top)/z}" x2="${(q.left-o.left)/z}" y2="${(q.top+q.height/2-o.top)/z}" stroke="#2F6B4F" stroke-width="4" stroke-linecap="round"/>`;$('#match').append(v);
+ setTimeout(()=>{v.remove();const all=[...document.querySelectorAll('.m')],was=new Map(all.map(e=>[e,e.getBoundingClientRect()]));A.append(a);B.append(b);a.classList.add('join');b.classList.add('join');
+  all.forEach(e=>{const w=was.get(e),n=e.getBoundingClientRect();e.animate([{transform:`translate(${(w.left-n.left)/z}px,${(w.top-n.top)/z}px)`},{transform:'none'}],{duration:550,easing:'ease-in-out'})})},450)};
+const add=(col,t,i,k)=>{const b=mk(col,'button','m',t);b.dataset.i=i;b.onclick=()=>{if(b.classList.contains('ok'))return;s[k]?.classList.remove('sel');s[k]=b;b.classList.add('sel');
+ if(s.a&&s.b){const x=s.a,y=s.b;s={};[x,y].forEach(e=>e.classList.remove('sel'));if(x.dataset.i===y.dataset.i){[x,y].forEach(e=>e.classList.add('ok'));join(x,y)}else[x,y].forEach(e=>{e.classList.add('no');setTimeout(()=>e.classList.remove('no'),350)})}}};
+P.forEach((p,i)=>add(A,p[0],i,'a'));[4,2,0,5,1,3].forEach(i=>add(B,P[i][1],i,'b'));
+
+/* parcels */
+const W=[['#2D3466','#E9B44C'],['#7C1F2B','#FCEBC3'],['#2F6B4F','#E9B44C'],['#C98A2B','#7C1F2B'],['#8C98C9','#2D3466'],['#B9544F','#FCEBC3']];
+const Q=[['an Invisibility Cloak','It’s so light that you can hardly feel it in your hands.','It used to belong to somebody’s father.','Put it on, and nobody will know you’re in the room.'],['the Marauder’s Map','At first you’ll think it’s just old, empty paper.','It only works if you say the right words.','It shows you where everybody is.'],['a Time-Turner','You can wear it around your neck.','There’s a little sand inside.','It’s perfect for people who never have enough hours in the day.'],['a hand-knitted Weasley sweater','Somebody spent many evenings making it.','It’s warm, soft, and probably a bit too big.','There’s a large letter on the front.'],['a Golden Snitch','It’s round and smaller than an egg.','Don’t let go of it, or you’ll have to run after it.','It has tiny wings.'],['a Howler','It’s thin and red, and it came by owl.','You should open it quickly, or things will get worse.','Everybody in the hall is going to hear it.']];
+let cur=-1,c=0;const show=()=>{const q=Q[cur],st=$('#stage');st.innerHTML='';for(let i=1;i<=Math.min(c,3);i++)mk(st,'p','',`<b>${i}.</b> ${q[i]}`);if(c>3){mk(st,'p','ans','It’s '+q[0]+'!');document.querySelectorAll('.parcel')[cur].classList.add('done')}$('#clue').disabled=c>=3;$('#open').disabled=c>3};
+W.forEach((w,i)=>{const b=mk($('#parcels'),'button','parcel',`<svg viewBox="0 0 80 74" role="img" aria-label="Parcel ${i+1}"><path d="M40 20C24 2 10 10 18 18c5 4 14 3 22 2 8 1 17 2 22-2 8-8-6-16-22 2z" fill="none" stroke="${w[1]}" stroke-width="5" stroke-linejoin="round"/><rect x="5" y="20" width="70" height="52" rx="5" fill="${w[0]}"/><path d="M40 20v52M5 46h70" stroke="${w[1]}" stroke-width="7"/><circle cx="40" cy="46" r="15" fill="#FFFAF0"/><text x="40" y="53" text-anchor="middle" font-family="Alegreya Sans,sans-serif" font-weight="800" font-size="21" fill="#2B1D1A">${i+1}</text></svg>`);
+ b.onclick=()=>{document.querySelectorAll('.parcel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');cur=i;c=1;show()}});
+mk($('#stage'),'p','lead','The clues will appear here.');
+$('#clue').onclick=()=>{c++;show()};$('#open').onclick=()=>{c=4;show()};
+
+/* wish: notice */
+[['I wish I had my own room.',0,'I wish + past simple: it isn’t true now, but I’d like it to be.'],['I wish I hadn’t eaten all that candy last night.',1,'I wish + had done: I regret it, but it’s too late.'],['I wish Fred and George would stop laughing at&nbsp;my&nbsp;sweater!',2,'I wish + somebody + would: it annoys me, and I want it to change.']].forEach((r,i)=>{
+ const d=mk($('#says'),'div','say',`<div style="display:flex;gap:.7rem;align-items:center">${num(i+1)}<q>${r[0]}</q></div>`),o=mk(d,'div','opts');
+ ['life now','the past','an annoying habit'].forEach((t,k)=>{const b=mk(o,'button','',t);b.onclick=()=>{if(d.classList.contains('done'))return;if(k===r[1]){b.classList.add('ok');d.classList.add('done')}else b.classList.add('no')}});mk(d,'p','f',r[2])});
+
+const cards=(id,l)=>l.forEach((r,i)=>{const b=mk($(id),'button','card',`<span class="top">${num(i+1)}<span>${r[0]}</span></span><span class="a">${r[1]}</span>`);b.onclick=()=>b.classList.toggle('open')});
+cards('#wish',[['Persik has knocked over the tree for the third time today.','I wish he would leave it alone.'],['It’s New Year’s Eve, and it’s raining. There’s no snow at all.','I wish it was snowing.'],['You left all your shopping until December 31. The lines are endless.','I wish I’d bought everything earlier.'],['Your best friend lives in another country.','I wish she lived closer.'],['Your neighbors have been setting off fireworks since lunchtime.','I wish they would stop.'],['You had three plates of salad, and now there’s cake.','I wish I hadn’t eaten so much.'],['You can’t fly, and there’s a two-hour traffic jam.','I wish I could fly.'],['Your friend keeps telling you what happens in the new series.','I wish you’d stop spoiling it!']]);
+cards('#pat',[['<span><b class="who">Hermione</b><br>“I made a study plan for the holidays. Then I made one for all my friends. Nobody said thank you!”</span>','I wish I could do nothing for one day.'],['<span><b class="who">Ron</b><br>“Everything I have used to be my brothers’. My clothes, my books, even my rat.”</span>','I wish I had something new, just for me.'],['<span><b class="who">Snape</b><br>“I’m not angry. This is my face. I’m only here because the headmaster sent me.”</span>','I wish I’d told her how I felt.'],['<span><b class="who">Dobby</b><br>“Somebody gave me one sock, and now I have ninety-four. I can’t stop buying them!”</span>','I wish my friends would visit me more often.']]);
+$('#res').style.gridTemplateColumns='1fr 1fr';cards('#res',[['“I’m going to stop correcting people. Actually, it’s <b>cut down on</b> correcting people.”','Hermione'],['“I’ll <b>give up</b> bringing home dangerous animals. A baby dragon doesn’t count.”','Hagrid'],['“I may <b>take up</b> smiling. Once a year should be enough.”','Snape'],['“I’ll finally <b>get around to</b> sorting my socks. No two will match!”','Dobby']]);
+['Olivier salad on every table','writing a wish, burning&nbsp;it, and drinking&nbsp;it','watching a movie you know by heart','Father Frost and his granddaughter','TV concerts with the same singers every year','celebrating New&nbsp;Year again in&nbsp;January'].forEach((t,i)=>{const b=mk($('#trad'),'button','card trad',num(i+1)+`<span>${t}</span>`);b.onclick=()=>{document.querySelectorAll('.trad').forEach(x=>x!==b&&x.classList.remove('sel'));b.classList.toggle('sel')}});
+
+/* warm-up: the first option is right */
+[['It’s only nine o’clock. It isn’t midnight ___.',['yet','already','still'],'“Not” + yet: we’re waiting for it.'],['It’s January 20, and the tree is ___ up. Nobody wants to take it down.',['still','yet','anymore'],'It continues.'],['Don’t buy any more tangerines. We ___ have three bags!',['already','yet','anymore'],'We have them now. We don’t need more.'],['He’s 43. He doesn’t believe in Santa ___.',['anymore','already','still'],'He did before, but not now.'],['The guests will be here in ten minutes, and you’re ___ in your pajamas!',['still','yet','anymore'],'It continues, and it’s time to change!'],['Have you ___ finished the salad? There was a whole bowl!',['already','anymore','still'],'Sooner than I expected. What a surprise!'],['We got your present a week ago, and we ___ haven’t opened it.',['still','yet','anymore'],'“Still” goes before “haven’t.” “Yet” goes at the end.'],['We used to send paper cards, but we don’t do it ___.',['anymore','yet','still'],'It was true before, but not now.']].forEach((r,i)=>{
+ const d=mk($('#warm'),'div','q',`<p>${num(i+1)} ${r[0].replace('___','<span class="blank">?</span>')}</p>`),o=mk(d,'div','opts');
+ r[1].map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).forEach(([,t])=>{const b=mk(o,'button','',t);b.onclick=()=>{if(d.classList.contains('done'))return;if(t===r[1][0]){b.classList.add('ok');d.classList.add('done');d.querySelector('.blank').textContent=t}else b.classList.add('no')}});const w=mk(d,'div','ans2');w.append(o);mk(w,'p','f',r[2])});
+['What do you <b>still</b> need to do this year?','What have you <b>already</b> done for the party? What haven’t you done <b>yet</b>?','What did you love about New Year’s as a child that you don’t do <b>anymore</b>?'].forEach((t,i)=>mk($('#warm'),'div','q talk',`<p>${num(i+9)} ${t}</p>`));
+
+/* wheel */
+(()=>{const Q=['your phone','something you bought this year','your apartment','somebody who talks too much','something you said','the weather','your weekends','a superpower'],n=Q.length,g=360/n,cs=['#7C1F2B','#2D3466','#A8701C','#2F6B4F'];let rot=0,left=[];
+ const pt=(a,r)=>{a*=Math.PI/180;return (180+r*Math.sin(a))+' '+(180-r*Math.cos(a))};
+ $('#wheel').innerHTML='<svg viewBox="0 0 360 360" aria-hidden="true"><g class="w">'+Q.map((_,i)=>`<path d="M180 180L${pt(i*g,168)}A168 168 0 0 1 ${pt((i+1)*g,168)}Z" fill="${cs[i%4]}" stroke="#FFFAF0" stroke-width="3"/><g transform="translate(${pt((i+.5)*g,118)})"><text>${i+1}</text></g>`).join('')+'</g><circle cx="180" cy="180" r="18" fill="#FFFAF0"/><path d="M180 34L164 3H196Z" fill="#E9B44C" stroke="#2B1D1A" stroke-width="3"/></svg>';
+ const w=$('#wheel .w');$('#spin').onclick=()=>{const b=$('#spin');b.disabled=true;if(!left.length)left=Q.map((_,i)=>[Math.random(),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);const k=left.pop();rot+=1440+((360-(k+.5)*g-rot%360)%360+360)%360;w.style.transform=`rotate(${rot}deg)`;setTimeout(()=>{b.disabled=false;$('#say2').textContent=(k+1)+'. '+Q[k]},3500)}})();
+
+/* a few cards at a time */
+document.querySelectorAll('[data-pg]').forEach(g=>{const k=+g.dataset.pg,c=[...g.children],n=Math.ceil(c.length/k),b=document.createElement('button');b.className='btn more';g.append(b);b.style.justifySelf='start';
+ g.pages=n;g.at=0;g.page=x=>{g.at=x;c.forEach((e,i)=>e.style.display=Math.floor(i/k)===x?'':'none');b.textContent=x<n-1?`Show ${(x+1)*k+1}–${Math.min(c.length,(x+2)*k)}`:`Back to 1–${k}`};b.onclick=()=>{g.page((g.at+1)%n);g.closest('section').scrollIntoView({block:'center'})};g.page(0)});
+/* the biggest size that still fits one screen */
+const fit=e=>{e.style.zoom='';e.style.width='';e.dataset.z=1;if(innerWidth<=760)return;const W=document.documentElement.clientWidth-44,H=innerHeight-16,g=[...e.querySelectorAll('[data-pg]')].find(x=>!x.hidden),was=g?g.at:0;let z=1.6;
+ for(let p=0;p<(g?g.pages:1);p++){if(g)g.page(p);for(;z>.6;z-=.02){e.style.zoom=z;e.style.width=Math.min(W,1700)/z+'px';if(e.getBoundingClientRect().height<=H&&e.scrollWidth<=e.clientWidth+1)break}}
+ if(g)g.page(was);e.dataset.z=z};
+const fitAll=()=>document.querySelectorAll('main>section').forEach(fit);
+document.fonts.ready.then(fitAll);addEventListener('load',fitAll);let ft;addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fitAll,150)});
+document.querySelectorAll('.pick button').forEach(b=>b.addEventListener('click',()=>{fit($('#ser'));$('#ser').scrollIntoView({block:'center'})}));
+})();
+</script>
+</body>
+</html>
